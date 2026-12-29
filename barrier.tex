@@ -1,0 +1,92 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,mathtools,amssymb,amsthm,booktabs}
+\usepackage[top=27mm,bottom=28mm,left=28mm,right=28mm,headheight=14pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{17,62,94}
+\definecolor{link}{RGB}{11,83,103}
+\usepackage[colorlinks,linkcolor=ink,citecolor=link,urlcolor=link,
+            bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\newcommand{\printdoi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,\nolinkurl{#1}}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Alb}{Alb}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\ex}{ex}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\AGL}{AGL}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\NS}{NS}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\charac}{char}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{3}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{\shorttitle}}
+\fancyhead[R]{\small Bernardo Quintero}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=1em
+\raggedbottom
+\newcommand{\shorttitle}{An exponential threshold for definable Zarankiewicz graphs}
+\hypersetup{pdftitle={An exponential threshold for definable Zarankiewicz graphs},
+  pdfauthor={Bernardo Quintero},pdfsubject={Extremal graph theory over finite fields},
+  pdfkeywords={Zarankiewicz problem, definable graphs, finite fields, tangent spaces}}
+\title{\bfseries An exponential threshold for\\ definable Zarankiewicz graphs}
+\author{\href{https://orcid.org/0009-0001-4667-150X}{Bernardo Quintero}}
+\date{29 December 2026}
+
+\begin{document}
+\maketitle
+\input{sections/introduction}
+\input{sections/scheme}
+\input{sections/model}
+\input{sections/isolate}
+\input{sections/tangent}
+\input{sections/large}
+\input{sections/small}
+\input{sections/transfer}
+\input{sections/examples}
+\input{sections/end}
+\input{sections/references}
+\end{document}

@@ -1,0 +1,395 @@
+\section{Concentration on a projective variety}\label{sec:tangent}
+
+Suppose a variety carries many rational points but few of them lie
+in any one small rational linear space. How much freedom does this
+leave for subvarieties through a general point? We shall bound their
+degrees and the dimensions of their spans from below. The subvariety
+can be defined over an arbitrary extension and may change with the point.
+The difficulty is to turn that geometric information into a family of
+\emph{rational} linear spaces with few parameters.
+
+All notation in this section is local. Fix a nonprincipal ultraproduct
+\(F=\prod_{\mathcal U}\F_{q_i}\), where \(q_i\) tends to infinity, and put \(k=\overline F\). A fixed presentation means finitely many equations, with fixed numbers of variables and fixed degrees, whose coefficients belong to \(F\) and are represented in the factors. Auxiliary equations chosen over \(F\) are represented in the same way. Statements about factors below hold on a member of \(\mathcal U\). The constants in point estimates may depend on this presentation. The good sets in the theorem can be arbitrary subsets of the rational points.
+
+\begin{theorem}[Rational concentration]\label{thm:tangent}
+Let \(V\) be a finite-dimensional \(F\)-vector space with a fixed basis, and let \(Y\subseteq\PP(V)\) be a geometrically integral projective variety of dimension \(d\) in a fixed presentation. Suppose that \(2\le c\le d\). In the finite factors let \(G_i\subseteq Y_i(\F_{q_i})\) satisfy \(|G_i|\gg q_i^d\), and suppose uniformly that every rational vector subspace \(W\subseteq V_i\) of dimension \(j\) satisfies
+\begin{equation}\label{eq:tan-concentration}
+ |G_i\cap\PP(W)|=O(q_i+q_i^{j-c+1}).
+\end{equation}
+Suppose an integral projective subvariety \(Y_0\subseteq Y\), over
+an algebraically closed extension of \(k\), contains a general point
+of \(Y\) over \(k\). Put
+\[
+  \delta=d-\dim Y_0,\qquad
+  \nu=\dim\langle Y_0\rangle-\dim Y_0,\qquad
+  m_0=\lfloor\log_2\deg Y_0\rfloor.
+\]
+Then
+\begin{equation}\label{eq:tan-main}
+            c\le 2+12\delta+\min\{7\nu,19m_0\}.
+\end{equation}
+\end{theorem}
+
+For instance, taking \(Y_0=Y\) gives \(\deg Y\ge2^{(c-2)/19}\).
+In one application we control only the span of \(Y_0\), in the other
+only its degree. We will use a linear space through a general point
+in both cases. For the degree bound it comes from taking a tangent
+space at a different point of \(Y_0\).
+
+\subsection{A limiting linear relation}
+
+For a tuple \(z\), write \(h_E(z)=\trdeg_E E(z)\). Subspaces are encoded by their unique normalized matrices in a Grassmann chart. All loci in the following argument are reduced. Points and tangent vectors may lie in an arbitrarily large algebraically closed extension \(\Omega\).
+
+\begin{lemma}\label{lem:tan-limit}
+Let \(C\subseteq V_k\) be an integral affine cone of dimension \(r\), and let \(y\) be generic over \(k\). Put \(T=T_yC\). Suppose that a vector space \(S\subseteq V_\Omega\)
+contains \(y\) and has code algebraic over \(k(y)\). Write
+\(\gamma=r-\dim S\), allowing either sign, and set
+\[
+ \ell=h_k(S),\qquad E=\overline{k(S)},\qquad L=\operatorname{loc}(y/E).
+\]
+Fix a splitting \(V_E=S\oplus(V_E/S)\), write \(\pi\) for the quotient map, and fix a basis of the quotient. Set \(e=\dim\pi T\). On an open of \(L\) containing \(y\), choose over \(E\) a regular matrix \(B(z)\) whose \(e\) columns form a basis of \(\pi T_zC\). For any \(u\in\Omega^e\), define
+\[
+ D(u)=d_y[B(z)u]\colon T_yL\longrightarrow V_E/S,
+\]
+after base change to \(\Omega\), with the entries of \(u\) held constant. Then
+\begin{equation}\label{eq:tan-limit}
+ h_E(B(y)u)\le 3\ell+e-\gamma+\rank D(u).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The dimension of \(L\) is \(r-\ell\), by algebraicity of \(S\) over \(k(y)\). The chosen frame exists by a nonzero rank minor. The larger minors vanish identically on \(L\), since they vanish at its generic point, so this frame has constant rank on an open.
+
+Choose \(v\in T\) with \(\pi v=B(y)u\). We construct a linear relation \(\mathcal R\subseteq S\oplus(V_E/S)\) such that
+\begin{equation}\label{eq:tan-relation}
+ \dim\mathcal R=r-\gamma,\qquad h_E(\mathcal R)\le\ell,
+ \qquad (y,B(y)u)\in\mathcal R.
+\end{equation}
+Let \(\mathcal B\) be the projective reduced \(k\)-locus of \(S\) in the Grassmannian, and let \(\mathcal I\) be the reduced closure of the locus of \((y,S)\) in \(C\times\mathcal B\). The vector--subspace incidence is closed, so every pair in \(\mathcal I\) is incident. Projection to \(C\) is proper, dominant and generically finite. After restricting to a smooth dense open of \(C\), it is finite flat of positive degree. Here finiteness follows by removing the image of the non-quasi-finite locus of a proper morphism, and flatness is generic flatness \cite[Tag 0529]{Stacks}.
+
+Over an algebraically closed field \(\Omega\) containing the data, smoothness gives an arc
+\[
+ y(\tau)=y+\tau v+O(\tau^2)
+\]
+in this open. Pull back \(\mathcal I\) to \(\Spec\Omega[[\tau]]\). Flat going down puts the specified special point \((y,S)\) on a component dominating the trait \cite[Tag 00HS]{Stacks}. Equivalently the finite flat algebra is torsion-free over the discrete valuation ring. Normalize the reduction of this component and choose a point over \((y,S)\). The normalization is finite because \(\Omega[[\tau]]\) is excellent. Its local ring is a complete discrete valuation ring with residue field \(\Omega\), after a finite extension of the fraction field. This gives a lifted arc \((y(\tau),S(\tau))\). The special fibre can be nonreduced, and the field extension can be inseparable.
+
+Near \(S\), write a varying space \(S'\) as the graph of \(A(S')\colon S\to V_E/S\). Take the Grassmannian limit of the graphs of \(\tau^{-1}A(S(\tau))\) and call it \(\mathcal R\). If \(y(\tau)=(a(\tau),b(\tau))\) in the splitting, then
+\[
+ (a(\tau),b(\tau)/\tau)\longrightarrow(y,\pi v).
+\]
+This vector belongs to the scaled graph. Properness of the Grassmannian and closedness of incidence give the last assertion of \eqref{eq:tan-relation}. The denominator is the original \(\tau\), even when it is a higher power of a uniformizer in the lifted trait. The limit may have a vertical part.
+
+For its parameter bound, take over \(E\) the reduced closure of
+\[
+ \{(\lambda,\operatorname{graph}(\lambda^{-1}A(S')))
+       \mid \lambda\ne0,\ S'\in\mathcal B_E\text{ in the chart}\}
+\]
+in the product of the affine line and the Grassmannian. This closure is integral of dimension at most \(\ell+1\). Its coordinate \(\lambda\) is nonzero generically. Every component of its fibre over zero therefore has dimension at most \(\ell\). That fibre contains \((0,\mathcal R)\), proving the parameter bound in \eqref{eq:tan-relation}. This bounds the code of the limit itself, without counting coefficients of an arc.
+
+Now set \(E'=\overline{E(\mathcal R,u)}\) and let \(L'=\operatorname{loc}(y/E')\). We have \(L'\subseteq L\subseteq S\) since \(S\) is defined over \(E\). The code of \(\mathcal R\) costs at most \(\ell\) parameters over \(E\), and the entries of \(u\) at most \(e\) more. Thus
+\[
+ \dim L'\ge r-2\ell-e.
+\]
+Both \(L\) and \(L'\) are smooth at their generic point \(y\). With \(\mathcal R,u\) fixed, the relation \((z,B(z)u)\in\mathcal R\) holds near \(y\) on \(L'\). Its differential gives
+\[
+ (w,D(u)w)\in\mathcal R\qquad(w\in T_yL').
+\]
+Consequently the kernel of the second projection on \(\mathcal R\) has dimension at least \(\dim L'-\rank(D(u)|_{T_yL'})\), and hence at least \(r-2\ell-e-\rank D(u)\). A negative lower bound is harmless. Its image \(W\), defined over \(E(\mathcal R)\), has dimension at most \(2\ell+e-\gamma+\rank D(u)\). Since \(B(y)u\in W\), adjoining the code of \(\mathcal R\) and then this vector costs at most
+\[
+ \ell+\dim W\le3\ell+e-\gamma+\rank D(u).
+\]
+This proves \eqref{eq:tan-limit}, including \(e=0\).
+\end{proof}
+
+\begin{example}[A vertical direction]\label{ex:vertical}
+In characteristic \(p\), let \(N\) be a positive power of \(p\) with
+\(N>1\). Vary the graph of \(\diag(t^N,t)\) by replacing \(t\) with
+\(t+h\). Relative to the original graph the new matrix is
+\(\diag(h^N,h)\). Dividing by \(\tau=h^N\) gives
+\(\diag(1,h^{1-N})\). Its graph has a frame
+\[
+     (1,0,1,0),\qquad (0,h^{N-1},0,1)
+\]
+that stays independent at \(h=0\). The limit contains the vertical
+line through \((0,0,0,1)\). Thus a limit of graphs retains information
+even when the scaled matrices have no finite limit.
+\end{example}
+
+\subsection{Vanishing along linear spaces}
+
+We next convert an intersection inequality for subspaces into an inequality for the order of a polynomial. The argument uses real weights on monomials and works in every field characteristic.
+
+\begin{lemma}\label{lem:tan-order}
+Let \(A\) be a finite-dimensional vector space over an algebraically closed field, let \(K_i\subseteq A\) be finitely many subspaces, and give them nonnegative weights summing to one. Suppose that for every \(U\subseteq A^*\),
+\[
+ \mathbb E_i\dim(K_i^\perp\cap U)\le\rho\dim U.
+\]
+For a nonzero homogeneous polynomial \(P\) of degree \(g\) on \(A\), let \(\ord_{K_i}P\) be the largest \(j\) for which \(P\) belongs to the \(j\)-th power of the linear ideal of \(K_i\). Then
+\[
+ \mathbb E_i\ord_{K_i}P\le\rho g.
+\]
+\end{lemma}
+
+\begin{proof}
+The assertion is immediate for \(g=0\). A weighted flag on \(A^*\) assigns real weights to a basis adapted to the flag. Define \(w_\xi(P)\) as the least weight of an occurring monomial, counting weights additively. This depends only on the weighted flag. Indeed each change between adapted bases replaces a variable by a combination of variables of at least its weight. This preserves every lower bound on monomial weights in both directions. The flag with weight one on \(K_i^\perp\) and zero on a complement has weight \(\ord_{K_i}P\).
+
+Maximize \(w_\xi(P)\) over all bases and all unit Euclidean weight lists. Only finitely many monomial supports are possible. For each occurring support, its occurrence is a constructible condition on a basis, and the continuous minimum of its finitely many monomial weights attains a maximum on the unit sphere. Thus a maximum \(h\) is attained. Scalar extension gives no new supports because a nonempty constructible set over an algebraically closed field has a point over that field. Constant positive weights show \(h>0\). The maximizing list \(\xi\) is nonnegative. Replacing negative entries by zero cannot decrease the minimum, decreases the norm strictly, and subsequent normalization would increase a positive minimum.
+
+Any two flags admit a common adapted basis. One obtains it by taking successive complements in the intersections of their increasing subspaces to the sums of the preceding intersections. In such a basis, for any weighted flag \(\eta\) and sufficiently small \(t>0\),
+\[
+ h+t w_\eta(P)\le w_{\xi+t\eta}(P)\le h\|\xi+t\eta\|.
+\]
+The first inequality is the minimum-of-sums inequality for monomial weights. The second is maximality after normalization. Taking the right derivative at zero gives
+\[
+ w_\eta(P)\le h\langle\xi,\eta\rangle.
+\]
+Here the scalar product uses the two weight lists in the common adapted basis. Use the constant lists with entries one and minus one. Homogeneity then gives \(g=h\sum_j\xi_j\).
+
+For the flag of \(K_i^\perp\), the scalar product is the sum of the weights induced by \(\xi\) on \(K_i^\perp\). Express this sum as the bottom weight times \(\dim K_i^\perp\), plus the nonnegative successive weight differences times dimensions of intersections with the upper subspaces of the \(\xi\)-flag. The hypothesis bounds its expectation by \(\rho\sum_j\xi_j\). The previous inequality, followed by \(g=h\sum_j\xi_j\), proves the result.
+\end{proof}
+
+\subsection{An invariant space through the marked point}
+
+We next show how much concentration a single moving space forces.
+Let \(C\) now denote the affine cone of \(Y\) in
+Theorem~\ref{thm:tangent}, so \(r=d+1\).
+Use the notation of Lemma~\ref{lem:tan-limit} for a generic
+\(y\in C\) and a linear space \(S\) through \(y\).
+
+\begin{lemma}\label{lem:tan-space}
+Assume the rational point hypotheses of Theorem~\ref{thm:tangent}.
+If \(S\) has code algebraic over \(k(y)\), then
+\[
+          c\le 2+19\ell-7\gamma,\qquad
+          \ell=h_k(S),\quad\gamma=r-\dim S.
+\]
+\end{lemma}
+
+\begin{proof}
+The locus \(L\) of \(y\) over \(E=\overline{k(S)}\) lies in
+\(S\cap C\) and has dimension \(r-\ell\). Its tangent space at its
+generic point lies in \(S\cap T\), where \(T=T_yC\). Thus
+\[
+  \gamma\le e=\dim T-\dim(S\cap T)\le\ell,\qquad
+  \dim S-\dim(S\cap T)=e-\gamma .
+\]
+Take the distinct conjugates \(S_i\) of \(S\) under automorphisms
+of \(\overline{F(y)}\) fixing \(F(y)\), with equal weights. The list
+is finite since the code of \(S\) is algebraic over \(k(y)\) and \(k/F\) is algebraic. Every \(S_i\) contains \(y\).
+The dimensions above and \(\ell\) are unchanged, because the
+automorphisms preserve \(k\) and \(T\).
+
+For \(J\subseteq T\), set \(f(J)=\mathbb E_i\dim(J\cap S_i)\). Choose the largest maximizer \(A\) of
+\[
+ f(J)-\tfrac23\dim J.
+\]
+There are finitely many objective values. The intersection-dimension function is supermodular, so sums and intersections of maximizers are again maximizers. A maximizer of largest dimension therefore contains every maximizer, proving existence and uniqueness of the indicated choice. Adding the line through \(y\) would strictly improve the objective if that line were absent, so \(y\in A\). Put \(a=\dim A\) and \(K_i=A\cap S_i\). Comparing with \(T\) gives
+\begin{equation}\label{eq:tan-a}
+ a\ge r-3e.
+\end{equation}
+Indeed the objective at \(T\) is \(r/3-e\), whereas its value at \(A\) is at most \(a/3\). Comparing with each \(J\subseteq A\) gives
+\[
+ \mathbb E_i\dim((K_i+J)/J)\ge\tfrac23(a-\dim J).
+\]
+Dualizing, with \(U=J^\perp\), yields the hypothesis of Lemma~\ref{lem:tan-order} for \(\rho=1/3\). Therefore every nonzero homogeneous polynomial of degree \(m\) on \(A\) satisfies
+\begin{equation}\label{eq:tan-order}
+ \mathbb E_i\ord_{K_i}P\le m/3.
+\end{equation}
+We may work over \(\overline{F(y)}\) in choosing \(A\). All possible
+lists of intersection dimensions are given by constructible conditions
+on Grassmannians, so a further algebraically closed extension changes
+neither the maximum nor its unique largest maximizer.
+Uniqueness also makes \(A\) invariant under every automorphism fixing \(F(y)\). Its normalized code consequently belongs to the purely inseparable closure of \(F(y)\). This assertion is about algebraic codes over that field, with all the conjugates taken in its algebraic closure.
+
+Apply Lemma~\ref{lem:tan-limit} to the original \(S\). Normalize the frame by choosing a coordinate projection
+\(\lambda\colon V_E/S\to E^e\) invertible on \(\pi T\), and replacing \(B(z)\)
+by \(B(z)(\lambda B(z))^{-1}\) on a smaller open. Then
+\(\lambda B(z)=I_e\). In particular every \(D(u)\) takes values in
+\(\ker\lambda\), which maps injectively to \((V_E/S)/\pi T\).
+
+For \(v\in T\), let \(u(v)\) be the unique vector satisfying
+\(B(y)u(v)=\pi v\). We claim that
+\begin{equation}\label{eq:tan-rank}
+ \rank D(u(v))\le\ell+e-\gamma\qquad(v\in K_i).
+\end{equation}
+Fix \(i\). Over \(E_i=\overline{E(S_i)}\) take the reduced locus
+\(L_i\) of \(y\). The tangent space \(T_yL_i\) has codimension at most
+\(\ell\) in \(T_yL\), since adjoining \(S_i\) costs at most \(\ell\) parameters
+and \(y\) is smooth on both loci. Consider the kernel of \(B(z)\)
+modulo \(\pi S_i\) on \(L_i\). The matrix has constant rank on an
+open containing \(y\), by genericity over \(E_i\). Its kernel is
+therefore a vector bundle there.
+
+If \(v\in K_i\), the vector \(u(v)\) belongs to this kernel at \(y\).
+Extend it to a local regular section \(u(z)\), using a local basis
+and extending the ground field for the coefficients if necessary.
+Differentiation of \(B(z)u(z)\in\pi S_i\) gives
+\[
+ D(u(v))w+B(y)d_yu(w)\in\pi S_i
+                   \qquad(w\in T_yL_i).
+\]
+The second summand disappears modulo \(\pi T\). The image of
+\(S_i\) modulo \(S+T\) has dimension at most \(e-\gamma\),
+by the dimension formula at the start of the proof.
+Injectivity on \(\ker\lambda\) bounds the rank on \(T_yL_i\)
+by \(e-\gamma\). The remaining directions cost at most \(\ell\).
+This proves \eqref{eq:tan-rank}. Varying the section allows us to
+take the locus over \(E_i\) without first adjoining \(u(v)\).
+
+The map \(v\mapsto D(u(v))\) is linear. Write \(m\) for its maximum
+rank on \(A\) and \(b=\ell+e-\gamma\). If \(m>b\), take a nonzero
+\(m\)-minor \(P\), homogeneous of degree \(m\) on \(A\). Expand in
+columns after splitting the variables into a vector of \(K_i\) and
+a complementary vector. A term using more than \(b\) columns of the
+matrix on the \(K_i\)-vector vanishes. Thus \(\ord_{K_i}P\ge m-b\)
+for every \(i\). It follows from \eqref{eq:tan-order} that
+\(m-b\le m/3\). In all cases
+\[
+                        m\le\tfrac32(\ell+e-\gamma).
+\]
+
+Take \(v\) generic in \(A\) over \(\overline{k(y)}\), and let
+\(Z=\operatorname{loc}(v/k)\) have dimension \(R\).
+Lemma~\ref{lem:tan-limit} bounds \(h_E(\pi v)\) by
+\(3\ell+e-\gamma+m\). Specifying \(S\) costs \(\ell\) parameters.
+Lifting \(\pi v\) in the fixed splitting costs at most \(r-\gamma\)
+more. Hence
+\begin{equation}\label{eq:tan-R}
+ R-r\le 4\ell+e-2\gamma+m
+          \le \tfrac12(11\ell+5e-7\gamma).
+\end{equation}
+
+Since \(v\) is generic in \(A\) over \(\overline{k(y)}\), every polynomial over \(k\) vanishing at \(v\) vanishes on all of \(A\). Hence \(A\subseteq Z\) after base change, and \(y\in Z\). As \(y\) is generic on \(C\) over \(k\), we have \(C\subseteq Z\) and \(R\ge r\).
+
+The variety \(Z\) descends to \(F\). To check this carefully, geometric integrality of \(C/F\) allows every automorphism of \(k/F\) to extend to \(k(y)\) while fixing \(y\), and then to its algebraic closure. The purely inseparable prescription of \(A\) makes that extension preserve \(A\). Testing equations on \(A\) therefore makes the ideal of \(Z\) invariant under \(\Gal(k/F)\). In each finite-dimensional space of polynomials of total degree at most \(h\), put the equations into reduced row echelon form in the fixed monomial basis. Uniqueness makes every matrix entry invariant. Since \(F\) is perfect, the fixed field in \(k\) is \(F\). These equation spaces are thus defined over \(F\). Their union defines the required geometrically integral \(F\)-model of \(Z\).
+
+\subsection{Rational covering}
+
+Choose \(a\) affine linear equations over \(F\) whose common zero set \(H\) meets \(A\) at a unique point \(v_0\), with \(v_0\) smooth on \(Z\), and such that
+\begin{equation}\label{eq:tan-section}
+ \dim(Z\cap H)\le R-a.
+\end{equation}
+Here is the simultaneous choice. On the parameter space of affine equations, invertibility of the restriction to \(A\) is open and nonempty. Once the linear parts are independent on \(A\), varying the right hand sides makes the solution generic in \(A\). The smooth locus of \(Z\) meets \(A\) densely, since the vector used to define \(Z\) is generic in both. Smoothness of the solution is therefore another nonempty open condition. For \eqref{eq:tan-section}, embed \(Z\) in \(\PP(V\oplus k)\) and use its projective closure \(\overline Z\). General \(a\) hyperplanes cut \(\overline Z\) to dimension \(R-a\). The projective universal intersection is proper over the parameter space, so the condition of having dimension at most \(R-a\) is open \cite[Tag 0D4I]{Stacks}. Restrict this nonempty open to affine hyperplanes. This proves the needed open condition without assuming upper semicontinuity for arbitrary affine fibres. We have \(1\le a\le R\) since \(0\ne y\in A\subseteq Z\). The finitely many open requirements meet, and density of tuples over the infinite field \(F\), even over the larger coefficient field, permits the choice over \(F\).
+
+Solving the nonsingular linear system on \(A\) shows that \(v_0\) is purely inseparable over \(F(y)\). Also
+\begin{equation}\label{eq:tan-cover}
+ y\in A\subseteq T_{v_0}Z,\qquad
+ \dim T_{v_0}Z=R,\qquad h_k(v_0)\le R-a.
+\end{equation}
+The tangent inclusion follows by differentiating lines on \(A\) through \(v_0\). The last inequality follows from the fixed section \eqref{eq:tan-section}.
+
+We spell out the transfer of these relations to finite fields. Write \(n_V=\dim V\), and choose generators \(g_1,\ldots,g_h\in F[X_1,\ldots,X_{n_V}]\) of the ideal of \(Z\). Choose a nonzero \((n_V-R)\)-minor \(\delta\) of their Jacobian at \(v_0\), with the empty minor interpreted as one. Write the equations of \(H\) as \(MX=t\). In characteristic \(\wp>0\), a single power \(P=\wp^f\) makes
+\[
+ \Phi(y)=v_0^{[P]}
+\]
+a tuple of rational functions over \(F\). In characteristic zero take \(P=1\). All statements are restricted to a fixed dense open of \(C\) on which all denominators are nonzero and the chosen Jacobian minor, with coefficients raised to the \(P\)-th power, is nonzero at \(\Phi(y)\).
+
+For a polynomial \(g\), let \(g^{(P)}\) denote the polynomial obtained by raising its coefficients to the \(P\)-th power. The equations and the tangent inclusion in \eqref{eq:tan-cover} give identities on this open
+\begin{align*}
+ g_i^{(P)}(\Phi(y))&=0, & M^{(P)}\Phi(y)&=t^{[P]},\\
+ \sum_{j=1}^{n_V}(\partial_jg_i)^{(P)}(\Phi(y))y_j^P&=0,
+ &\delta^{(P)}(\Phi(y))&\ne0.
+\end{align*}
+These are powers of the values of the original equations and Jacobian entries. In particular we do not differentiate the powered defining equations. Clearing denominators gives finitely many polynomial identities modulo the ideal of \(C\), and a nonvanishing condition. All larger Jacobian minors vanish on \(Z\). These identities, ideal memberships and nonvanishing conditions spread in the fixed presentation to a member of \(\mathcal U\). If \(F\) has characteristic zero, the same rational identities with \(P=1\) spread to the factors without requiring them to have characteristic zero.
+
+For a rational point \(y_i\) in the resulting open, perfection of \(\F_{q_i}\) gives a unique rational vector \(w\) with \(w^{[P]}=\Phi_i(y_i)\). Taking \(P\)-th roots in the identities proves
+\[
+ w\in Z_i\cap H_i,\qquad y_i\in\ker J_{Z_i}(w),\qquad
+ \dim\ker J_{Z_i}(w)=R.
+\]
+The chosen minor gives the upper rank bound on this kernel and the vanishing larger minors give equality. Dimension bounds for the fixed section in \eqref{eq:tan-section} and for the discarded closed subset of \(C\) also spread. Fixed-degree point estimates give \(O(q_i^{R-a})\) possibilities for \(w\), and \(O(q_i^{r-1})\) points outside the open in \(C_i\). These elementary upper estimates follow, for example, by a finite collection of linear projections and the degree bound on finite fibres. The estimates involve only the fixed equations and require no lower point estimate for an arbitrary auxiliary variety.
+
+Take every nonzero rational lift of each point of \(G_i\). There are \(\gg q_i^r\) such lifts, and deleting the exceptional closed set leaves that order unchanged. They are covered by \(O(q_i^{R-a})\) rational vector spaces of rank \(R\), namely the kernels just constructed. By \eqref{eq:tan-concentration}, each covers at most
+\[
+ O(q_i^2+q_i^{R-c+2})
+\]
+lifts. Since \(R\ge r=d+1>c\), comparing exponents yields
+\[
+ r\le R-a+R-c+2.
+\]
+Combining this with \eqref{eq:tan-a} and \eqref{eq:tan-R}, we obtain
+\[
+ c\le2+2(R-r)+(r-a)
+   \le2+11\ell+8e-7\gamma\le 2+19\ell-7\gamma.
+\]
+\end{proof}
+
+\subsection{From a subvariety to a linear space}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tangent}]
+We first explain how to use a space \(S\) that need not be algebraic
+over \(k(y)\). Here \(y\) is generic on \(C\) over \(k\), the space
+contains \(y\), and we know
+\[
+                   h_{k(S)}(y)\ge r-H .
+\]
+Write \(p=h_k(S)\). Close the \(k\)-locus of \((y,S)\) in
+\(C\) times the Grassmannian. The fibre over \(y\) is projective,
+nonempty and of dimension
+\[
+               f=p+h_{k(S)}(y)-r\ge p-H .
+\]
+Cut this fibre by \(f\) general hyperplanes in the Pl\"ucker embedding.
+Require also that they cut the \(p\)-dimensional projective locus
+of \(S\) properly. The two open conditions meet, and we can choose
+the hyperplanes over \(k\), since tuples over an infinite field are
+Zariski dense even over an extension. The first cut is finite and
+nonempty. Any of its points \(S'\) is algebraic over \(k(y)\), still
+contains \(y\) by closedness of incidence, and satisfies
+\[
+                 h_k(S')\le p-f\le H,\qquad \dim S'=\dim S.
+\]
+Lemma~\ref{lem:tan-space} now gives
+\begin{equation}\label{eq:tan-cut-space}
+              c\le 2+19H-7(r-\dim S).
+\end{equation}
+
+Choose an algebraically closed field of definition of \(Y_0\)
+containing \(k\). First take \(S\) to be the vector span of the
+cone of \(Y_0\), and \(y\) generic on this cone over the chosen field.
+Then \(y\) is generic on \(C\) over \(k\), since \(Y_0\) contains
+a general point of \(Y\). We can take \(H=\delta\) and
+\(r-\dim S=\delta-\nu\) in \eqref{eq:tan-cut-space}. This proves
+the bound with \(7\nu\).
+
+For the degree bound put \(d_0=\dim Y_0\). If \(d_0=0\), the result
+follows from \(c\le d\). Otherwise take \([z]\) generic on \(Y_0\)
+over the chosen field, and let \(S\) be the tangent space to the
+affine cone of \(Y_0\) at a nonzero lift \(z\), translated to the
+origin. Thus \(\dim S=r-\delta\). Write
+\[
+              d_0-b=\dim_{[z]}(Y_0\cap\PP(S)).
+\]
+We claim that \(2^b\le\deg Y_0\). Choose \(b\) general hyperplanes
+containing \(\PP(S)\), then \(d_0-b\) general hyperplanes through
+\([z]\). The first group cuts down to the local dimension of the
+tangent section, since it can avoid each component outside the common
+base at each step. The second group isolates \([z]\). The first \(b\)
+equations have zero linear part in the smooth local ring of \(Y_0\)
+at \([z]\), so Lemma~\ref{lem:local} gives length at least \(2^b\).
+
+For the upper bound on this length, allow all the hyperplanes to
+vary freely. The universal intersection is a product of projective
+bundles over \(Y_0\), smooth near our point. It is generically finite
+of degree \(\deg Y_0\) over the hyperplane parameters, since a
+general linear section avoids the singular locus and has this length.
+At the isolated point the completed local ring is finite over the
+completed parameter ring by completeness and Nakayama's lemma.
+It is free because the parameters form a system of parameters in
+a regular local ring. To bound the rank, restrict the incidence to
+an affine neighbourhood of this point and base change to the
+completed parameter ring. The resulting algebra surjects onto the
+completed local factor, first on the special fibre by isolation,
+then by Nakayama. The fraction field of the completed parameter
+ring lies over the generic point. Tensoring with this field bounds
+the rank by \(\deg Y_0\), even if other parts of the special fibre
+are not isolated. Thus \(b\le m_0\).
+
+Choose a reduced irreducible component of dimension \(d_0-b\)
+through \([z]\) in the projective tangent section. Take \(y\)
+generic on its cone over the algebraic closure of the data including
+\(z\). The cone contains \(z\) and all its scalar multiples, so \(y\) is generic on \(C\) over \(k\). Since
+\(h_{k(S)}(y)\ge r-\delta-b\), we may use \(H=\delta+b\) in
+\eqref{eq:tan-cut-space}. This gives \(c\le 2+12\delta+19b\),
+as required.
+\end{proof}

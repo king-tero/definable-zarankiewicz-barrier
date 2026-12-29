@@ -1,0 +1,235 @@
+\begin{abstract}
+How many common neighbours must some $s$ vertices have at the
+K\H{o}v\'ari--S\'os--Tur\'an density?
+We consider bipartite graphs over $\F_q$ defined by fixed first-order
+formulas, with $O(q^s)$ vertices in each part and $\Omega(q^{2s-1})$
+edges. The least achievable bound on all such common neighbourhoods
+grows exponentially in $s$. This order persists in every fixed
+characteristic and even when the $s$ vertices must come from
+an arbitrary subset of one part that retains the requisite edges.
+We prove a concentration theorem for rational points
+on a variety covered by subvarieties of low degree or small linear
+span. A limit of linear spaces handles inseparable maps. A separate argument produces many
+rational copies with the prescribed orientation.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Suppose we want a bipartite graph on two sets of about $q^s$ vertices
+with about $q^{2s-1}$ edges. A natural construction takes the vertices
+to be points over $\F_q$ and joins two points when a polynomial
+vanishes. To keep the common neighbourhoods of $s$ vertices small,
+one might control the degrees of the resulting systems of equations.
+There is a second possibility. A system with many geometric solutions
+can have very few rational ones. Even $y^m=a$, for $a\ne0$, has
+just one solution in $\F_q$ and $m$ over its algebraic closure
+when $m$ is coprime to $q(q-1)$.
+
+We show that neither approach, even with arbitrary first-order tests,
+can keep all these common neighbourhoods subexponential in $s$.
+The distinction between the two approaches matters in the proof.
+We must first force a large number of geometric solutions and then
+realise many of them over the ground field \emph{on the same inputs}.
+
+\subsection{The threshold}
+
+Write $P_0$ for the rows and $X_0$ for the columns of a simple
+bipartite graph. A \emph{prescribed rectangle} consists of $s$ distinct
+columns and $t$ distinct rows, with all $st$ edges present. We always
+take $t\ge s$. When $t>s$ a set of $s$ rows can have any number of
+common columns without itself witnessing a prescribed rectangle.
+
+A \emph{definable family} is given by three fixed first-order formulas
+in the language of rings, one for each vertex set and one for adjacency.
+The tuple lengths and number of field parameters are fixed.
+The parameter values can vary freely with $\F_q$. We require
+$|P_0|,|X_0|\le Cq^s$ for a fixed $C$ on the members under
+consideration. One may also enforce a uniform bound for every
+parameter tuple. The counting theorem of~\cite{CDM} distinguishes
+by formulas the parameters of dimension at most $s$ in both parts.
+Declare both parts empty on all other parameters. This preserves
+every sufficiently large admissible member, with a possibly larger
+fixed constant for the whole family.
+The field size and its relation
+to the number of vertices are part of the model. In particular, the
+number of variables in the formulas can exceed $s$.
+
+For fixed $s$ let $\tau(s)$ be the least $t\ge s$ such that a
+definable family has members with
+\[
+                     e(G)\ge c q^{2s-1}
+\]
+and no prescribed rectangle for some $c>0$ along an unbounded
+sequence of field orders. For a given prime $p$ let $\tau_p(s)$
+be the same minimum with the fields restricted to extensions of
+$\F_p$. We first fix $s,t$ and all the defining data and let $q$
+grow. Only then do we compare the thresholds for different $s$.
+In particular the formula complexity can depend on $s$.
+
+\begin{theorem}[Exponential threshold]\label{thm:threshold}
+For all sufficiently large $s$ and every prime $p$,
+\[
+       2^{\lceil s/48\rceil}-1
+           \ \le\ \tau(s)\ \le\ \tau_p(s)
+           \le\ \big\lfloor 2^{s+40\sqrt s}\big\rfloor+1.
+\]
+\end{theorem}
+
+Thus $\log_2\tau(s)=\Theta(s)$, uniformly also for the thresholds
+in prescribed characteristic. The base remains open.
+The lower bound survives two relaxations. We may first select
+the columns by any rule, even one not expressible in the language of
+fields, and we may discard $o(q^s)$ rows. The required edge count
+then refers to the graph that remains. The upper bound already holds
+without these relaxations.
+
+If both orientations of $K_{s,t}$ are forbidden, the same lower
+bound holds. In this case we obtain the upper bound
+\[
+      \big\lfloor\Lambda^s2^{84\sqrt s}\big\rfloor+1,
+       \qquad \Lambda=4(135/16)^{1/16}.
+\]
+The examples in Section~\ref{sec:examples} work over all sufficiently
+large finite fields for each sufficiently large $s$. They adapt the
+constructions of~\cite{Cut} to fixed formulas in arbitrary
+characteristic.
+
+\subsection{Packing and the gap in the exponent}
+
+The lower bound is a consequence of a packing result. Write
+$e_G(A,C')$ for the number of edges from rows in $A$ to columns
+in $C'$. Set
+\begin{equation}\label{eq:range}
+              T_s=\max\{2s-4,\ 2^{\lceil s/48\rceil}-2\}.
+\end{equation}
+
+\begin{theorem}[Prescribed rectangles]\label{thm:packing}
+Fix $s\ge7$, $s\le t\le T_s$, a definable family and $\delta>0$.
+There are $\varepsilon,\gamma>0$ such that, for all sufficiently
+large $q$, the following holds for every member $G$ of the family.
+If $A\subseteq P_0$ and $C'\subseteq X_0$ satisfy
+\[
+       |P_0\setminus A|\le\varepsilon q^s,\qquad
+                         e_G(A,C')\ge\delta q^{2s-1},
+\]
+then $G[A,C']$ contains at least $\gamma q^{2s-1}$ pairwise
+edge-disjoint prescribed rectangles.
+\end{theorem}
+
+The constants are uniform in the field, the parameter values and
+the two subsets. For the entire definable graph the edge count has
+an additional property. By the counting theorem of Chatzidakis,
+van den Dries and Macintyre~\cite{CDM}, a nonempty definable set
+has size comparable to an integral power of $q$, with the positive
+leading coefficients drawn from a fixed finite set. Thus excluding
+a positive density at one power saves a whole power.
+
+\begin{corollary}[Whole graphs]\label{thm:whole}
+For $s,t$ as in Theorem~\ref{thm:packing}, the absence of a prescribed
+rectangle in a member of a definable family implies
+$e(G)=O(q^{2s-2})$ uniformly in the field and parameters for fixed
+$s,t$ and fixed family. With $n=q^s$ vertices in each part the sharp
+exponent in this model is $2-2/s$.
+\end{corollary}
+
+\begin{proof}
+The upper bound follows from Theorem~\ref{thm:packing} with the
+full parts and the counting theorem. For the lower bound take the
+common zero set of two independent random polynomials of degree
+at most $2s-2$ in the two vertex tuples, as in~\cite[Section~2.1]{I}.
+On any specified $s$ by $s$ grid, products of the two families of
+Lagrange indicators interpolate all functions. Each individual
+indicator uses at most $s-1$ affine linear factors. The expected
+number of complete grids is at most $1/(s!)^2$, while the edge count
+has mean $q^{2s-2}$ and variance at most its mean by pairwise
+independence. Hence one can choose coefficients with no complete
+grid and at least half the expected number of edges. Since $t\ge s$,
+this excludes the prescribed rectangle.
+\end{proof}
+
+The counting theorem need not apply to an arbitrary subset of the
+columns. In that setting Theorem~\ref{thm:packing} gives a uniform
+little-oh conclusion at the larger scale. Swapping the two parts
+of the original definable graph prescribes the other orientation.
+For an ordinary loopless definable graph the bipartite double cover
+gives the same upper bound as Corollary~\ref{thm:whole}, since the
+two parts of a rectangle project to disjoint vertex sets.
+
+\subsection{Relation to earlier results}
+
+The classical star count of K\H{o}v\'ari, S\'os and Tur\'an~\cite{KST}
+gives $O(n^{2-1/s})$ edges for two parts of size $n$ in the
+prescribed problem. Norm graphs~\cite{KRS,ARS} and random algebraic
+constructions~\cite{Bukh15,Bukh,CLYY} attain this scale in different
+ranges of $t$. Bukh~\cite[Theorems~1 and~2(a)]{Bukh} obtained
+sufficient thresholds with exponential bases $9$ for ordinary graphs
+and $3$ for prescribed parts at balance. The constructions
+in~\cite[Theorems~1 and~2]{Cut} give base $2$ for prescribed parts
+and $\Lambda$ for ordinary graphs. The lower bound in~\cite[Theorem~12]{Cut}
+concerns a particular method of certifying the number of geometric
+solutions by weighted degrees. Here the restriction is on the
+description of the graph. A construction need not present any
+certificate for the sizes of its common neighbourhoods.
+
+Milojevi\'c, Sudakov and Tomon~\cite[Theorem~1.3]{MST} allow arbitrary
+point sets over a field and a Boolean combination of polynomial zero
+tests. At equal ambient dimensions $s$ and part sizes $q^s$, their
+upper bound has order $q^{2s-1}$. The model here allows quantifiers
+and fixes the field scale. In this model~\cite[Theorems~1.1 and~1.2]{I}
+gives an exponent gap when both orientations are forbidden, over
+a range of $t$ reaching $\lfloor s/2\rfloor(s-2)$ for $s\ge14$.
+The argument there can use whichever of two geometric degrees is
+larger. The present proof needs a lower bound on a specified one
+of the two. In~\cite[Theorem~1.1]{II} both vertex sets may be
+arbitrarily thinned, at the price of a smaller range and a different
+saving. Theorem~\ref{thm:packing} allows unrestricted thinning on the
+input side alone and prescribes the orientation.
+
+The constants in~\eqref{eq:range} are asymptotic in their usefulness.
+For $s\ge7$ the exponential term first beats $2s-4$ at $s=433$. It first
+exceeds $\lfloor s/2\rfloor(s-2)$ at $s=865$. Neither comparison
+restricts the validity of the theorem. No lower bound on a sufficient
+$t$ for unrestricted extremal graphs follows from our result.
+
+\subsection{How the proof works}
+
+Start with a graph that still has many edges after all prescribed
+rectangles have been destroyed. Its surviving edges force an
+incidence variety with two $s$-dimensional parameter spaces.
+Take $s$ general columns. The number $D$ of their common geometric
+rows is finite. The marked-cover argument of~\cite{I} will give
+$D-2$ simultaneous rational rows on many inputs. To contradict the
+assumed exclusion, we therefore want $D$ to be large.
+
+At an isolated common row, every missing independent linear
+condition doubles a lower bound on the local intersection length.
+Thus \(M=\lfloor\log_2D\rfloor\) measures how many such conditions we
+can lose. If \(M\) is small, we use the resulting restriction to find
+a large family of rows with a simple projective image. Either its
+linear span is small or its degree is low. Both alternatives force
+many rational points into too few linear spaces, in conflict with
+the common-neighbour bound. The geometric estimate that treats both
+alternatives also applies to varieties unrelated to graphs
+(Theorem~\ref{thm:tangent}).
+
+There are two obstacles. First, many columns at a row can have the
+same normal. We group such columns into irreducible fibres and impose an
+entire fibre on a second row. Its equations give only one linear
+condition at the first row. On a
+suitable family of rows, however, we can arrange that they cut away
+at least two dimensions. This difference drives a descent.
+Second, in positive characteristic a differential may vanish on
+an entire moving family. We follow that family along a formal curve
+and take a limit of graphs of linear maps. The limit can contain
+vertical directions, and those directions retain information that
+would disappear under differentiation.
+
+Section~\ref{sec:scheme} reduces the packing problem to a geometric
+degree estimate. Section~\ref{sec:model} verifies the incidence model
+with the prescribed orientation. Sections~\ref{sec:isolation}
+and~\ref{sec:tangent} give the local length and concentration estimates.
+Sections~\ref{sec:large} and~\ref{sec:small} treat large and small
+images of the normal map. We return to rational points
+in Section~\ref{sec:transfer} and construct the examples
+in Section~\ref{sec:examples}. Section~\ref{sec:questions} asks how far
+the exponential rate can be sharpened.

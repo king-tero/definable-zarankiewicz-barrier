@@ -1,0 +1,539 @@
+\section{Large images of the normal map}\label{sec:large}
+
+A large normal image allows us to cut out many hyperplanes whose inverse
+images are irreducible. The rows containing one such inverse image can
+also contain other components. The degree bound limits the variation of
+these other components. Once they are fixed, the row sections occupy a
+small linear space. Theorem~\ref{thm:tangent} then applies.
+
+We keep the normal notation of Section~\ref{sec:isolation}. In particular,
+$K=\overline{\kappa(p)}$, $n=s-1$, $V=T_pP$, and
+$\alpha:Q\to\PP(V^*)$ has image closure $Y$ of dimension $\mu$.
+Transcendence degrees in this section refer to the indicated algebraically
+closed field, and finite extensions used to label components do not
+change them.
+
+\begin{proposition}\label{prop:large}
+Suppose that $\mu\ge3M+3$. Then
+\[
+                         s\le2+38M.
+\]
+\end{proposition}
+
+We first establish an incidence statement that also applies to families
+unrelated to linear cuts of the normal image.
+
+\begin{lemma}\label{lem:overlap}
+Let $L\supset K$ be algebraically closed and let $B\subset P_L$ be an
+integral reduced variety of dimension $\ell$. Suppose that a general row
+$z$ of $B$ differs from $p$. Choose, after a finite extension of $L(B)$,
+a labelled list $J_1,\ldots,J_k$ of reduced geometric components of
+$\Delta_z|_Q$, where $0\le k\le\ell$ and repetitions are allowed.
+Assume that the joint codes of every $j$ positions have transcendence
+degree at least $j$ over $L$. Choose independently, over the labelled
+row, a general $x_i\in J_i$ for $i\le k$, off the other distinct components,
+and $\ell-k$ general points of $\Delta_z\subset X$.
+Then the resulting column tuple is general in $Q^k\times X^{\ell-k}$.
+Moreover, $z$ is isolated on $B$ by its $\ell$ incidence equations.
+\end{lemma}
+\begin{proof}
+Distinct rows have distinct integral divisors on $X$, by separation in
+Proposition~\ref{prop:model}. In particular $Q$ is not contained in
+$\Delta_z$ for a general $z$ as above. The restrictions in the statement
+are therefore effective Cartier divisors on the smooth $n$-fold $Q$.
+Enlarge the finite extension of $L(B)$ to label \emph{all distinct}
+reduced geometric components of the restriction. Record separately the
+$k$ designated indices, with repetitions. Spread the full list on a
+finite integral cover of a smooth open of $B$. After shrinking, the
+cover is finite flat, each component family has geometrically integral
+fibres and their union is the full support. For the last assertion,
+the constructible image of the difference misses the generic point.
+At each designated position we avoid every other distinct support,
+including those never designated. Purely inseparable extensions are
+allowed. Only the designated indices enter the dimension count.
+
+The chosen incidence family is integral over its general labelled row.
+Its dimension, and the dimension of its target, are both
+\[
+                  \beta=\ell+k(n-1)+(\ell-k)n
+                         =\ell n+\ell-k.
+\]
+Write $\mathbf x$ for the column tuple. Take two independent general
+lifts of its type over the algebraic closure of $L(\mathbf x)$.
+Their joint dimension is $2\beta-\dim_L\mathbf x$. If their rows coincide,
+the labels are algebraic and this dimension is at most $\beta$.
+Otherwise let $j$ of the first $k$ positions have equal component codes
+on the two lifts. The pair of labelled rows then has dimension at most
+$2\ell-j$. Indeed the common tuple of codes has dimension at least $j$,
+and the dimension inequality for two tuples with common algebraic data
+subtracts at least that amount. Distinct reduced integral divisors on
+$Q$ meet in dimension at most $n-2$. Distinct row divisors on $X$ meet
+in dimension at most $s-2=n-1$. Consequently
+\[
+\begin{split}
+ 2\beta-\dim_L\mathbf x
+ &\le2\ell-j+j(n-1)+(k-j)(n-2)+(\ell-k)(n-1)\\
+ &=\beta.
+\end{split}
+\]
+Thus $\dim_L\mathbf x=\beta$, proving dominance and generic finiteness.
+The calculation includes $k=0$.
+
+At the chosen point of the cover each selected column avoids the other
+components of its row restriction. Locally, therefore, the full incidence
+has the same support as the prescribed-component incidence. The latter
+has a unique component dominating the labelled row, since its generic
+fibre is geometrically integral. Remove the images of its vertical
+components. Generic finiteness now makes the full incidence fibre
+zero-dimensional at the chosen point. A positive-dimensional germ of
+that fibre on $B$ would lift through the chosen point of the finite flat
+cover. Flat going-down, applied after base change to the fibre, prevents
+its dimension from decreasing. This proves isolation downstairs.
+\end{proof}
+
+\subsection{Linear cuts and the hyperplane they detect}
+
+For $M+1\le h\le2M+2$, choose a general vector subspace
+$W\subset V$ of dimension $h$, and put $r=s-h$. Define
+\[
+ \Pi=\PP(W^\perp),\qquad Z=\alpha^{-1}(\Pi)_{\mathrm{red}},\qquad
+ B(W)=\{z\in P:Z\subset\Delta_z\}.
+\]
+The last locus is the reduced common base of the columns in $Z$.
+Its construction is constructible in the parameters and its fibres are
+closed, by elimination applied to the incidence condition.
+
+The general section $Y\cap\Pi$ is integral of dimension $\mu-h$ and
+spans $\Pi$. Here is the span assertion explicitly. At one cutting step,
+if another linear form vanishes on the general integral hyperplane
+section, divide it by the cutting form on the normalization of the
+previous projective section. The general cut avoids containing any
+boundary prime outside its smooth locus. The quotient has no divisorial
+poles, so normality and projectivity make it constant. Induction proves
+the assertion. Bertini irreducibility for a morphism gives integral
+reduced support for $Z$, of dimension $n-h$. It applies successively
+because the image dimension remains at least two and the nonempty
+fibres have equal dimension, as in~\cite[Theorem~1.5]{PS}. No separability of
+$\alpha$ is required. Here we use the equidimensional open of
+Section~\ref{sec:isolation}. The assumption on $\mu$ ensures
+$\mu>h+M$ throughout the range of cuts.
+
+For $[v]\in\PP(W)$ write
+\[
+                        H_v=\alpha^{-1}(v^\perp)_{\mathrm{red}}.
+\]
+Every such locus is a nonempty irreducible divisor on $Q$. Indeed the
+exceptional hyperplanes for irreducibility have dimension at most
+$s-\mu$ by \cite[Theorem~1.5]{PS}. The general parameter plane
+$\PP(W)$ misses their closure since $h<\mu$. The empty inverse image
+belongs to that exceptional locus as well. Nondegeneracy makes every
+remaining inverse image a proper Cartier section before taking its
+reduced support. Equidimensionality gives its dimension. We make no
+assertion that the scheme inverse image is reduced.
+
+Let $\ell$ be the largest local component dimension of $B(W)$ at $p$.
+The normals along $Z$ span $W^\perp$, so the tangent space to the
+common base at $p$ is contained in $W$. We claim
+\begin{equation}\label{eq:lg-base}
+                            h-M\le\ell\le h.
+\end{equation}
+For the lower bound choose $s-\ell$ columns of $Z$ cutting the local
+base down to dimension $\ell$, and then $\ell$ ordinary incident columns
+isolating $p$. At each stage a general column cuts all the finitely many
+unwanted components, since none lies in the common base. The rank of
+the resulting equations is at most $r+\ell$. Lemmas~\ref{lem:local}
+and~\ref{lem:length} give $2^{h-\ell}\le D$, as required.
+
+We next show that a sufficiently general row in the base singles out
+one hyperplane. Suppose that $z\ne p$ lies in $B(W)$ and
+$\dim_{K(W)}z\ge h-M$. Grassmannian dimension gives
+\begin{equation}\label{eq:lg-plane}
+ \dim_{K(z)}\Pi\ge rh+h-M-s
+       =r(h-1)-M>r(h-2)+s-\mu.
+\end{equation}
+Let $\mathcal F$ be the closure in $Y$ of the constructible locus of
+points whose whole nonempty $\alpha$-fibre lies in $\Delta_z$.
+It contains $Y\cap\Pi$ and has dimension at most $\mu-1$.
+Otherwise equidimensionality and constructibility would give
+$Q\subset\Delta_z$, contrary to separation.
+In fact no closed subset of $Y$ defined over $\overline{K(z)}$ and
+of dimension at most $\mu-2$ contains $Y\cap\Pi$. Otherwise choose
+$r$ independent general points of this section spanning $\Pi$.
+Counting them first in that subset and then over $\Pi$ would give
+$\dim_{K(z)}\Pi\le r(\mu-2)-r(\mu-h)=r(h-2)$, contrary
+to~\eqref{eq:lg-plane}.
+
+Choose a component $\mathcal F_1$ of $\mathcal F$ containing $Y\cap\Pi$.
+It is defined over $\overline{K(z)}$. Applying the preceding observation
+first to this component and then to its singular locus gives
+$\dim\mathcal F_1=\mu-1$ and smoothness of $\mathcal F_1$ at a general
+point of $Y\cap\Pi$. This point is also smooth on $Y$ by generality
+of the section over $K$.
+
+Suppose that $\mathcal F_1$ spans $\PP(V^*)$.
+At a general point of $Y\cap\Pi$ its tangent lies in that of
+$\mathcal F_1$. Transversality of the general embedded section in $Y$
+provides a hyperplane containing both $\Pi$ and the tangent of
+$\mathcal F_1$. For a fixed first point this hyperplane has at most
+$s-1-\mu$ parameters. It cuts $\mathcal F_1$ properly. Choosing the
+remaining $r-1$ spanning points in that cut gives
+\[
+ \dim_{K(z)}\Pi\le(\mu-1)+(s-1-\mu)
+                 +(r-1)(\mu-2)-r(\mu-h)
+                  =r(h-2)+s-\mu,
+\]
+again impossible. If $\mathcal F_1$ spans a space of codimension at
+least two, its containing planes have at most $r(h-2)$ parameters.
+The only remaining possibility is that it spans a hyperplane $v^\perp$.
+Since the section spans $\Pi$, we have $[v]\in\PP(W)$.
+A dense part of $\mathcal F_1$ satisfies the whole-fibre condition.
+Its inverse image is dense in the irreducible divisor $H_v$, proving
+\begin{equation}\label{eq:lg-detect}
+                              H_v\subset\Delta_z.
+\end{equation}
+Conversely, the image closure of any divisor satisfying
+\eqref{eq:lg-detect} is a component of $\mathcal F$ of dimension
+$\mu-1$ containing $Y\cap\Pi$, since $Z\subset H_v$.
+Its span cannot have codimension at least two by the same parameter
+count. Hence it spans $v^\perp$, so the hyperplane itself is
+algebraic over $K(z)$. Two of them would confine $\Pi$ to a fixed codimension-two
+space over $\overline{K(z)}$, contradicting \eqref{eq:lg-plane}.
+The point $[v]$ is therefore unique and algebraic over $K(z)$.
+
+\subsection{Variation along a flag}
+
+Put $k=M+1$, $h=2k$, $r=s-2k$, and $r_0=s-k$. Choose a general flag
+$W_0\subset W$ with dimensions $k$ and $2k$. Take a largest component
+through $p$ of $B(W_0)$, of dimension $\ell_0\ge1$, and a general point
+$z_0$ on it, independently of the enlargement to $W$.
+Its detected point $v_0$ belongs to $\PP(W_0)$ and is algebraic over
+$K(z_0)$. Counting $k$-planes through that point gives
+\begin{equation}\label{eq:lg-vzero}
+                              \dim_K v_0\ge r_0.
+\end{equation}
+The smaller base lies in the larger base. Since $W_0\subset W$
+contains $v_0$, forgetting it from the flag costs at most $(k-1)k$
+parameters. Hence
+\[
+ \dim_{K(W)}z_0
+ \ge kr_0+\ell_0+kr-(k-1)k-2kr
+   =\ell_0+k\ge h-M.
+\]
+Choose a component $B$ of $B(W)$ containing $z_0$. Generality of the
+enlargement keeps $z_0$ general in the smaller component, so $B$ contains
+that component and $p$. Write $\ell=\dim B$. Then $\ell\ge h-M$ by
+the count for $z_0$ over $K(W)$, and $\ell\le h$ by \eqref{eq:lg-base}.
+For a general $z\in B$, let $v$ be its detected point.
+The row $z$ is general in $P$ over $\kappa$. Indeed a closed subset
+over $\kappa$ containing it would contain $B$ and hence the general row
+$p$.
+
+The relation $H_u\subset\Delta_y$ is closed in $(y,u)$.
+To justify specialization here, the universal hyperplane pullback on
+$Q$ is a relative effective Cartier divisor. Its equation is injective
+on every fibre of the ambient product by nondegeneracy. The local
+criterion for flatness makes that divisor flat over the hyperplane
+space, and it is of finite presentation. Thus the open part where
+$(y,x)\notin\Delta$ has open image after adjoining $y$
+\cite[Tags~00MF and~01UA]{Stacks}. Its complement is the asserted closed
+relation. Properness of $B\times\PP(W)\to B$ now specializes the
+closure of $(z,v)$ to a point over $z_0$. Uniqueness forces that point
+to be $v_0$. Consequently
+\begin{equation}\label{eq:lg-vdim}
+                              e:=\dim_Kv\ge r_0.
+\end{equation}
+
+Let $E$ be the $K$-locus of $(z,v)$ and write $d=\dim E=\dim_Kz$.
+Since $W$ contains $v$, dimension counting gives
+$hr+\ell\le d+(h-1)r$, so $d\ge\ell+r$.
+Conversely cut $E$ by $u\in\PP(W)$. This imposes $r$ linear
+equations. On the open where $E\to P$ is quasi-finite its image lies
+in $B(W)$, whose local dimension at $z$ is $\ell$. The height bound
+therefore gives $d-r\le\ell$. Thus
+\begin{equation}\label{eq:lg-rowdim}
+                         d=\ell+r\ge s-M.
+\end{equation}
+Equality says that $W$ is a general $h$-plane through $v$ over
+$\overline{K(z)}$.
+
+For every finite tuple $C$ algebraic over $K(z)$ we have
+\begin{equation}\label{eq:lg-conditioning}
+                 \dim_{K(W)}C\ge\min(\dim_K C,k).
+\end{equation}
+Indeed put $g=\dim_KC$ and $g'=\dim_{K(C)}v$.
+The $r$ general hyperplanes through $v$ cut its $g'$-dimensional locus
+over $\overline{K(C)}$ to dimension at most $\max(0,g'-r)$.
+Thus
+\[
+ \dim_{K(W)}C\ge g+g'-r-\max(0,g'-r)
+                  \ge\min(g,e-r)\ge\min(g,k).
+\]
+Here $g+g'\ge e$ and \eqref{eq:lg-vdim} give the last two inequalities.
+The code of $H_v$ determines $v$, because its image closure spans
+$v^\perp$. In particular this code has at least $k$ parameters even
+with $W$ fixed.
+
+\subsection{Residual components and multiplicity}
+
+At the general pair under discussion write the effective divisors on
+$Q$ as
+\begin{equation}\label{eq:lg-residual}
+              \Delta_z|_Q=aH_v+R_z,\qquad
+              \alpha^*(v^\perp)=mH_v,
+\end{equation}
+where $R_z$ does not contain $H_v$ and $a,m$ are positive integers.
+We claim that
+\begin{equation}\label{eq:lg-resdim}
+                              \dim_K R_z\le M.
+\end{equation}
+The code here records all reduced component supports. Multiplicities
+are discrete and add no transcendence degree.
+
+Suppose instead that this dimension is at least $k$. By
+\eqref{eq:lg-conditioning} the residual codes still have at least $k$
+parameters over $\overline{K(W)}$. Choose $k$ algebraically independent
+coefficient entries from them. At position $i$ choose either the
+residual component supplying its entry or $H_v$. Each of the $2^k$
+lists satisfies Lemma~\ref{lem:overlap}. A sublist using $H_v$ has at
+least $k$ parameters, and a sublist without it has its chosen independent
+entries. Since there are finitely many lists, one common general tuple
+in $Q^k\times X^{\ell-k}$ has a general lift on $B$ for every list.
+Their rows are distinct. At a position of disagreement one lift lies
+on its intrinsic $H_v$ and the other avoids that component. Uniqueness
+of $v$ for a fixed row makes coincidence impossible, regardless of
+residual labelling.
+
+These rows are isolated on $B$. At each of them $B$ is its sole local
+component in the common base of $Z$ and is smooth of dimension $\ell$.
+The first $\ell$ equations therefore leave a germ in $P$ of dimension
+at most $s-\ell$. Add $s-\ell$ general columns from the irreducible
+$Z$ to isolate all these rows simultaneously. No remaining
+positive-dimensional germ lies in the common base, so each cut can
+be made simultaneously at the finitely many rows. There are now $s$
+columns and at least $2^k$ isolated common rows. Lemma~\ref{lem:length}
+contradicts $D<2^k$. This proves \eqref{eq:lg-resdim}.
+
+We record the multiplicity fact needed to compare linear ranks.
+
+\begin{lemma}\label{lem:mult}
+Let a prime divisor of coefficient one in a variety smooth over an
+algebraically closed field dominate an integral parameter variety.
+The coefficients of its geometric generic fibre, when that fibre is
+a divisor in the corresponding smooth fibre of the ambient variety,
+are powers of the characteristic. In characteristic zero they are one.
+In \eqref{eq:lg-residual}, both $a$ and $m$ have this form.
+\end{lemma}
+\begin{proof}
+For the first assertion pass to the function field of the parameters.
+Separable extension preserves reducedness. After separable closure,
+choose a finite purely inseparable extension over which each
+reduced geometric component is defined and geometrically reduced.
+The tensor product of the generic field of a component before this
+extension with the extension field is an Artin local algebra. Its vector-space dimension is the extension
+degree, and its residue degree is also a characteristic power. Their
+quotient, the local length, is a characteristic power. This proves
+the assertion, including characteristic zero.
+
+For $a$, consider the total incidence divisor on the smooth open of
+$B\times Q$, after fixing $W$. Its prime underlying the general
+$H_v$ has coefficient one. Otherwise its equation is in the square
+of that prime ideal and all its differentials vanish on a dense open
+of the prime. Apply Lemma~\ref{lem:overlap} to the constant list $H_v$
+and complete the resulting star with columns of $Z$ as above.
+At each of its first $k$ columns the row differential vanishes on
+$T_zB$. The final $s-\ell$ equations vanish identically on $B$.
+The complete row rank is consequently at most
+$(s-\ell)+(\ell-k)=s-k$. Lemmas~\ref{lem:local} and~\ref{lem:length}
+would give $2^k\le D$. Distinct total primes cannot yield the same
+geometric generic component, since contraction recovers the prime.
+The first assertion therefore applies and proves the assertion for $a$.
+
+For $m$, use the smooth locus of the $K$-locus of $v$, of dimension
+$e$, as parameter space for the equation $\alpha(x)(v)=0$.
+Its derivative in the parameter direction is nonzero at a general
+point of $H_v$. Otherwise $\alpha(H_v)$ would lie in the annihilator
+of the affine tangent space to the cone over that locus. This
+annihilator has projective dimension $n-e-1\le M-1$, whereas
+$\dim\overline{\alpha(H_v)}=\mu-1>M-1$.
+The total divisor is reduced at this prime. Apply the first assertion
+again to obtain the assertion for $m$.
+\end{proof}
+
+\subsection{Freezing the residual divisor}
+
+Adjoin the code of $R_z$ to $K$ and take the algebraic closure. The
+reduced locus $L$ of $z$ over this field has dimension $\ell'$ with
+\begin{equation}\label{eq:lg-frozen}
+                         \ell'\ge d-M\ge s-2M.
+\end{equation}
+The mixed class map $m_P:P\to A^\vee$, for
+$A=\Alb_{\mathrm{rat}}(X)$, is the one in
+\cite[\S8, equation~(8.1)]{I}. It is constant on $L$.
+We give the detection argument since the field of definition of $L$
+need not be the original constant field.
+For independent general $z,z_1\in L$, the divisors
+$m\Delta_z|_Q$ and $m\Delta_{z_1}|_Q$ are linearly equivalent by
+\eqref{eq:lg-residual}. Thus $m(m_P(z)-m_P(z_1))$ restricts trivially
+to $Q$. Intersect $Q$ with the neighbourhoods of $s-2$ further general
+rows, independent of these data, and take the smooth projective
+completion of the smooth locus of the resulting integral curve.
+The map from its Jacobian to $A$ is surjective.
+Indeed its image abelian subvariety descends to $\kappa$ by rigidity
+of homomorphisms of constant abelian varieties. The quotient of $A$
+by this image is constant on the curve. Pair dominance for the curve,
+as all its cutting rows including $p$ vary, makes the quotient
+Albanese map constant on $X$. Its target must therefore be zero.
+This is precisely the argument of \cite[Lemma~8.4]{I}, using
+\cite[Theorem~6.2]{I}. In particular the dual pullback on degree-zero
+classes has finite kernel.
+
+The restriction of our class to the completed curve is supported on
+its finite boundary. The second assertion of
+Lemma~\ref{lem:units} makes this boundary class defined over the
+algebraically closed field containing the frozen data, the curve,
+and $z_1$, while $z$ remains general over that field. The finite kernel
+of pullback, and the finiteness of multiplication by $m$ on $A^\vee$,
+force $m_P(z)$ to be algebraic over that field. Thus its image on $L$
+has dimension zero. This proves constancy without a separability
+assumption on either homomorphism.
+
+Put $c=s-\dim\overline{m_P(P)}$. The family $L$ lies in a reduced
+component $S$ of a generic class fibre, so $c\ge\ell'$. When the
+class map is constant take $S=P$. Over the algebraic closure of its
+class field, a general point of $S$ is general in $P$ over $\kappa$.
+Every component of the generic class fibre has this property, so the
+argument may be transported to each of them.
+The Poincar\'e formula identifies the row sections on $S$ with sections
+$s_y$ of one line bundle $\mathcal L$ on the fixed affine $X$.
+Their span is finite-dimensional, since the section on an affine
+row open is a finite sum of tensors. Let
+\[
+ \phi:S\dashrightarrow\PP(\Span\{s_y:y\in S\}),\qquad
+ y\longmapsto[s_y],
+\]
+and denote its image closure by $Y_S$.
+Separation makes this map generically injective on geometric points.
+Its differential is injective as well. A tangent vector killed
+projectively gives a multiple of $s_y$ upon differentiation, so its
+differentials at all actual incident columns vanish. Star separability
+makes their row normals span the whole cotangent space. The vector
+is zero. Hence $\phi$ is birational and is an isomorphism on dense
+opens, even for an inseparable class morphism.
+
+We bound the rank of the sections from $L$ after restriction to $Q$.
+Fix a general $z_1\in L$ and its point $v_1$. For $u\in V$ denote the
+corresponding linear form by $\ell_u$. Equation~\eqref{eq:lg-residual}
+shows that
+\begin{equation}\label{eq:lg-unit}
+ \left(\frac{s_z|_Q}{s_{z_1}|_Q}\right)^m
+ \left(\frac{\alpha^*\ell_{v_1}}{\alpha^*\ell_v}\right)^a
+\end{equation}
+is a unit on $Q$. By Lemma~\ref{lem:units}, over the algebraically
+closed field of the frozen data and $z_1,v_1$, it is a constant multiple
+of a fixed old unit. On a fixed normal projective compactification,
+this follows also by recording its integer orders at the finitely
+many boundary primes. These orders are fixed at the geometric generic
+point of $L$, and a rational function with their fixed divisor is
+unique up to scalar.
+The unpowered forms $\alpha^*\ell_v$ span rank at most $s$.
+Raising elements of a function field to a characteristic power
+preserves linear rank over algebraically closed constants. One
+implication follows by Frobenius, and the converse by taking roots
+of the scalar coefficients of a linear relation. Lemma~\ref{lem:mult}
+and \eqref{eq:lg-unit} therefore give rank at most $s$ for the
+restricted sections themselves.
+
+The kernel of restriction in their span has dimension at most one.
+For this assertion $p$ and $L$ may have different classes.
+Take a normal projective compactification $\overline X$ over $\kappa$
+on which the rational Albanese map extends, by closing its graph and
+normalizing. Extend the fixed column bundle over its smooth locus by
+closing a divisor. The complement of this locus has codimension at
+least two, and every Poincar\'e twist extends over $\overline X$.
+The rational incidence section has fixed orders along the finitely
+many product boundary primes. Both $p$ and a general row of $L$
+are general over $\kappa$, so they realize these same orders.
+Every linear combination of the sections from $L$ has at least these
+orders. A kernel section divided by $s_p$ has no poles on $X$, because
+it vanishes on the reduced integral $\Delta_p$, and none on the
+boundary by the order comparison. It extends by normality to a section
+of the algebraically trivial difference twist on $\overline X$.
+A nonzero section of an algebraically trivial line bundle on a
+projective integral variety has no zero divisor. Indeed a nonzero
+effective divisor has positive intersection with a sufficiently high
+power of an ample divisor, whereas an algebraically trivial class has
+zero intersection. Such a section trivializes the bundle, whose
+section space then consists only of constants. The kernel dimension
+is at most one, as asserted.
+
+Let \(Y_0=\overline{\phi(L)}\) in the projective section space. We have
+proved
+\begin{equation}\label{eq:lg-span}
+   \dim Y_0=\ell'\ge s-2M,\qquad \dim\langle Y_0\rangle\le s .
+\end{equation}
+Moreover \(Y_0\) contains a general point of \(Y_S\) over the
+algebraic closure of its class field, namely \(\phi(z)\). Indeed
+\(z\) is general over \(\kappa\), and its class has dimension \(s-c\)
+over that field.
+
+\subsection{A rational class fibre}
+
+We finish the proof of Proposition~\ref{prop:large} by bringing the
+retained graph back into the argument. The affine column open has
+been fixed throughout, and $m_P$ is defined over $F$ by
+\cite[\S8.1]{I}. There are $\gg q^s$ rows of retained degree
+$\gg q^{s-1}$ and $O(q^{s-c})$ class values, with $O(q^c)$ rows in
+each fibre on the exact-dimension open. A positive proportion, in the
+sense of these orders, of the class values therefore carry
+$\gg q^c$ such rows. These values can be selected generically over
+the original constants in a further pseudofinite elementary extension.
+Indeed every fixed proper subvariety of the class image has only
+$O(q^{s-c-1})$ values. Requiring avoidance of finitely many such loci
+leaves eligible values. Use the ultrafilter of marked choices from
+Section~\ref{sec:scheme}, retaining the same lower bound in the factors.
+
+A reduced geometric fibre component carrying $\gg q^c$ selected rows
+is invariant under Galois. Otherwise its rational points lie in its
+intersection with a distinct conjugate, which has dimension at most
+$c-1$. It thus descends over the enlarged pseudofinite field, which
+is perfect. Its smooth open has a rational point. The incidence bundle
+on its product with $X$ descends as an exterior product by
+\cite[Lemma~8.2]{I}. Trivializing only the row factor supplies a rational
+section model. Two geometric identifications change it by a fixed
+column factor and scalar row factors, by the product-units argument
+in that lemma. Their projective models are linearly isomorphic.
+Thus the descended \(Y_S\) has \(\gg q^c\) good rational projective
+points. It also has a subvariety satisfying \eqref{eq:lg-span}
+through a general point over the new algebraically closed constants.
+To see this, take a general row \(z'\) of the selected component
+over those constants. It is general in \(P\) over \(\kappa\), by
+genericity of its class. Transport the data at \(z\) to \(z'\)
+by an isomorphism over \(\kappa\), enlarging the algebraically closed
+field as needed. The transported component is the selected one,
+as \(z'\) lies on a unique reduced component of its fibre. The
+projective change of model just described preserves the span bound.
+
+To evaluate sections of the column bundle, choose a finite affine
+cover of $X$ over the enlarged field on which the bundle is trivial
+on each chart. Use the first chart containing the column. Changing
+charts multiplies the evaluation vector by a nonzero scalar.
+This keeps every column of $X$ and presents row sections as
+projective linear forms in a fixed finite vector space. Every selected row has
+$\gg q^{s-1}$ retained zeros and $O(q^{s-1})$ total zeros on the
+fixed target of size $O(q^s)$. Apply Lemma~\ref{lem:pivot} with
+$e=s$. In every rational vector subspace of rank $R$ the good
+projective points number
+\[
+                        O(q+q^{R-s+1}),
+\]
+which also gives $O(q+q^{R-c+1})$ since $c\le s$. The bounded multiplicity of projective forms preserves
+the lower count. Since $c\ge\ell'\ge s-2M\ge2$, all hypotheses of
+Theorem~\ref{thm:tangent} apply in projective dimension $c$ with
+point-bound parameter \(c\). Apply the span bound of that theorem
+with \(\delta=c-\ell'\) and \(\nu\le s-\ell'\) from \eqref{eq:lg-span}.
+We get
+\[
+ s\le (s-c)+2+12(c-\ell')+7(s-\ell')
+     =2+19(s-\ell')-11(s-c)\le2+38M .
+\]
+This proves Proposition~\ref{prop:large}.

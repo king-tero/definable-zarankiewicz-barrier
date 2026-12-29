@@ -1,0 +1,4 @@
+linear 433 old 862 new 1022
+quadratic 865 old 372816 new 524286
+degree branches: M = 3..512, asymmetric words from M = 9
+both widths: s = 400..900, 10000

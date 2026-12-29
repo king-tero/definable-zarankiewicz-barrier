@@ -1,0 +1,146 @@
+\section{From a packing to a degree estimate}\label{sec:scheme}
+
+Put $N=2s-1$. Suppose Theorem~\ref{thm:packing} fails. Take a
+sequence with $q\to\infty$, at least $\delta q^N$ edges on the
+chosen sets, $o(q^s)$ missing rows and maximum packing size $o(q^N)$.
+This follows by taking both proposed constants to zero while increasing
+the field-size threshold. Delete the edges of a maximal packing.
+There are still $\gg q^N$ surviving edges and they satisfy
+\begin{equation}\label{eq:side}
+       \text{each set of $s$ distinct columns has at most }
+            B_0=t-1\text{ common rows}.
+\end{equation}
+Only the smaller side of the rectangle is prescribed as input.
+In particular, $B_0<2^{s-2}$ by~\eqref{eq:range}.
+
+\subsection{Separating the two graphs}
+
+There is a minor difficulty before we can use the geometric
+construction. The whole definable graph could have as many as
+$q^{2s}$ edges. A graph on the chosen columns may even have most of
+its edges at a few excluded rows.
+
+By counting $s$-sets of neighbours of a row, a graph satisfying
+\eqref{eq:side} on $m$ rows and $n$ columns has
+$O(nm^{1-1/s}+m)$ edges. Applied before restoring the deleted edges,
+this gives $e_G(A,C')=O(q^N)$. Partition the columns of $G$ by their
+degrees to \emph{all} rows, using the uniform definability of the
+counting strata in~\cite[Theorem~3.7 and Proposition~3.8]{CDM}.
+No stratum of order greater than $q^s$ occurs for large $q$, since
+the whole row set has size $O(q^s)$. There are three cases.
+\begin{itemize}
+\item Columns of degree $O(q^{s-2})$ carry only $O(q^{N-1})$ edges.
+\item A column of degree comparable to $q^s$ still has $\gg q^s$
+neighbours after removing the missing rows. Hence $C'$ contains only
+$O(q^{s-1})$ such columns by the upper bound on $e_G(A,C')$.
+Substituting this many columns and $O(q^s)$ rows, their surviving
+edges number
+$O(q^{N-1}+q^s)$ by the same star count.
+\item All remaining columns have degree comparable to $q^{s-1}$.
+\end{itemize}
+Restrict the definable graph to the last class, leaving its rows
+unchanged. This graph, denoted by $G_0$, has $\asymp q^N$ edges,
+and its arbitrary surviving subgraph has $\gg q^N$ edges.
+On the selected parts of $G_0$ only $o(q^N)$ edges were deleted.
+All three assertions will be used separately. In particular we shall
+avoid applying a definable counting theorem to the survivor set.
+
+\subsection{Fields, parameters and point counts}
+
+We give details of our conventions because two uses of generic points
+in the proof require rational data. Fix a nonprincipal ultrafilter
+on the sequence and write $F$ for the ultraproduct of the fields,
+$\kappa=\overline F$. An assertion about the factors is understood
+on a set in this ultrafilter. Constants in order estimates are
+standard real numbers. A failure of a uniform assertion would give
+a sequence with this same failure. We can therefore pass to
+ultraproducts in the contradiction argument.
+
+We use the conventions of~\cite[Section~3.1]{I}. The field $F$
+is perfect. On each fixed finite extension of $F$ we have the
+automorphism induced by $x\mapsto x^q$ in the finite factors.
+They give a compatible topological generator $\sigma$ of
+$\Gal(\kappa/F)$. Further ultraproducts of marked choices in the
+factors will give elementary extensions of $F$, with the same
+generator on $\kappa$. Indeed a formula in the original parameters
+has truth value independent of a marked choice. Working on each
+extension of fixed degree gives compatibility by the same argument.
+
+Here is how to retain counts for sets that need not be definable.
+Take the index set of pairs $(i,u)$, where $i$ indexes a finite factor
+and $u$ is an eligible choice in that factor. Eligibility includes
+all required numerical lower bounds, with fixed constants, even when
+they concern an arbitrary set of retained edges. Use an ultrafilter
+extending the pullback of the original one and requiring avoidance of
+each proper closed subset of the parameter image over $\kappa$.
+In each application point counts show that every finite list of such
+exclusions still leaves eligible choices on a member of the original
+ultrafilter. This gives the finite intersection property.
+The resulting field is an elementary extension as above. The chosen
+parameter is general over $\kappa$, and the counts hold in its finite
+factors by construction. We need no first-order expression for a
+cardinality bound on the retained graph.
+
+Every auxiliary variety and morphism used to count points has
+a fixed finite presentation once chosen over $F$. We use spreading
+on opens as in~\cite[Section~3.1]{I}. In particular, dimension,
+geometric integrality, smoothness and the finite diagrams on the
+indicated opens hold in the factors. These are finite-presentation
+assertions. One can descend the data to a finitely generated
+subring, use the constructible conditions at the generic point and
+invert finitely many nonzero elements. For geometric irreducibility
+and fibre dimensions see~\cite[Tags 0559 and 05F6]{Stacks}.
+Fixed-format varieties of dimension $a$ contribute $O(q^a)$
+rational points, uniformly also in a fixed family. A geometrically
+integral variety defined over the ground field contributes
+$q^a+O(q^{a-1/2})$ by Lang--Weil~\cite{LW}. The upper estimate
+also applies to the rational points lying on a proper geometric
+exception defined over a fixed extension. For instance, one can
+expand its equations in a basis of that extension.
+
+We write $\dim_L z=\trdeg_L L(z)$ for a tuple, and
+$\operatorname{loc}(z/L)$ for its reduced locus. We take algebraic
+closures in a common sufficiently large algebraically closed field.
+For a subvariety over an algebraically closed field in a fixed chart, a \emph{code} records its reduced
+projective closure by the spaces of homogeneous equations through
+a degree sufficient to generate its ideal. We take reduced row
+echelon bases in a fixed monomial order. Such a code recovers the
+variety over its field of definition and is equivariant for field
+automorphisms. Any two sufficient degree cutoffs give the same
+field, since the higher spaces are obtained by linear algebra.
+Components can be listed over finite extensions. For divisors we
+also record the multiplicities. This convention avoids any
+assumption that an arbitrary choice of defining equations descends.
+
+\subsection{The degree to be estimated}
+
+Proposition~\ref{prop:model} constructs an incidence variety with a
+space $P$ of rows and a space $X$ of columns. A matrix entry becomes
+a point of a divisor $\Delta$ in $P\times X$. For $s$ general
+columns, let $D=D_P$ be the number of their common geometric rows.
+The analogous number for $s$ general rows is $D_X$. Keeping the
+first degree separate is essential. The rational-point argument
+must start with the columns we have retained. Throughout the
+degree argument write $M=\lfloor\log_2 D\rfloor$.
+
+\begin{theorem}[One geometric degree]\label{thm:degree}
+In the model of Proposition~\ref{prop:model},
+\[
+              D\ge\max\{2s-2,\ 2^{\lceil s/48\rceil}\}.
+\]
+\end{theorem}
+
+\begin{proof}
+The first bound is part of the proposition and gives $M\ge3$.
+To prove the second bound we show that $s\le48M$.
+At a general row the tangent hyperplanes
+to the incident column divisors form a family of some dimension $\mu$.
+For $\mu\ge3M+3$, Proposition~\ref{prop:large} gives $s\le2+38M$.
+For $\mu\le3M+2$, Proposition~\ref{prop:small} gives $s\le48M$.
+\end{proof}
+
+Thus $D\ge t+2$ throughout~\eqref{eq:range}. Section~\ref{sec:transfer}
+explains the loss of two solutions when passing to the ground field.
+The proof of Theorem~\ref{thm:degree} uses the upper bound on common
+rows only on a dense subgraph. The passage back to the ground field
+also uses the full definable graph, where this upper bound may fail.

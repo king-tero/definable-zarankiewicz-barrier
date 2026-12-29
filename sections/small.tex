@@ -1,0 +1,716 @@
+\section{Few normal directions}\label{sec:small}
+
+When the normal image has small dimension, many columns share a
+normal. Asking a row to contain a whole fibre of the normal map
+then looks promising, since all the equations together use only
+one linear condition at the original row. We shall make this count
+on successive row subvarieties, including singular ones. A descent
+will give a family in which almost all the variation of a divisor
+comes from components made of whole fibres.
+
+\begin{proposition}\label{prop:small}
+In the model of Proposition~\ref{prop:model} let \(\mu\) be the
+dimension of the normal image at a general row.
+If \(\mu\le3M+2\), then \(s\le48M\).
+\end{proposition}
+
+\subsection{A moving degree on row subvarieties}
+
+We first extend the ordinary star degree to arbitrary subvarieties.
+This extension is needed because the common row loci below need not be
+smooth or have their expected dimensions.  All constructions in this
+subsection take place over an algebraically closed extension of $\kappa$.
+We use the product open from Proposition~\ref{prop:model}, on which every
+row divisor is geometrically integral and reduced, its good open is
+smooth over rows, and its incident normals span the row cotangent space.
+
+For an integral subvariety $C\subset P$ of dimension $f>0$, consider
+its incidence with $f$ ordinary columns.  The good star is integral,
+smooth over $C$, and has dimension $sf$.  Its projection to $X^f$ is
+dominant and generically finite.  Indeed, at any closed point $r\in C$
+one can choose $f$ incident good columns isolating $r$ on $C$.
+The spanning of the normals says that their local equations generate
+the maximal ideal on $P$.  Thus some such equation cuts each
+positive-dimensional germ properly.  Irreducibility of the good row
+neighbourhood permits simultaneous avoidance of the finitely many
+components at every successive step.  The resulting isolated point
+makes the projection quasi-finite there, and equality of dimensions
+proves the assertion.  Define $w(C)$ to be its function-field degree,
+including the inseparable degree, and put $w(\{r\})=1$.
+These degrees are unchanged by algebraically closed extension or by
+replacing $C$ by a dense open.  The separability in
+Proposition~\ref{prop:model} gives $w(P)=D$.
+
+\begin{lemma}\label{lem:small-budget}
+For every integral $C\subset P$ and every closed $r\in C$ one has
+\begin{equation}\label{eq:small-multiplicity}
+ e_r(C)\le w(C).
+\end{equation}
+For any $\dim C$ fixed columns, the number of distinct isolated common
+rows on $C$ is at most $w(C)$.  If these rows are smooth on $C$, their
+isolated scheme lengths have sum at most $w(C)$.
+If a column cuts $C$ properly, with integral divisor components $C_i$
+and generic lengths $m_i$, then
+\begin{equation}\label{eq:small-cut}
+ \sum_i m_iw(C_i)\le w(C).
+\end{equation}
+Consequently every component of the common row base of any collection
+of columns in $C$ has weight at most $w(C)$.
+\end{lemma}
+\begin{proof}
+Here is the local comparison underlying all the assertions.  At an
+isolated solution, complete the local ring of the star and the local
+ring of $X^f$.  Write these rings as $T$ and $R$, respectively.
+The ring $R$ is regular of dimension $sf$.  Isolation makes
+$\mathfrak m_RT$ primary to $\mathfrak m_T$, so completeness and
+Nakayama's lemma make $T$ finite over $R$.  Its rank is at most the
+generic degree $w(C)$.  More generally the sum of the ranks of any
+finite collection of isolated factors is at most $w(C)$.
+To check this even when other fibre points are not isolated, take a
+common affine neighbourhood of the nominated points.  After base change
+to $R$, its coordinate algebra surjects onto their completed finite
+factors.  Surjectivity holds modulo $\mathfrak m_R$ by projection onto
+the isolated Artin factors, and then holds by Nakayama, since the
+cokernel is a finite $R$-module.  Inverting the nonzero elements of $R$
+bounds the sum of the ranks by the generic field degree.
+
+For a finite $R$-module of rank $r_0$ and dimension $sf$, the leading
+coefficient of its length modulo $\mathfrak m_R^j$ is
+$r_0/(sf)!$.  This follows by comparison with a free module of full
+rank, whose kernel and cokernel are torsion, using Artin--Rees.
+Since $\mathfrak m_R^jT\subset\mathfrak m_T^j$, comparison with the
+Hilbert--Samuel polynomial gives $r_0\ge e(T)$.  For the good star
+$T$ is a power-series extension of $\widehat{\mathcal O}_{C,r}$,
+so $e(T)=e_r(C)$.  This proves \eqref{eq:small-multiplicity}.
+The multiplicity facts used here can also be found in
+\cite[Tag 0AZU]{Stacks}.
+
+For arbitrary fixed columns use the closed star.  The closed incidence
+is flat over rows, since its Cartier equation stays a nonzerodivisor
+on every fibre.  This is the fibrewise flatness criterion, or the local
+criterion in \cite[Tag 00MF]{Stacks} applied to that equation.
+Its Cartesian powers over $C$ remain flat, have integral geometric
+fibres, and are integral with the same generic degree as the good star.
+At isolated factors their dimension is $sf$, and the rank comparison
+just proved gives a positive rank for each factor.  This proves the
+bound for distinct points.  At a smooth row on $C$, the $f$ equations
+in the smooth product have the expected codimension.  The local ring
+is therefore a complete intersection and Cohen--Macaulay.  The parameters
+of $R$ form a system of parameters in its finite completed factor.
+Successively they are nonzerodivisors, so that factor is free over $R$.
+Its rank equals its special length, proving the stronger assertion.
+
+For \eqref{eq:small-cut}, fix the first column $x_1$ in the
+statement and suppose $f>1$. Choose $f-1$ general additional columns.
+On each $C_i$ their contribution has total length $w(C_i)$.
+These points avoid any prescribed proper closed subset of $C_i$,
+by the dimension count for stars.  In particular they avoid the
+intersections of components and the exceptions to the Cohen--Macaulay
+locus of $C$ along $C_i$.  That locus contains the generic point of
+$C_i$, whose local ring on $C$ is a one-dimensional domain.
+A composition series of the first divisor at that point spreads,
+away from the other components, to a filtration with $m_i$ quotients
+isomorphic to the structure sheaf of the reduced $C_i$ on a dense
+open. Smooth pullback by the additional-column incidence preserves
+this filtration. Over a common dense open of $X^{f-1}$ the stars of
+the $C_i$ are finite flat of ranks $w(C_i)$, with no point in the
+excluded loci. Their projections are generically finite, and these
+exclusions have smaller dimension. The thickened stars are finite
+there after further shrinking, by generic finiteness.
+Each quotient is flat over this base, so the filtration stays exact
+at a general closed tuple $(x_2,\ldots,x_f)$. Thus the isolated
+points over the fixed tuple $(x_1,\ldots,x_f)$ contribute
+$m_iw(C_i)$ in total for each $i$, including inseparable degrees.
+
+Now allow the first column to vary. The full star is
+Cohen--Macaulay near these points. The equation for the first
+incidence cuts properly on the integral pullback with $x_1$ free,
+so it is a nonzerodivisor there. The cut by the fixed $x_1$ on
+the additional-column star is likewise Cartier by flat pullback
+from $C$. The free completed factors over the completed local ring
+of $X^f$ at the tuple bound the sum of the contributions by $w(C)$.
+For $f=1$ the one-dimensional local domain gives the same argument
+without additional columns.
+
+Finally, Noetherianity reduces a common base to finitely many equations.
+Starting with $C$, follow a component containing the nominated base
+component.  Skip an equation when it contains the current component,
+and otherwise cut properly and apply \eqref{eq:small-cut}.  Stop when
+all equations vanish.  Maximality of the nominated base component says
+that this terminal component is the nominated one.
+\end{proof}
+
+A rank deficit can now be paid for before the intersection becomes
+isolated.  Suppose that a list of columns in $I_p$ has normals of
+rank $k$, and let $h$ be the largest dimension of a common row component
+through $p$.  Then
+\begin{equation}\label{eq:small-deficit}
+ s-k-h\le M.
+\end{equation}
+Indeed, begin with $k$ independent equations.  They cut a unique smooth
+germ of dimension $s-k$, with multiplicity one and weight at most $D$.
+Every remaining equation has zero linear part on that germ.
+Process these equations on reduced branches through $p$.  A vanishing
+equation leaves a branch unchanged.  A proper equation replaces it by
+its divisor components through $p$, multiplying the branch coefficient
+by the generic divisor length.  Keep separate copies if a component
+arises more than once.  Lemma~\ref{lem:small-budget} keeps the sum of
+coefficients times weights at most $D$.
+
+On a proper step, in a branch local domain $(R_0,\mathfrak m)$ the
+equation $g$ belongs to $\mathfrak m^2$.  For large integers $j$,
+\[
+ \operatorname{length}R_0/(g,\mathfrak m^j)
+ \ge\operatorname{length}R_0/\mathfrak m^j
+       -\operatorname{length}R_0/\mathfrak m^{j-2}.
+\]
+The image of multiplication by $g$ modulo $\mathfrak m^j$ is a
+quotient of $R_0/\mathfrak m^{j-2}$, which proves this inequality.
+Its leading term, and additivity of multiplicity over the divisor
+components, show that the sum of child multiplicities, with their
+coefficients, is at least twice the parent multiplicity.
+Every terminal branch has undergone at least $s-k-h$ proper steps.
+Equivalently, the sum of coefficient times multiplicity divided by
+two to the number of proper preceding steps never decreases.
+It follows that the terminal unnormalized sum is at least
+$2^{s-k-h}$.  By \eqref{eq:small-multiplicity} it is at most $D$,
+proving \eqref{eq:small-deficit}.
+
+\subsection{Divisors made of whole fibres}
+
+Fix a general row \(p\), set \(K=\overline{\kappa(p)}\) and
+\(n=s-1\), and use the normal map \(\alpha:Q\to\PP(T_p^*P)\).
+Normalize its image in the relative algebraic closure of the image
+field in $K(Q)$.  After shrinking, the resulting factorization has a
+flat surjective map
+\[
+ \pi:Q\longrightarrow U,
+\]
+where $U$ is smooth of dimension $\mu$, its map to the normal image is
+quasi-finite, and the geometric fibres of $\pi$ have irreducible
+supports of dimension $n-\mu$.  Relative algebraic closedness gives
+geometric irreducibility of the generic fibre \cite[Tag 054Q]{Stacks}.
+Its spreading is
+\cite[Tag 0559]{Stacks}.  No geometric reducedness of these fibres
+is assumed.
+
+For $z\ne p$, call a component of $\Delta_z|_Q$ vertical when it does
+not dominate $U$.  Equidimensionality makes its image a divisor.
+The inverse image of that divisor has irreducible support, since
+$\pi$ is flat with geometrically irreducible fibres.  Thus the vertical
+component is its entire reduced inverse image.  In particular it
+contains whole fibres.  The locus of whole fibres is closed, since it
+is the complement of $\pi(Q\setminus\Delta_z)$ and flat morphisms
+of finite presentation are open \cite[Tag 01UA]{Stacks}.
+Outside the images of vertical components this locus has codimension
+at least two.  A codimension-one component would otherwise yield
+another vertical divisor.
+
+For \(z\ne p\) write \(\mathcal V_z\) for the joint code of all
+vertical components. We may order the components after a finite
+extension. Our next lemma explains why we pass to a normalization.
+At a special row, new vertical components may appear. We need to
+distinguish them from the components we can obtain as limits of
+the old ones.
+
+\begin{lemma}\label{lem:vertical-extension}
+Work over an algebraically closed \(K'\supseteq K\).
+Let \(C\subset P\setminus\{p\}\) be an integral locally closed
+row variety over \(K'\) and \(\nu:N\to C\) its normalization.
+Suppose that \(\trdeg_{K'}\mathcal V_z\le a\) at a general row
+of \(C\). There is a closed set \(E\subseteq N\times Q\)
+with the following properties.
+\begin{enumerate}
+\item At a general \(b\in N\), the fibre \(E_b\) contains every
+vertical component for \(\nu(b)\).
+\item At every geometric \(b\in N\), we have
+\(E_b\subseteq\Delta_{\nu(b)}|_Q\), and the joint code of the
+divisorial components of \(E_b\) has transcendence degree at most
+\(a\) over \(K'\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use Chow forms and include the specialization argument.
+Choose a projective closure \(\overline Q\subseteq\PP^m\). Let \(\mathcal H\)
+parametrize ordered \(n\)-tuples of hyperplanes in \(\PP^m\).
+For an integral projective \(J\subseteq\overline Q\) of dimension
+\(n-1\), the tuples with common intersection meeting \(J\) form
+an irreducible hypersurface \(\mathcal H_J\) of \(\mathcal H\).
+Indeed the incidence with a point of \(J\) is a product of projective
+bundles over \(J\), of total dimension \(\dim\mathcal H-1\).
+It projects properly and has a finite nonempty fibre. Cut \(J\)
+to finitely many points by \(n-1\) general hyperplanes and put
+the last one through a surviving point. A smaller-dimensional \(J\)
+gives codimension at least two. The hypersurface recovers \(J\),
+since \(n\) general hyperplanes through a point outside \(J\)
+miss \(J\) in their common intersection, by the same dimension count.
+
+Over the geometric generic point of \(N\), take the product of the
+irreducible multihomogeneous equations of \(\mathcal H_J\) for
+the closures \(J\) of the vertical components. This is the
+Chow form of their reduced cycle \cite[pp.~23--24]{Samuel}.
+Use \(1\) for an empty list. Its projective coefficient vector
+costs at most \(a\) parameters over \(K'\). The vector is invariant
+under automorphisms over \(K'(N)\), since the list is intrinsic
+up to permutation. The coordinate ratios are therefore purely
+inseparable over \(K'(N)\). Raising the polynomial to a characteristic
+power if needed gives a polynomial \(R\) up to scalar with a rational
+coefficient map on \(N\), still of image dimension at most \(a\).
+
+Close the graph of this map in \(N\) times the projective space
+of polynomials of the given multidegree, and take its reduction.
+In \(N\times\overline Q\) close the full incidence on \(N\times Q\)
+and add \(N\times(\overline Q\setminus Q)\). The fibre of this
+closed set at \(b\) consists of the row restriction and the boundary.
+It has dimension at most \(n-1\), since the row \(p\) was removed.
+The condition that a tuple meet this fibre is closed in
+\(N\times\mathcal H\), by properness of \(\overline Q\).
+
+At any point of the graph closure over \(b\), every tuple
+annihilating the indicated polynomial must satisfy that meeting
+condition. Indeed this holds generically on the graph. The universal
+zero set on its product with \(\mathcal H\) is the closure of its
+generic fibre. It is cut out by a section of a line bundle, nonzero
+on every fibre since the coefficient vector is projective. Its
+components have codimension one, whereas a component over a proper
+subset of the graph would have codimension at least two.
+
+Thus in each geometric fibre the only possible irreducible factors
+come from finitely many divisorial components of the given union.
+The multidegree bounds their multiplicities. This gives just finitely
+many projective polynomials, also in the constant case. The graph
+closure is proper and quasi-finite over \(N\), hence finite. Being
+birational over a normal variety it is isomorphic to \(N\)
+\cite[Tags 02LS and 0AB1]{Stacks}. We now have a polynomial up to
+scalar at every point of \(N\). Its coefficient vector lies in the
+closure of the original image, so it costs at most \(a\) parameters.
+
+Include \(x\in Q\) in \(E_{b}\) if this polynomial vanishes on
+all tuples of hyperplanes through \(x\). This is a closed condition,
+as is seen by expanding in local coordinates on the bundles of
+hyperplanes through the point. The space of such tuples is irreducible,
+so one factor must already vanish identically on it. The recovery
+property of \(\mathcal H_J\) shows that \(E_{b}\) is the union
+in \(Q\) of the corresponding divisors. Their codes are algebraic
+over the coefficients with \(K'\), as required.
+\end{proof}
+
+\subsection{A descent by whole fibres}
+
+We prove Proposition~\ref{prop:small} by contradiction. Suppose
+\(s>48M\). We may use \(M\ge9\). Indeed \(M\ge3\) gives
+\(s\ge145\), so \(D\ge2s-2\) gives \(M\ge8\). Repeating with
+\(s\ge385\) gives \(M\ge9\).
+
+We will find a large row family of weight at most \(D\) on which the
+vertical components vary in at least \(36M\) parameters. We first
+find a single row with at least \(37M\) parameters of variation. The distinction
+matters because this row might be special in the ambient row variety.
+
+Choose \(k=38M\) jointly general \(u_i\in U\) over \(K\).
+Impose all columns of the \(k\) fibres \(\pi^{-1}(u_i)\).
+Finitely many equations suffice by Noetherianity, and their normals
+have rank at most \(k\). Let \(B\) be a largest component through
+\(p\) of their common row locus. By \eqref{eq:small-deficit},
+\[
+                   h:=\dim B\ge s-k-M>0 .
+\]
+Take \(z_*\) general on \(B\) over the algebraic closure of
+\(K(u_1,\ldots,u_k)\). It differs from \(p\) and is general over
+\(\kappa\), since \(B\) contains \(p\).
+
+Put \(d_*=\trdeg_K z_*\). Each \(u_i\) lies in the proper locus
+of whole fibres for \(z_*\). If exactly \(j\) of them belong to its
+divisorial components, counting parameters in both orders gives
+\[
+ k\mu+h\le d_*+k(\mu-2)+j\le d_*+k(\mu-1).
+\]
+Thus \(d_*\ge s-M\) and \(j\ge k-M\). Given \(\mathcal V_{z_*}\)
+each of the \(j\) selected points lies on a specified divisor of \(U\).
+They are jointly general over \(K\), so
+\begin{equation}\label{eq:small-start}
+         \trdeg_K\mathcal V_{z_*}\ge j\ge37M .
+\end{equation}
+
+\medskip
+\noindent\emph{The descent step.}
+Start with \(K_0=K\) and \(C_0=P\setminus\{p\}\). At step \(i\)
+we have an integral row family \(C_i\) over an algebraically closed
+\(K_i\) with \(z_*\in C_i\) and \(w(C_i)\le D\). We maintain
+\begin{equation}\label{eq:small-gap}
+ d_i:=\trdeg_{K_i}z_*=d_*-i,\qquad
+ 0\le\dim C_i-d_i\le s-d_*-i .
+\end{equation}
+In particular \(i\le M\). The chain rule gives
+\[
+  \trdeg_{K_i}\mathcal V_{z_*}\ge 37M-i\ge36M .
+\]
+Here \(\mathcal V_{z_*}\) is algebraic over \(K(z_*)\), so its
+loss of transcendence degree is at most the loss of \(z_*\).
+The fields \(K_i\) themselves may have gained far more parameters.
+
+Stop if the vertical list at a \emph{general} row of \(C_i\)
+has transcendence degree at least \(36M\) over \(K_i\).
+Otherwise apply Lemma~\ref{lem:vertical-extension} with \(a=36M-1\)
+and choose a lift \(b\) of \(z_*\) to the normalization \(N\) of
+\(C_i\). There is a vertical component \(J\) at \(z_*\) which is
+neither defined over \(K_i\) nor contained in \(E_b\). Otherwise
+the entire list is algebraic over \(K_i\) and the codes of the
+divisorial components of \(E_b\), a contradiction.
+
+Choose \(u\) general on the base divisor of \(J\) over
+\(\overline{K_i(z_*)}\), which includes \(b\). This \(u\) is
+general on \(U\) over \(K_i\). Indeed a proper \(K_i\)-subvariety
+containing it would have that divisor as a component, defining
+also \(J\) over \(K_i\). Its fibre lies on the row \(z_*\) and
+is not contained in \(E_b\), by the choice of \(J\) and openness
+of \(\pi\). With \(K_{i+1}=\overline{K_i(u)}\) we have
+\[
+        \trdeg_{K_{i+1}}z_*=d_i+(\mu-1)-\mu=d_i-1.
+\]
+We claim that the same fibre costs the ambient family at least
+\emph{two} dimensions.
+
+Consider all \((b',u')\in N\times U\) satisfying
+\[
+ \pi^{-1}(u')\subseteq\Delta_{\nu(b')},\qquad
+ \pi^{-1}(u')\not\subseteq E_{b'} .
+\]
+The first condition is closed and the second open, by openness
+of the base change of \(\pi\). At general \(b'\) the permitted
+\(u'\) have dimension at most \(\mu-2\), since \(E_{b'}\) contains
+all vertical components. At every other \(b'\) the dimension is
+at most \(\mu-1\) by separation. Hence the total dimension is at
+most \(\dim C_i+\mu-2\), also when \(\mu=1\) and the generic
+fibre is empty. Since \(u\) is general over \(K_i\), the fibre
+of this relation over \(u\) has dimension at most \(\dim C_i-2\).
+It contains \(b\).
+
+Take a component through \(b\) of the closed condition alone on
+\(N\) for this \(u\), and let \(C_{i+1}\) be its image in \(C_i\).
+This component meets the open condition, and normalization is finite.
+Thus \(C_{i+1}\) is integral over \(K_{i+1}\), contains \(z_*\)
+and has dimension at most \(\dim C_i-2\). This proves
+\eqref{eq:small-gap} at the next step.
+
+For the weight estimate the image need not be a component of the
+whole common base downstairs. Cut on \(N\) with the pullbacks of
+the column equations of \(\pi^{-1}(u)\). Follow a chain of components
+to the chosen one as in Lemma~\ref{lem:small-budget}. At each proper
+step the new component maps finitely onto a subvariety of codimension
+one in the previous image. It is therefore a component of the
+proper cut by that column on the previous image. Applying
+\eqref{eq:small-cut} downstairs at each step gives
+\(w(C_{i+1})\le w(C_i)\), as required.
+
+The nonnegative integer \(\dim C_i-d_i\) drops strictly at each
+step. We must stop with an integral family \(C=C_i\) such that
+\begin{equation}\label{eq:small-stop}
+ \dim C\ge s-2M,\qquad w(C)\le D,\qquad
+ \trdeg_{K_i}\mathcal V_z\ge36M
+\end{equation}
+for a fresh general row \(z\) of \(C\) over \(K_i\).
+As \(C\) contains \(z_*\), this \(z\) is general over \(\kappa\).
+
+\subsection{How many horizontal components can vary?}
+
+Call the remaining components of \(\Delta_z|_Q\) horizontal, and let
+\(\mathcal R\) be their joint code. We retain their multiplicities
+and order them on a finite labelling cover. We will show that
+\(\trdeg_{K_i}\mathcal R\le M/8\). In fact, if many horizontal
+components can vary, we can prescribe the positions at which a
+column lies on one of them. The number of choices will exceed
+the degree available on \(C\).
+
+Suppose otherwise. Put \(j=36M\) and \(r_0=\lfloor M/8\rfloor+1\).
+For each word of length \(j\) with \(r_0\) horizontal letters and
+\(j-r_0\) vertical letters, first choose \(r_0\) algebraically
+independent entries of \(\mathcal R\) over \(K_i\).
+Assign them to the horizontal positions. Then at each vertical
+position choose an entry of \(\mathcal V_z\) transcendental over
+\(K_i\) and all previously chosen entries. This is possible by
+\eqref{eq:small-stop}, since fewer than \(j\) entries have been
+chosen. At each position use a component supplying its entry.
+Repetitions are allowed. Every sublist of \(a\) positions has
+joint component code of transcendence degree at least \(a\).
+We need no independence of the two full lists.
+
+Write \(h'=\dim C\), so \(h'>j\). Lemma~\ref{lem:overlap}
+gives a dominant generically finite projection to \(Q^j\times
+X^{h'-j}\) for each word, by adding \(h'-j\) ordinary columns.
+We may require that the row is isolated on \(C\) by these equations
+and that each of the first \(j\) columns avoids all other components
+of its row restriction. We may also require that the vertical
+and horizontal labels are correct, by constructibility of the
+fibre dimensions. These conditions hold at the general point of
+each labelled incidence family. Their images contain dense opens
+of the target. Choose one tuple in the intersection of those opens.
+Different words must give different rows, since their components at
+a position of disagreement cannot coincide.
+
+The number of words is
+\[
+  \binom{j}{r_0}\ge (j/r_0)^{r_0}
+    \ge \left(\frac{288M}{M+1}\right)^{(M+1)/8}>2^{M+1}.
+\]
+Indeed \((j/x)^x\) increases from \(x=(M+1)/8\) to \(r_0\)
+as \(j/r_0>3\), and \(288M/(M+1)>256\) for \(M\ge9\).
+This contradicts the bound of \(w(C)\le D<2^{M+1}\) on isolated
+rows from Lemma~\ref{lem:small-budget}.
+
+Take the locus \(L\) of \(z\) over
+\begin{equation}\label{eq:small-freezing-field}
+                   K_L=\overline{K_i(\mathcal R)} .
+\end{equation}
+We include algebraic labels but do not adjoin \(z\).
+The conclusion is
+\begin{equation}\label{eq:small-L}
+       \ell:=\dim L\ge s-17M/8,\qquad w(L)\le D .
+\end{equation}
+For the weight, \(L\) is a component of the common base in \(C\)
+of all columns on the fixed horizontal supports. It lies in that
+base. If a larger component contained \(L\), its general row over
+\(K_L\) would still have each fixed support as a divisor component
+on \(Q\), by dimension and separation. The fixed codes would then
+be algebraic over that row and \(K_i\). Its transcendence degree
+over \(K_i\) would exceed \(\trdeg_{K_i}\mathcal R+\ell=h'\),
+impossible on \(C\). Lemma~\ref{lem:small-budget} proves the bound.
+Spreading the labelled components and taking the smooth locus of
+\(L\) gives a dense row open on which, outside the fixed horizontal
+supports, the incidence on \(Q\) is a union of whole \(\pi\)-fibres.
+
+\subsection{Two class maps of small image}
+
+We may now use $L$ from \eqref{eq:small-L}.
+Write $J=\Alb_{\mathrm{rat}}(P)$, let $a_P:P\to J$ be its pointed
+map, and let $m_X:X\to J^\vee$ be the mixed class map of the
+incidence.  These pointed data are defined over $F$, by the descent
+in \cite[\S8.1]{I}.  For an abelian subvariety $J_0\subset J$ put
+\[
+ f_{J_0}:P\longrightarrow J/J_0,
+ \qquad
+ g_{J_0}:X\xrightarrow{m_X}J^\vee\longrightarrow J_0^\vee.
+\]
+Let $J_0$ be generated by the differences of $a_P(L)$.
+It descends to $\kappa$, although $L$ need not do so.
+For example, prime-to-characteristic torsion is dense in an abelian
+subvariety, and all torsion points of the constant abelian variety $J$
+over an algebraically closed extension already belong to $J(\kappa)$.
+The closure of those torsion points defines $J_0$ over $\kappa$.
+The map $f_{J_0}$ is constant on $L$, so its image has dimension at
+most $s-\ell\le17M/8$.  Here the general point $z$ of $L$ is a general
+row over $\kappa$, which permits the fibre-dimension comparison.
+
+We next show that $g_{J_0}$ is constant on the reduced geometric generic
+fibre of $\pi$.  Let $A$ be the algebraic closure of the data of $L$
+and the generic base value in $U$. Choose $x'$ general on the
+reduced fibre over $A$, put $A'=\overline{A(x')}$, and choose $x$
+general on the same fibre over $A'$. Both points miss the fixed
+horizontal divisors. On the smooth row open of $L$ constructed
+above their column divisors have the same support, since outside
+the fixed supports incidence is constant along whole fibres.
+These divisors are proper. Indeed, take a row other than $p$ over the algebraic closure of
+the data of $L$ in this open. Separation of rows gives a column divisor
+distinct from $\Delta_p$, so it cannot contain $Q$. Both columns
+are general in $Q$ over the data of $L$ alone.
+The support for $x'$ is defined over $A'$, hence so are all primes
+of the divisor for $x$. Its multiplicities are integers, so its
+line-bundle class on this row open is also defined over $A'$.
+
+By the Poincar\'e formula of \cite[\S8.1]{I}, the difference class is
+the pullback of $g_{J_0}(x)-g_{J_0}(x')$ along the translated map
+$L\to J_0$.  To see why this detects algebraicity despite the open
+row domain, choose finitely many curves in that domain whose completed
+Jacobians together map onto $J_0$.  Such curves exist because the
+image differences generate $J_0$.  Points of a smooth connected
+variety can be joined by chains of curves.  If the curves already
+chosen generate a proper abelian subvariety, choose another chain
+whose image is nonconstant in its quotient.  Its addition strictly
+increases the generated abelian subvariety, so finitely many suffice.
+Choose the curves over $A'$, before
+$x$, and normalize their projective completions.  Their maps to $J_0$
+extend to those completions.  On each completed curve the difference
+bundle equals a bundle over $A'$ up to a divisor supported
+on the finite boundary.  Every integral boundary divisor is also
+defined over that field.  Dualizing the surjection from the product
+of these Jacobians to $J_0$ gives a map from $J_0^\vee$ with finite
+kernel.  Thus $g_{J_0}(x)$ is algebraic over $A'$.
+Since $x$ was independently general in an irreducible reduced fibre,
+$g_{J_0}$ is constant on that fibre.
+
+The alternative and the construction of $L$ are invariant under
+$\kappa$-isomorphisms of the general row.  Thus we may realize that
+row by a general $p$ represented by rational rows in a further
+marked ultraproduct. The distinguished Frobenius fixes $p$.  Use a cotangent frame
+over $F(p)$ when discussing its intrinsic normal map.  The preceding
+constancy means constancy on each reduced geometric generic component
+of that intrinsic map, independently of the chosen $K$-open $Q$.
+Let $J_1,\ldots,J_r$ be all conjugates of $J_0$ over $F$, and put
+$J_*=J_1+\cdots+J_r$.  This is a finite sum and descends to $F$.
+The elementary extension meets $\overline F$ in $F$, so the Frobenius
+still generates the action on these constant data.  Because it fixes
+$p$, each conjugate map has the same constancy property on the same
+geometric components of the intrinsic normal fibre.
+The map $J_*^\vee\to\prod_iJ_i^\vee$ has finite kernel, by dualizing
+the sum.  Therefore $g_{J_*}$ has image dimension at most $\mu$ on
+$Q$.  A general column on $Q$ is a general column of $X$ over
+$\kappa$ when $p$ varies.  Its fibre on $Q$ has dimension at least
+$n-\mu$, so its fibre on $X$ has at least that dimension.
+Also $f_{J_*}$ is still constant on the original $L$.
+Writing $f=f_{J_*}$ and $g=g_{J_*}$, we have proved
+\begin{equation}\label{eq:small-images}
+ a:=\dim\overline{f(P)}\le s-\ell\le17M/8,
+ \qquad b:=\dim\overline{g(X)}\le\mu+1\le3M+3.
+\end{equation}
+
+\subsection{A rational product with the same geometry}
+
+Set $d=s-a$ and $e=s-b$, so that $d\ge\ell$ and
+$e\ge s-3M-3$.  Both are at least two.
+At a general edge $(r,x)$, the reduced component $Z$ of the $g$-fibre
+through $x$ cannot be wholly incident to $r$.
+Indeed fix $x$ and this component over $\overline{\kappa(x)}$.
+The row $r$ is general in $\Delta^x$ over that field.  Containment
+would force $\Delta^x\subseteq\Delta^{x'}$ for every $x'$ in $Z$
+over that field, contrary to separation when $x'\ne x$.
+The same argument on the other side proves noncontainment of the
+component $S$ of the $f$-fibre through $r$.
+Consequently the incidence in their product is proper on both sides.
+Its dimension is at most $d+e-1$.  Since the full incidence has
+dimension $2s-1$, its image in
+$\overline{f(P)}\times\overline{g(X)}$ has dimension at least $a+b$.
+It is therefore dominant.
+
+We select the counting cell with these same geometric properties.
+Spread the generic components, their smooth marked opens and the
+noncontainment conditions.  On a fixed dense edge open each row has
+$O(q^{e-1})$ neighbours in its column component, and each column has
+$O(q^{d-1})$ neighbours in its row component.  The marked point lies
+on just one reduced fibre component and is smooth there.
+These conditions are constructible after a finite extension for
+labelling, and simultaneous conjugation makes their exceptional
+locus defined over $F$.  Removing that locus loses only
+$O(q^{2s-2})$ edges.  Pairs of base values number $O(q^{a+b})$,
+and each supports $O(q^{d+e-1})$ remaining edges.  Values in a fixed
+proper closed subset of the base product contribute only
+$O(q^{2s-2})$ edges, by dominance and the same fibre bound.
+The positive-density retained edges therefore supply a generic pair
+of values supporting $\gg q^{d+e-1}$ edges.  More precisely, exclude
+any fixed finite list of proper closed subsets before choosing a
+high-count pair, and pass to a further pseudofinite elementary
+extension $F'$ by the marked choices of Section~\ref{sec:scheme}.
+Write $k'=\overline{F'}$.
+
+If $a=0$, the row fibre is $P$, and if $b=0$, the column fibre is $X$.
+In general, one pair of geometric components $S,Z$ carries that edge lower bound.
+They descend to the enlarged pseudofinite field.  A rational marked
+point on a unique reduced geometric component fixes that component
+under Frobenius, and hence defines it over the field.  Restrict to
+smooth pointed opens.  The partial caps show that there remain
+$\gg q^d$ rows, each with $\gg q^{e-1}$ retained neighbours, and
+$O(q^e)$ columns in total.  They also justify later dense-open
+restrictions of either component, since a proper row subset costs
+$O(q^{d+e-2})$ edges and a proper column subset costs the same order.
+
+On this very product $S\times Z$, the incidence line bundle is an
+exterior product.  The row Albanese image lies in a translate of
+$J_*$, and the column mixed parameter restricted to $J_*$ is constant.
+The Poincar\'e formula therefore kills the mixed factor on the product.
+Apply \cite[Lemma~8.2]{I} to the pointed smooth opens to descend the
+exterior product to the enlarged field.  After trivializing on affine
+opens, write the actual equation as a sum of tensors of minimal length.
+Its row and column vectors each span their ambient spaces, by minimality.
+It defines a rational projective row map
+$\phi:S\dashrightarrow Y$, with $Y$ the image closure.
+Remove the loci of zero row vectors and zero column vectors, namely
+the rows containing all of $Z$ and the columns containing all of $S$.
+Noncontainment makes both loci proper, and the partial caps justify
+these restrictions.  A row vector is then nonzero and has at most
+$O(q^{e-1})$ total column zeros, while the retained lower bound is
+$\gg q^{e-1}$.
+Lemma~\ref{lem:pivot} applies with this value of $e$, even when $e<s$.
+It gives, counting row occurrences, at most
+\begin{equation}\label{eq:small-concentration}
+ O(q+q^{R-e+1})
+\end{equation}
+in every rational vector subspace of rank $R$.
+Equal projective images have bounded multiplicity by that lemma.
+The $\gg q^d$ rows therefore give $\gg q^d$ distinct images,
+so $\dim Y=d$ and $\phi$ is generically finite.
+In \eqref{eq:small-concentration} one may replace $e$ by
+$c=\min(d,e)$, which weakens the bound and ensures $2\le c\le d$.
+
+\subsection{Degree near a general image point}
+
+Theorem~\ref{thm:tangent} needs a subvariety of controlled degree
+through a general point of \(Y\). We now recover one from \(L\).
+
+Take a general row $z$ of the selected $S$ over $k'$, which contains
+all the data of the counting cell.
+It is general over $\kappa$, because $a+d=s$.
+Transport the original auxiliary construction to $z$ over $\kappa$,
+keeping $J_*$ fixed, and make its frozen field independent of the
+additional cell data over $\overline{\kappa(z)}$.
+Write $t=f(z)$ and $u$ for the selected column base value.
+The transported field $K_L$ of \eqref{eq:small-freezing-field}
+contains $t$, and
+\[
+ \trdeg_{K_L}z=\ell,
+ \qquad
+ \trdeg_{K_L(z)}u=\trdeg_{K_L}u=b.
+\]
+The second equality follows from genericity of the cell pair and
+independence in the transport.  Thus
+$\trdeg_{K_L(u)}z=\ell$.
+The component $S$ through $z$ is algebraic over $t$, and $Z$ is
+algebraic over $u$.  A geometric exterior-product presentation may be
+chosen over the algebraic closure of these two values.
+Hence $z$ remains general on the transported $L$ for that presentation,
+and $L\subset S$ by uniqueness of the component at $z$.
+Changing between two minimal presentations only changes the row image
+by a projective isomorphism.  Indeed the ratio of two product
+trivializations is a unit on a product, which factors into a row unit
+and a column unit by the unit factorization used in the proof of
+\cite[Lemma~8.2]{I}.  Minimal tensor presentations then differ by
+invertible changes of basis.  This identifies the geometric image
+with the counting image already selected.
+
+Put $Y_L=\overline{\phi(L)}$.  It has dimension $\ell$, since $\phi$
+is quasi-finite near the general row.  We claim
+\begin{equation}\label{eq:small-degree-image}
+ \deg Y_L\le w(L)\le D.
+\end{equation}
+Use the projective closure when taking this degree.
+The hyperplanes furnished by columns of $Z$ have empty common base,
+since the column vectors span the dual ambient space.
+Choose $\ell$ independently general such columns.
+At each step their hyperplane avoids every associated point of
+the previous section, and the Hilbert-polynomial differences give
+final total length $\deg Y_L$.
+A prescribed subset of dimension less than $\ell$ is avoided by the
+final intersection.  Indeed each of its points imposes a proper
+condition on every independently varying column, so the incidence
+with $\ell$ columns has dimension below that of the parameter space.
+Apply this to the complement of a finite flat open of
+$\phi|_L$, obtained by first restricting to the smooth affine
+trivialization domain and then taking the full preimage of a dense
+open of $Y_L$ on which this restriction is finite flat.  Such an open
+exists by generic finiteness and generic flatness.  If its rank is $r_0$, the pulled-back isolated
+lengths sum to $r_0\deg Y_L$.  These are the actual $\ell$ column
+equations on smooth rows of $L$, up to units.  The length assertion
+of Lemma~\ref{lem:small-budget} bounds their sum by $w(L)$.
+This proves \eqref{eq:small-degree-image}, including in the purely
+inseparable case.
+
+The point \(y=\phi(z)\) of \(Y_L\) is general on \(Y\) over \(k'\). By
+\eqref{eq:small-concentration} we can apply Theorem~\ref{thm:tangent}
+to \(Y\) with \(c=\min(d,e)\ge s-3M-3\).
+Use its degree bound with \(Y_0=Y_L\), \(\delta=d-\ell\le17M/8\)
+and \(m_0\le M\) by \eqref{eq:small-degree-image}. This gives
+\[
+       s-3M-3\le c\le 2+12\cdot17M/8+19M=2+89M/2 .
+\]
+Thus \(s\le5+95M/2<48M+1\) since \(M\ge9\).
+As \(s\) is an integer this contradicts \(s>48M\), completing
+the proof of Proposition~\ref{prop:small}.

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper when using these results."
+type: software
+title: "An exponential threshold for definable Zarankiewicz graphs"
+authors:
+  - family-names: "Quintero"
+    given-names: "Bernardo"
+    orcid: "https://orcid.org/0009-0001-4667-150X"
+version: "1.0.0"
+date-released: 2026-12-29
+license: Apache-2.0
+repository-code: "https://github.com/king-tero/definable-zarankiewicz-barrier"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: "Quintero"
+      given-names: "Bernardo"
+      orcid: "https://orcid.org/0009-0001-4667-150X"
+  title: "An exponential threshold for definable Zarankiewicz graphs"
+  url: "https://github.com/king-tero/definable-zarankiewicz-barrier"
+  year: 2026
+  month: 12

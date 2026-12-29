@@ -1,0 +1,167 @@
+\section{Returning to the chosen columns}\label{sec:transfer}
+
+We have proved that a general $s$-tuple of columns has at least
+$t+2$ common rows over the algebraic closure. Two steps remain.
+We need many tuples whose rows and labels are simultaneously rational,
+and we need these tuples inside our arbitrary choice of columns.
+
+Write $L_X,L_P$ for the column and row label spaces in
+Proposition~\ref{prop:model}, using the same symbols for their rational
+points in the finite factors. On $L_X^s$ consider the relation
+$\mathcal R$ of ordered tuples with distinct underlying columns and
+distinct original column projections, admitting $t$ common row labels
+in $\Gamma$ with distinct underlying rows and distinct original row
+projections. All $st$ labelled edges must be present. This is a fixed
+formula. It imposes neither membership in the chosen sets nor survival
+after the edge deletions.
+
+\begin{lemma}[Realizing a common mark]\label{lem:certificate}
+In the geometry of Proposition~\ref{prop:model}, suppose we have the
+following data over $F$, on dense opens.
+\begin{enumerate}
+\item A geometrically integral finite \'etale cover $T\to X$ with
+column labels recovered along a finite radicial surjection from a
+column-label stratum onto $T$.
+\item A geometrically integral variety $Y_0$ with a dominant generically
+finite map to $T\times_X I$ and a compatible map to the row labels $L_P$.
+Its rational points certify legitimate edges, with the recovered
+column label in a prescribed set $S$.
+\item The geometric action on the $D$ common rows of $s$ columns
+contains $A_D$, with $D\ge 2s-2$.
+\end{enumerate}
+Then $\gg q^{s^2}$ ordered tuples of $s$ labels in $S$ with distinct
+underlying and original columns admit at least $D-2$ distinct common
+rows. Each such row has a single rational label certifying all $s$ edges.
+\end{lemma}
+
+\begin{proof}
+We give the application of \cite[Sections~25--28]{I} with the parts
+exchanged. It uses the geometry of the two star maps and the degree
+caps on the full incidence. It needs no bound on the number of common
+neighbours in the retained graph.
+
+By \cite[Lemma~25.1]{I}, passing to $T^s$ preserves the alternating
+action. To insist on one label per common row, take the separable
+parts of the certificate and label maps. They remain compatible since
+a separable row-label element stays separable after adjoining the
+incidence field. The remaining finite radicial surjections are universal
+homeomorphisms, bijective on points over perfect fields.
+
+Take the relative algebraic closure of the row field $F(P)$ in the
+separable certificate field. On the resulting finite cover of $P$
+the general certificate fibre is geometrically integral, and it
+dominates the corresponding incidence fibre by generic finiteness
+and equality of dimensions. As in \cite[Section~26]{I}, the product of
+$s$ such fibres over the same lifted row gives the mark. Its total
+space has dimension $s+s(s-1)=s^2$ and gives a geometrically connected
+finite \'etale cover on an open of $T^s$. Each mark remembers one
+row label and all $s$ edge certificates. Bounded original projection
+fibres let us impose distinct original columns on this open.
+
+Here $D\ge12$, so the alternating case of
+\cite[Theorem~21.1 and Proposition~26.2]{I} applies.
+The arithmetic Frobenius coset has an element acting on the underlying
+rows by the identity or a transposition. By simultaneous correction
+we can fix a mark in each of at least $D-2$ row positions
+\cite[Proposition~27.1 and Corollary~27.2]{I}.
+Arithmetic realization \cite[Lemma~28.1]{I} yields $\gg q^{s^2}$
+rational input tuples with those marks simultaneously. Unique label
+recovery gives the conclusion as in \cite[Theorem~28.2]{I}.
+In particular $D-2\ge1$, so each input label passes the test for $S$.
+\end{proof}
+
+\begin{lemma}\label{lem:full-cell}
+Let $S\subseteq L_X$ be defined by a fixed formula, with parameters
+allowed to vary. If $S$ supports $\gg q^N$ edges of the full labelled
+relation, then
+\[
+                      |\mathcal R\cap S^s|\gg q^{s^2}.
+\]
+The implied constant may depend on the formula and the density.
+\end{lemma}
+
+\begin{proof}
+Following the cell argument in \cite[Proposition~4.1]{II}, we change
+the certificates and keep the incidence geometry. Choose a geometrically
+integral $s$-dimensional stratum of the column labels carrying
+$\gg q^N$ edges of the restricted relation. Such a stratum exists by
+equivariant stratification and the full degree bound $O(q^{s-1})$.
+Its separable part gives the cover $T\to X$ of
+Lemma~\ref{lem:certificate}. The stratum itself need not lie in $S$.
+
+The product $T\times_X I$ is geometrically integral by smoothness and
+geometric integrality of the fibres over $T$. Work on dense affine
+opens, losing only $O(q^{N-1})$ edges by the degree caps and bounded
+label multiplicities. Apply \cite[Lemma~3.1 and Section~5]{I} with
+membership in $S$ included in the formula and the row label as a
+coordinate. A top-dimensional piece $Y_0^S$ is geometrically integral
+and maps dominantly and generically finitely to $T\times_X I$, since
+both have dimension $N$ and the forgotten labels have finite fibres.
+Its row-label image has geometrically integral closure of dimension
+$s$ by dominance over $P$ and finiteness of the label map.
+This supplies the second hypothesis. Proposition~\ref{prop:model}
+gives the third. By Theorem~\ref{thm:degree} we may retain
+$t\le D-2$ of the marked rows. Their original projections are distinct
+at a shared column label, as required.
+\end{proof}
+
+\subsection{An arbitrary subset of a definable cell}
+
+\begin{proof}[Proof of Theorem~\ref{thm:packing}]
+Apply Tao's algebraic regularity lemma~\cite{Tao} in the form of Pillay and
+Starchenko~\cite[Corollary~1.3]{Pillay}, which applies in every
+characteristic. The nonempty label spaces and their finite powers
+can be presented as definable subsets of affine spaces, using disjoint
+charts. For each coordinate of $\mathcal R$ use the bipartition
+into that coordinate and the remaining $s-1$ coordinates. It gives
+partitions of $L_X$ and $L_X^{s-1}$ into boundedly many definable
+cells of bounded complexity. On each cell pair $U,V$ there is a
+density $d_{UV}$ such that for arbitrary $U'\subseteq U$, $V'\subseteq V$,
+\begin{equation}\label{eq:transfer-cut}
+ \left|\sum_{U'\times V'}(1_{\mathcal R}-d_{UV})\right|
+                \ll q^{-1/4}|U|\,|V|.
+\end{equation}
+The notation places the chosen coordinate first.
+
+Refine the $s$ partitions on the single-coordinate side together.
+Some cell $S$ carries $\gg q^N$ labelled lifts of surviving edges.
+It has bounded definable complexity, with parameters that may vary
+along the sequence. Among the finitely many formats choose one
+formula on a member of the ultrafilter. Let $C$ be the labels in $S$ projecting to the
+chosen columns $C'$. The full degree bound and $|L_X|=O(q^s)$ give
+$|C|\gg q^s$ and $\theta=|C|/|S|\gg1$. The function
+$f=1_C-\theta 1_S$ has sum zero on each cell $U$ of each original
+partition. Thus
+\[
+ \left|\sum_{\mathbf z\in L_X^s} 1_{\mathcal R}(\mathbf z)
+                f(z_i)\prod_{j\ne i}g_j(z_j)\right|
+              \ll q^{s^2-1/4}
+\]
+for all $0\le g_j\le1$. Indeed, on each cell pair the contribution
+from $d_{UV}$ vanishes. Apply~\eqref{eq:transfer-cut} separately
+to the positive and negative parts of $f$ and to the product on
+the remaining coordinates, writing bounded nonnegative functions
+as integrals of their level-set indicators. Now sum, using
+$\sum_{U,V}|U|\,|V|=|L_X|^s=O(q^{s^2})$.
+
+Replace the $s$ factors $1_C$ successively by $\theta 1_S$.
+Lemma~\ref{lem:full-cell} yields
+\[
+                |\mathcal R\cap C^s|
+                  =\theta^s|\mathcal R\cap S^s|+O(q^{s^2-1/4})
+                  \gg q^{s^2}.
+\]
+For each of these tuples fix one witnessing list of $t$ row labels.
+
+Each witnessed edge projects to $G_0\subseteq G$ with its column
+in $C'$. Hence only missing rows and deleted edges on $A,C'$ can
+spoil the witness. The missing $o(q^s)$ original rows account for $o(q^N)$ labelled
+edges by bounded projection multiplicity and the degree bound.
+On $A,C'$ we deleted only $o(q^N)$ original edges, again with
+bounded label multiplicity. A single bad labelled edge can occur
+in witnesses for at most $O(q^{(s-1)^2})$ tuples. Once its position
+is specified, every other column label is adjacent to its row label
+and has $O(q^{s-1})$ choices. Since $N+(s-1)^2=s^2$, some tuple
+keeps all its witnessing edges. It projects to a prescribed rectangle
+of surviving edges, contrary to~\eqref{eq:side}.
+\end{proof}

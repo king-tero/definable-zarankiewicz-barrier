@@ -1,0 +1,262 @@
+\section{Constructions over every finite field}\label{sec:examples}
+
+The upper examples use random equations of several weighted degrees. A finite intersection of these equations has a controlled number of geometric points. We first arrange that every prescribed list of columns gives such an intersection. To control both orientations, we instead use one symmetric equation on a set whose short lists have independent evaluations. We give the characteristic modifications explicitly, since the constructions in \cite{Cut} are stated using prime fields.
+
+\subsection{The cut estimate in arbitrary characteristic}
+
+We use the polynomial spaces and parameters of \cite[Section~2]{Cut}. In this subsection all notation is local. Take integers $S\ge2$, $T\ge S^2$ and nonnegative integers
+$B,R,P$. We may take $q\ge5$ without any restriction on the prime
+underlying $q$. Put
+\[
+ u=\lceil\sqrt{6T/S}\rceil,\qquad
+ v=\lceil(24T)^{1/4}\rceil,\qquad
+ w=\begin{cases}u+v& R=0,\\2u+v& R>0,\end{cases}
+ \qquad b=B+R+w.
+\]
+Take coordinates $y,z,e$ of lengths $B,R,w$, respectively, and write $x=(z,e)$. Let $\mathcal H$ be spanned by all monomials of degree at most two, the cubic monomials in $x$, and the quartic monomials in $e$. Let $\mathcal C$ consist of the polynomials
+\[
+ Q(x)+\sum_{j=1}^B y_j A_j(x),\qquad \deg Q\le2,\quad\deg A_j\le1.
+\]
+For $1\le i\le w$ define $\delta_i$ as the least integer $j\ge4$ with $\binom{i+j}{i}\ge T$. The numerical estimate in \cite[Section~2.1]{Cut} gives
+\begin{equation}\label{eq:exterminal}
+ \log_2\prod_{i=1}^w\delta_i\le2w+3v+2\log_2T.
+\end{equation}
+For completeness, $\delta_i\le4T^{1/i}$ for $i\le3$, and
+$\delta_i=4$ for $i\ge v$. For $4\le i\le v$ take
+$j=\lceil16T^{1/4}/i\rceil\ge4$. Vandermonde's identity gives
+$\binom{i+j}{i}\ge\binom i4\binom j4\ge(ij/16)^4$ and $ij\le9v$.
+Hence $\prod_i(\delta_i/4)\le T^2(9v/4)^v/v!\le T^2 8^v$.
+
+Suppose that $0\le P\le R$, $B-P\ge S$, and $2(B+R)^2\le T$. Fix $P$ equations in $\mathcal C$ whose weight-five leading forms, for weights three on $y$, two on $z$ and zero on $e$, have common cone of
+dimension $B+R-P$ in $\A^{B+R}$. Add $B+R-P$ independent uniform equations from $\mathcal H$ and then $w$ independent uniform equations of respective degrees at most $\delta_w,\ldots,\delta_1$. The conclusion of \cite[Lemma~6]{Cut}, over every sufficiently large finite field, is that the intersection is finite except with probability at most
+\begin{equation}\label{eq:exfailure}
+ q^{-2T}+b4^b\Big(\prod_i\delta_i\Big)q^{-T}.
+\end{equation}
+Whenever finite, it has at most
+\begin{equation}\label{eq:exwidth}
+ 2^b(3/2)^R(5/6)^P\prod_i\delta_i
+\end{equation}
+distinct geometric points. For independent uniform initial equations, their cone condition fails with probability at most $P2^Pq^{-(B-P+1)}$.
+
+Here is why the proof of that lemma applies in the remaining characteristics. Its quadratic rank estimate is \cite[Lemma~5]{Cut}, which already holds over every algebraically closed field. In detail, take $j$ basis vectors from the cones spanning a
+$j$-space, each cone of dimension at least $u$. Vanishing of a quadratic
+on the union kills the $j$ diagonal coefficients by evaluation on the
+basis. At the $i$th vector the radial line lies in the tangent space
+of a component through it. Annihilating this tangent space imposes at least
+$u-1$ independent conditions on coefficients of pairs containing $i$,
+since the differential of $X_iX_k$ there is $dX_k$ for $k\ne i$.
+Use the same ordering of pairs for row reduction at every vector.
+A leading pair can occur at most twice, once per endpoint. Taking
+one row per distinct leading pair gives at least $j(u-1)/2$ independent
+conditions, hence rank at least $j(u+1)/2$ also in characteristic two. In the leading-cone argument take conjugates under the $q$-power Frobenius. Their union and its linear span are defined over $\F_q$. The power substitutions used to compare dimensions are finite and surjective over the algebraic closure in every characteristic. The subsequent restriction-rank and component counts therefore give exactly \eqref{eq:exfailure}.
+
+The final point count requires separable substitutions. If the characteristic does not divide $j$, use $h_j(t)=t^j+c$ with $c$ avoiding the finitely many relevant coordinate values. If the characteristic divides $j$, use $h_j(t)=t^j+t$. This polynomial has derivative one and every fibre over the algebraic closure consists of $j$ distinct points. Apply these substitutions with $j=6,4,3$ in the $y,z,e$ blocks. Their degrees are unchanged, so the substituted equations have degrees at most ten, twelve and $6\delta_i$ in the three groups of equations. Every original solution has exactly $6^B4^R3^w$ lifts. Dividing the B\'ezout bound by this number gives \eqref{eq:exwidth}, since
+\[
+ \frac{10^P12^{B+R-P}6^w}{6^B4^R3^w}=2^b(3/2)^R(5/6)^P.
+\] These changes depend only on the characteristic and the displayed hypotheses, and apply to both parameter choices below.
+
+\subsection{Prescribed columns}
+
+\begin{proposition}\label{prop:oneexample}
+For every sufficiently large fixed integer $s$, there are fixed first-order formulas with parameters defining bipartite graphs over every sufficiently large finite field $\F_q$, with both parts of size at most $2q^s$ and
+\[
+ |E|=(1+o(1))q^{2s-1}.
+\]
+No $s$ distinct columns have $1+\lfloor2^{s+40\sqrt s}\rfloor$ common rows. The parameter lengths depend on $s$ and are independent of $q$.
+\end{proposition}
+
+\begin{proof}
+Use the preceding cut estimate with
+\[
+ S=B=s,\qquad T=2s^2,\qquad P=R=0.
+\]
+Its size conditions hold, with $2(B+R)^2=T$, and there are $s$ main equations. Here $w=u+v$ and the ambient row space has dimension $s+w$. Independently choose the $w$ terminal equations, and let $Z$ be their common zero set in $\F_q^{s+w}$. Each terminal polynomial space contains constants and linear forms. Evaluation at a point is uniform, and evaluations at two distinct points are independent. Consequently
+\[
+ \mathbb E|Z|=q^s,\qquad \operatorname{Var}|Z|\le q^s,
+\]
+so $|Z|=(1+o(1))q^s$ with probability tending to one.
+
+Take $\F_q^s$ as the column set. To assign equations to its labels using a fixed number of coefficients, choose, independently for every monomial $m$ in the specified basis of $\mathcal H$, a uniform polynomial $A_m(a)$ of total degree at most $s-1$ in $s$ label variables. Put
+\[
+ f_a(z)=\sum_m A_m(a)m(z).
+\]
+Join the column $a$ to the row $z\in Z$ when $f_a(z)=0$. For any $s$ distinct labels, evaluation of polynomials of degree at most $s-1$ onto those labels is surjective. Indeed, for each chosen label multiply $s-1$ affine linear factors, each equal to one there and zero at one of the other labels. Thus the $s$ associated equations are independent uniform elements of $\mathcal H$, independently of the terminal equations.
+
+There are at most $q^{s^2}$ ordered lists to consider. By \eqref{eq:exfailure} their total failure probability is at most
+\[
+ q^{s^2}\big(q^{-4s^2}+O_s(q^{-2s^2})\big)=o(1).
+\]
+On success every list has at most $2^{s+w}\prod_i\delta_i$ common rows. The numerical calculation in \cite[Section~3, proof of Theorem~1]{Cut}, with $a=1$, gives
+\begin{equation}\label{eq:exsidewidth}
+ 2^{s+w}\prod_i\delta_i\le2^{s+40\sqrt s}.
+\end{equation}
+Indeed \eqref{eq:exterminal} bounds the excess in the binary logarithm
+over $s$ by $3u+6v+2\log_2T$. Dividing by $\sqrt{s}$ gives a limit
+$3\sqrt{12}+6\cdot48^{1/4}<40$.
+
+Conditional on $Z$, distinct edge indicators are pairwise independent. For different column labels this follows from two-point interpolation in the label variables. For the same label and different rows it follows from constants and linear forms in $\mathcal H$. The conditional edge count therefore has mean $q^{s-1}|Z|$ and variance at most this mean. Chebyshev's inequality gives the asserted edge asymptotic with probability tending to one. Intersect this event with the size and cut events, rather than conditioning independence on their success. Choose any outcome in the intersection for each sufficiently large $q$. In particular $|Z|\le2q^s$.
+
+All equations, degrees and coordinate lengths are fixed once $s$ is fixed. Their coefficients are the parameters of the formulas defining $Z$ and incidence. No choice or ordering of field elements is part of those formulas. The integer bound \eqref{eq:exsidewidth} proves the claimed exclusion.
+\end{proof}
+
+\subsection{Both orientations}
+
+The symmetric construction requires a set on which every short list has independent evaluations. The only additional loss in small characteristic comes from counting isotropic extensions. We record that loss before applying the construction of~\cite{Cut}.
+
+For any nondegenerate symmetric bilinear form on an $m$-dimensional space over $\F_q$, the number of totally isotropic $i$-spaces is at most
+\begin{equation}\label{eq:exisotropic}
+ 4q^{im-3i^2/2+i/2}.
+\end{equation}
+After $a$ independent mutually orthogonal vectors have been chosen, their common orthogonal space has dimension $m-a$. Ignoring self-pairing and independence gives at most $q^{m-a}$ choices for the next vector. Divide the resulting product by
+$|\GL_i(\F_q)|\ge q^{i^2}/4$ to obtain \eqref{eq:exisotropic}. This works for alternating forms as well. If $W$ is totally isotropic, the form on $W^\perp/W$ is nondegenerate, since the radical of its restriction to $W^\perp$ is $W$.
+
+We specify how the counting argument of \cite[Lemmas~8--10]{Cut}
+changes. Let $4\le\ell\le s$ and $q>\max(128,2s)$. For an ordered
+minimally dependent tuple, write its points as columns and let
+$a_i\ne0$ be the coefficients of a dependence. Take orthogonals
+for the form $\sum a_i u_i v_i$. Let $U$ be spanned by the row of
+ones and the $x$-rows, and let $V$ be spanned by all these rows and
+the $y$-rows. Testing the constant, linear and quadratic monomials
+gives $V\subseteq V^\perp$. The cubics in $x$ then give
+$U^2\subseteq U^\perp$, where multiplication is coordinatewise.
+Both statements include monomials with repeated indices. Neither
+uses polarization.
+
+The compression in \cite[Lemma~8]{Cut} uses only bilinear algebra.
+In particular, a bordered minor of a pencil of maximum rank $r$
+has degree at most $r+1\le\ell+1<q$. In the flag count of
+\cite[Lemma~9]{Cut} the one estimate sensitive to characteristic is
+the count of totally isotropic extensions in a nondegenerate quotient.
+In place of $2^{i+2}q^{im-3i^2/2-i/2}$ we can use
+\eqref{eq:exisotropic} in \emph{every} characteristic. The cost
+in the exponent is at most $i\le\ell/2$.
+
+Here are the error terms from that count. Put $D_0=\ell/2$,
+$k=\dim U$, $c=\dim V$, $\epsilon=D_0-c$, $A=D_0-k$ and
+$\Delta=\ell-\dim(UV)$. With
+$\psi=A\min(k,A)/2$ and $\theta=(\Delta-3\epsilon)_+/D_0$,
+the base-$q$ logarithm of the number of flags with these dimensions
+is at most
+\[
+ kA+A^2/2+3D_0\epsilon-\theta\psi+\eta_\ell+\ell/2,\qquad
+ \eta_\ell=
+ \begin{cases}
+  \ell^2/2+2&\ell<100,\\
+  9.6\ell^{3/2}&\ell\ge100 .
+ \end{cases}
+\]
+For the short range simply count two arbitrary subspaces, since
+$0\le\theta\le1$ and $\psi\le A^2/2$. For $\ell\ge100$ put
+$p_0=\lceil\sqrt{\ell+2}\rceil\le1.1\sqrt\ell$. In the explicit error
+estimate of \cite[Lemma~9]{Cut}, the two compression records cost at
+most $4p_0\ell$. Restoring $\nu\le4p_0-2$ dimensions costs at most
+$k\nu+(\ell-k)\nu$. The support and counting errors there give
+\[
+ 8p_0\ell+(4\sqrt\ell+1)D_0/8+1.28\ell\le 9.6\ell^{3/2},
+\]
+using $\log_2 q>7$. The term $\ell/2$ above is additional to this
+allowance.
+
+\begin{proposition}\label{prop:twoexample}
+Put $\Lambda=4(135/16)^{1/16}$. For every sufficiently large fixed integer $s$, fixed first-order formulas with parameters define bipartite graphs over every sufficiently large finite field, with both parts of size at most $2q^s$ and at least $(1-o(1))q^{2s-1}$ edges, containing no $K_{s,t}$ in either orientation for
+\[
+ t=1+\lfloor\Lambda^s2^{84\sqrt s}\rfloor.
+\]
+The parameter lengths are fixed independently of the field.
+\end{proposition}
+
+\begin{proof}
+Use \cite[Sections~5--6]{Cut} with $d=2$ and $S=s$, so that the local parameters of the cut estimate are
+\[
+ T=12s^2,\quad P=\lceil s/16\rceil,\quad R=\lceil s/4\rceil,
+ \quad B=2s+P-R,\quad w=2u+v.
+\]
+The raw vertex set $Z\subseteq\F_q^b$ has $b=2s+P+w$ coordinates and is cut out by $P$ equations in $\mathcal C$, $s$ equations in $\mathcal H$, and $w$ terminal equations. Its expected size is $q^s$ and its variance is at most $q^s$. Check the cut hypotheses separately for these parameters. We have $B-P=2s-R\ge s$, $P\le R$, and $B+R=2s+P\le2.1s$ for sufficiently large $s$. Hence $2(B+R)^2\le12s^2$. Also $w=O(\sqrt s)$, so $w\le4s$ eventually.
+
+We now count minimal dependences as in \cite[Lemma~10]{Cut}.
+Their length $\ell$ is at least four by quadratic interpolation.
+Keep the notation just introduced, and put $L_0=R+w$ and $D=b-s$.
+The $\mathcal C$ evaluations have rank $\ell-\Delta$ because their
+rows span $UV$. Each of the other $D-P$ equations contributes rank
+at least $\ell-1$, since its space contains $\mathcal H$.
+For fixed $k,c,\Delta$ the normalized expected number of tuples
+(the expectation divided by $q^s$) has logarithm to base $q$ at most
+\begin{align*}
+ &(\ell-1)+L_0 k+(b-L_0)c-D(\ell-1)+P(\Delta-1)-s\\
+ &\hspace{10mm}{}+kA+A^2/2+3D_0\epsilon-\theta\psi+\eta_\ell+\ell/2 .
+\end{align*}
+The first three terms count the coefficients up to scaling and the
+coordinate rows after fixing the flag. To see the cancellation put
+$\phi=A(D_0-L_0)-A^2/2$. Since $L_0\ge\max(D_0/2,k-1)$,
+$\phi\le\min(Ak/2,A^2/2+A)\le\psi+A$.
+Also $\psi\le D_0^2/8\le P D_0$, whence
+\[
+ \phi-\theta\psi+P\Delta\le (1-\theta)\psi+A+
+        P(\theta D_0+3\epsilon)\le P D_0+A+3P\epsilon .
+\]
+Using $b-L_0\ge3D_0+3P$ and $A\le D_0-1$, we get the bound
+\[
+ -w(D_0-1)+\eta_\ell+(\ell-1)+(D_0-1)+\ell/2
+ \le -\ell\sqrt s/20+\ell/2 .
+\]
+Indeed $w\ge21\sqrt s$. For $\ell<100$ the three terms after
+$-w(D_0-1)$ and before $\ell/2$ sum to at most $5.2\ell^{3/2}$,
+and $D_0-1\ge\ell/4$. For $\ell\ge100$ use $10\ell^{3/2}$ and
+$D_0-1\ge0.49\ell$.
+
+There are at most $\ell^3/4$ choices of $(k,c,\Delta)$ because
+$1\le k\le c\le\ell/2$ and $1\le\Delta\le\ell$, the latter since
+$\mathbf1\in(UV)^\perp$. For fixed $s\ge400$ the exponent is at most
+$-\ell/2$. Summing over $4\le\ell\le s$ gives $O_s(q^{-2})$.
+Delete every point belonging to any such tuple and call the remainder
+$Z'$. Each tuple costs at most $s$ deletions, so the expected number
+deleted is $O_s(q^{s-2})$. Markov's inequality and the variance bound
+give $|Z'|=(1+o(1))q^s$ with probability tending to one. Every list
+of at most $s$ distinct points of $Z'$ has independent evaluations.
+
+This deletion is definable without an auxiliary ordering. For each of the finitely many lengths from four to $s$, test whether the point occurs in a tuple of distinct raw points whose evaluation matrix is dependent and all proper sublists are independent. Ranks are expressed by minors of a matrix of fixed size. Quantifying over these tuples and taking the complement defines $Z'$ by a single fixed ring formula.
+
+Let $V=\mathcal H^*$ and let $v_z\in V$ denote evaluation at $z$. Choose a uniform functional $G$ on $\Sym^2V$, independently of every vertex equation. Give a pair of distinct points colour $G(v_zv_{z'})$.
+For a basis $e_i$ and coordinates $v_z=(a_i)$, $v_{z'}=(b_i)$ this is
+\[
+  \sum_i a_i b_iG(e_i^2)+\sum_{i<j}(a_i b_j+a_j b_i)G(e_i e_j).
+\]
+This formula is symmetric also in characteristic two.
+The proof of \cite[Lemma~11]{Cut} applies in characteristic two as well. Call an ordered list of $s$ ambient points eligible when the evaluation
+vectors are independent. We have $\dim\mathcal H>b>s$. For the span
+$U$ of an eligible list choose a complement $W$ in $V$. The products $v_iw$, for basis vectors $w$ of $W$, are independent in the direct summand $U\otimes W$ of $\Sym^2V$. Consequently the $s$ specialized equations have uniform law on an affine subspace of $\mathcal H^s$ of codimension at most $s^2$. No averaging over permutations is used.
+
+Apply the cut estimate to the remaining vertex equations and these specialized equations, after first fixing successful initial $\mathcal C$ equations. Their number is $2s=B+R-P$. For a fixed eligible ambient list and prescribed colours the probability comparison costs at most $q^{s^2}$. There are at most $q^{bs}$ ambient lists and $q^s$ colour patterns. Since $b\le7s$ eventually, the union bound is at most
+\[
+ q^{bs+s+s^2}\big(q^{-2T}+O_s(q^{-T})\big)=o(1),
+ \qquad T=12s^2.
+\]
+The initial cone condition fails with probability $o(1)$ as well. The union is taken over ambient lists before imposing vertex membership, so the independence of $G$ from the vertex equations is preserved. On success every eligible list has at most the integer part of \eqref{eq:exwidth} common solutions of any prescribed colours. The calculation in \cite[Section~6, proof of Theorem~3]{Cut}, for $d=2$, gives
+\[
+ 2^b(3/2)^R(5/6)^P\prod_i\delta_i
+ \le \Lambda^s2^{84\sqrt s}.
+\]
+Indeed $2^b(3/2)^R(5/6)^P=4^s2^w(3/2)^R(5/3)^P$.
+Rounding $P,R$ up costs at most two bits. By \eqref{eq:exterminal}
+the total excess in the binary logarithm over $s\log_2\Lambda$ is at
+most $2+3w+3v+2\log_2T$. After division by $\sqrt s$ this tends to
+$6\sqrt{72}+6\cdot288^{1/4}<76$, giving the stated bound. These estimates and the size and deletion events hold simultaneously with probability tending to one.
+
+Fix a successful outcome and take two labelled copies of $Z'$. Join two vertices with different underlying points when their colour is a densest colour $\gamma$. Averaging over the $q$ colours gives at least
+\[
+ \frac{|Z'|(|Z'|-1)}q=(1-o(1))q^{2s-1}
+\]
+bipartite edges. Deleting the diagonal ensures that the underlying point sets of the two parts of any complete bipartite subgraph are disjoint. Any $s$ vertices on either side therefore give an eligible list and have at most $\lfloor\Lambda^s2^{84\sqrt s}\rfloor$ common neighbours. This proves both exclusions.
+
+The coefficients of the vertex equations, the functional $G$, and the selected colour $\gamma$ form a parameter tuple of fixed length. The deletions and the inequality between underlying points are fixed formulas. Choose the successful outcome separately in every sufficiently large field. All estimates above depend on $s$ but are uniform in the characteristic, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:threshold}]
+By Theorem~\ref{thm:packing}, a family attaining positive density
+at the stated scale and avoiding the prescribed rectangle must have
+$t>T_s$. Thus $\tau(s)\ge 2^{\lceil s/48\rceil}-1$. Clearly
+$\tau(s)\le\tau_p(s)$, and Proposition~\ref{prop:oneexample}
+gives the upper bound over extensions of each prime field.
+For the two-orientation assertion in the introduction, use instead
+Proposition~\ref{prop:twoexample}.
+\end{proof}
