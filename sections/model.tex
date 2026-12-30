@@ -187,7 +187,7 @@ Earlier argument & Argument with $s$ prescribed columns\\
 Projection dimensions, \S3 & Use \eqref{mod:star} with the two sizes in their given order.\\
 Multiplicity of labels, \S3.4 & Count column sets at row labels and use \eqref{mod:star} for column labels.\\
 Independent lists, Lemma 6.4 & Count solution rows first. Obtain solution columns from a full independent rectangle.\\
-Row rank, Theorem 7.4 & Use Lemma~\ref{lem:pivot} with $e=s$.\\
+Product equation, \S7 & Count equal sums of two disjoint triples and append $s-6$ columns.\\
 Mixed class, Lemma 8.5 & Take the trace over solution rows only.\\
 Row class fibres, Lemma 9.2 & Apply Lemma~\ref{lem:pivot} on a fibre, keeping the target fixed.\\
 Collisions, \S\S16.3--16.4 & Grow a configuration inside one neighbourhood, in either orientation, and apply \eqref{eq:side} only at the end.\\
@@ -208,21 +208,26 @@ have dimension $s$. In $F(W)$ take the relative algebraic closures of
 the two singleton vertex fields. These are finite extensions. Their
 compositum is still $F(W)$, so the new edge support is birational to
 $W$ and each original edge has a unique lift on an open.
-The generic projection fibres are topologically geometrically
-irreducible. Make the finite radicial parameter changes needed to
-define their reduced divisors, and retain the old vertex spaces as
-labels. These finite radicial surjections induce bijections on
-points over our perfect fields, even in the inseparable case.
+The geometric generic fibres of both projections are topologically
+irreducible. We now replace labels by the divisors they determine,
+first on the column side and then on the row side. The order matters
+because the parameter maps can be inseparable.
 
-Parametrise a reduced divisor by its full space of vanishing
-polynomials of a fixed sufficiently large degree, including the
-ambient ideal. On an open this is a map to a Grassmannian, whose
-universal family is the reduced divisor family. The two multiplicity
-counts above show that each image has dimension $s$. Indeed there
-are $\gg q^s$ labels of degree $\gg q^{s-1}$, and only boundedly
-many can have the same divisor. Thus the old parameter maps are
-finite on opens. The universal vanishing space separates divisor
-parameters, including geometric parameters.
+Keep the row space fixed. Make a finite radicial change on the
+column-label space so that the reduced divisor indexed by the
+geometric generic column is defined over the new function field, and reduce the incidence. Such a change is
+bijective on points over our perfect fields. On a fixed affine row
+chart send each column label to the full space of polynomials of
+degree at most $a$ vanishing on its divisor, including the ambient
+ideal. Choose $a$ large enough to contain generators at the generic
+point. After shrinking, the image $X$ in the Grassmannian carries
+the reduced divisor family, with distinct geometric parameters
+giving distinct divisors. This follows by spreading the generators
+and the full degree-$a$ space as in~\cite[Section~3.4]{I}.
+The label count above gives $\dim X=s$. Indeed $\gg q^s$ labels
+have degree $\gg q^{s-1}$ and only boundedly many of them can
+determine the same divisor. Keep these label spaces, with the map
+to $X$ finite on opens.
 
 For completeness, the differential test in \cite[Section~3.4]{I}
 uses the full vanishing space to detect tangent variations.
@@ -238,17 +243,43 @@ Jacobian block and hence is dominant, generically finite and
 separable. A single nonzero evaluation gives generic smoothness of
 the opposite incidence projection.
 
-Perform this construction for both divisor families. When the second
-parameter quotient is inseparable, the first test survives because,
-for a fixed row, old and new equations of its reduced column divisor differ
-locally by a unit. Differentiating in the column variable multiplies
-its normal by that unit. Thus the previously chosen Jacobian block
-remains invertible without differentiating the inseparable parameter map. Restrict to smooth vertex opens and to
-the smooth loci of the projections. Their generic fibres are now
-geometrically integral. Equal neighbourhood closures after the second
-quotient would pull back to equal closures before it, so separation
-on the first side persists. Remove the finite images of bad pullback
-loci before retaining labels. These are proper edge loci.
+This first test differentiates in $X$. Fix a smooth affine open
+of $X$ and work on that same open in the second test.
+A general row still has a topologically irreducible geometric fibre,
+since its new fibre is the closure of the image of the old one on
+the comparison open. The nonzero normal just found makes this
+divisor generically smooth. In particular it has multiplicity one.
+Apply the same full-space construction to the divisors in $X$
+indexed by rows. The geometric generic divisor is already integral,
+so no further radicial change on the row labels is needed. The other multiplicity count gives a parameter space $P$ of
+dimension $s$ and a map $\psi$ from the row labels, finite on opens.
+The normal-evaluation test applied afresh gives a star Jacobian in
+the $P$ variables.
+
+To see why the first Jacobian survives, fix a general $x\in X$ and
+choose the $s$ row labels $p_i$ of the first test on the good
+comparison open, avoiding the non-smooth locus of the projection
+to $X$ and taking $x$ smooth on the corresponding divisors.
+Evaluations there still span $T_x^*X$ by density.
+With each $p_i$ fixed, both local equations cut out the same
+\emph{reduced} divisor in the unchanged space $X$. Thus near $x$
+\[
+   h_i(p_i,z)=u_i(z)\widetilde h_i(\psi(p_i),z),\qquad u_i(x)\ne0.
+\]
+Differentiating in $z$ at $x$ scales the corresponding normal by
+$u_i(x)$. The two matrices differ by an invertible diagonal factor.
+The images $\psi(p_i)$ must also be distinct, since a repeated
+image would give proportional normals. We never differentiate $\psi$.
+
+Restrict to smooth vertex opens and to the smooth loci of both
+projections. Their generic fibres are now geometrically integral.
+Equal divisors indexed by columns after the row quotient would give equal
+reduced inverse images on the comparison open, and hence equal
+closures before the quotient. Thus column separation persists.
+Remove the finite images of bad pullback loci before retaining labels.
+Also discard the proper vertex locus where the complement of the
+good comparison open fills a fibre. Both steps remove only
+lower-dimensional edge sets.
 At a fixed retained label two neighbours cannot project to the same
 original neighbour, since they would be two lifts of the same original
 edge. This proves local injectivity throughout this step.
@@ -492,15 +523,85 @@ observe that separation gives a single geometric generic preimage, and a tangent
 vector killed by the map is killed by every incidence differential.
 At a general ordinary solution the invertible star Jacobian forces
 that vector to vanish, proving separability. Restrict to opens where
-the maps are isomorphisms and trim the retained graph again. The
-columns now give $\gg q^s$ distinct rational points of a
-geometrically integral projective $s$-fold. Every column is
-annihilated by $O(q^{s-1})$ rows, because the opposite image is
-nondegenerate, and has $\gg q^{s-1}$ retained neighbours. These are
-the hypotheses of \cite[Lemma~7.3]{I}. That argument counts distinct
-column vectors and only needs the retained bound \eqref{eq:side}.
-Writing $s=2k+\epsilon$
-with $\epsilon\in\{0,1\}$, it gives $R\ge ks+\epsilon+1$.
+the maps are isomorphisms and trim the retained graph again.
+
+We give the rank count, since it is important that it asks for
+common rows of columns only. This is a short form of the equal-sums
+argument of~\cite[Section~7]{I}. Two triples will supply a dependence
+and the other $s-6$ columns can be chosen freely. We claim that
+$R\ge 3s+1$, which suffices here.
+
+Suppose $R\le3s$. Work in one affine chart of the column image
+and fix its normalized representatives $v_x$. For a general row $p$
+let $H_p$ be its vector hyperplane and $Z_p$ its incidence fibre
+in this chart. The fibre is geometrically integral of dimension
+$s-1$. Consider the map on three distinct points of $Z_p$ and three
+nonzero scalars given by
+\[
+    (x_1,x_2,x_3,\lambda_1,\lambda_2,\lambda_3)
+       \longmapsto z=\sum_{i=1}^3\lambda_i v_{x_i}\in H_p .
+\]
+Its source is integral of dimension $3s$ and the closure of the image
+of the sum map has dimension
+$b\le R-1<3s$. At a generic representation $x_1$ cannot be algebraic
+over $z$ with the row fixed. Otherwise symmetry gives the same for
+all three points. Their vectors are independent, since three general
+points of a variety of dimension at least two are noncollinear.
+Thus the scalars would also be determined, contradicting $b<3s$.
+
+The map to $(z,x_i)$ therefore has image of dimension at least
+$b+1$ for each $i$. Restrict the source to a dense open on which all
+three maps have fibres of dimension at most $3s-b-1$. These bounds
+are uniform on a row open. Indeed, take the opens over the generic
+row and spread them out, using constructibility of fibre dimension
+for the three maps, their images and the exceptional locus as in
+Section~\ref{sec:scheme}. We lose $O(q^{s-1})$ rows. On each remaining
+row there are $O(q^b)$ sums, $O(q^{3s-1})$ exceptional representations
+and at most $O(q^{3s-b-1})$ good ones with a prescribed sum and a
+prescribed point in a given position. Here we call a representation
+good if it lies on the chosen open. This argument uses fibre
+dimensions and requires no separability of the sum map.
+
+There are $\gg q^s$ rows with $\gg q^{s-1}$ retained neighbours in
+the chart, after trimming. Fix such a row. Using only its retained
+neighbours gives $\gg q^{3s}$ good representations. Keep the sums
+with at least $\eta q^{3s-b}$ of these, for a sufficiently small fixed
+$\eta>0$. They still account for $\gg q^{3s}$ representations.
+For each kept sum and each of its good representations, at most an
+$O_\eta(1/q)$ fraction of the others share a point with it.
+
+To compare different rows, let $M(z)$ count ordered
+representations by three distinct columns in the chosen chart open,
+with nonzero scalars and no row or goodness condition. Give an ordered pair of disjoint representations
+of $z$ weight $1/M(z)$. We have
+\[
+   \sum_z M(z)\ll q^{3s+3},\qquad
+   \sum_{z\in H_p}M(z)\ll q^{3s+2}.
+\]
+Indeed a column outside $H_p$ has its coefficient fixed by the
+other two coefficients and membership of the sum in $H_p$. If all
+three lie in $H_p$, each has only $O(q^{s-1})$ choices by
+nondegeneracy. Writing $n_p(z)$ for the retained good counts on
+the kept sums, Cauchy--Schwarz gives a total weight on this row of
+at least a constant times
+\[
+    \sum_z\frac{n_p(z)^2}{M(z)}
+        \ \ge\ \frac{(\sum_z n_p(z))^2}{\sum_{z\in H_p}M(z)}
+        \ \gg\ q^{3s-2},
+\]
+where the first sum runs over the kept sums.
+
+Append an ordered list of $s-6$ distinct retained columns outside
+the six already used. Each such weighted configuration occurs on at most $B_0$ rows
+by~\eqref{eq:side}. At any sum $z$ the total weight of all possible
+pairs is at most $M(z)$. The lower count over rows and the upper count
+over configurations therefore give
+\[
+ q^{s+3s-2+(s-6)(s-1)}\ll q^{3s+3+s(s-6)} .
+\]
+The exponent on the left exceeds the one on the right by one.
+This proves the claimed rank bound.
+
 The proof of \cite[Theorem~7.4]{I} now identifies the ordinary degrees with
 the projective degrees of the images. The reason is that successive general
 hyperplanes avoid all boundary components, and the last cut consists exactly
@@ -509,15 +610,16 @@ previous span. On the normalization this follows by dividing another
 vanishing linear form by the cutting form, obtaining a pole-free function
 on a projective integral variety.
 
-Consequently the last solutions span rank $R-s$. A linearly independent
-list of solutions is independent as a tuple of geometric points. Indeed
+Consequently the last solutions span rank $R-s$. Any list of at most
+$s$ solutions with linearly independent representatives is independent
+as a tuple of geometric points. Indeed,
 after $j<s$ independent entries, suppose the next entry contributes
 $c<s$ parameters. Unless its divisor contains the preceding proper cut,
 \cite[Theorem~6.2]{I} gives $s^2\le js+c+s(s-j-1)$, an impossibility.
 That cut spans rank $R-j$, the full annihilator of the first $j$
 vectors. Thus the next vector is in their span. This argument is inductive in both orientations
 and does not presuppose existence of the next independent list. Since
-$s\ge7$, the rank bound gives $R-s\ge2s-2$, proving both degree bounds
+$s\ge7$, we have $R-s\ge 2s+1\ge\max\{s,2s-2\}$, proving both degree bounds
 and existence of independent $s$-lists in this case. We use only the span bound $D_P,D_X\ge R-s$ from that proof.
 The subsequent minimal-degree exclusion in \cite[Theorem~7.4]{I}
 and its bilateral low-rank counts are unnecessary here.
@@ -611,12 +713,40 @@ Use rational base points and exterior-product descent
 \cite[Lemma~8.2]{I} on that component times the fixed target.
 Trivialize the factor on the component on a dense open, leaving the
 target unchanged. The resulting section span is defined over $F$.
-On a column fibre each subspace of rank at most $s$ contains
-$O(q)$ selected columns by \cite[Lemma~7.1]{I}. Thus the rank $R$
-exceeds $s$. A random $s$-space contains $\gg q^{d+s-R}$ selected
-columns in expectation, so $R\ge s+d-1$. On a row fibre, every selected row section vanishes on at most $O(q^{s-1})$
+
+On a column fibre we reproduce the argument of~\cite[Lemma~7.1]{I}.
+Suppose a subspace of dimension at most $s$ contains $v$ selected
+column sections, counted with their indices. These sections are
+nonzero. Each vanishes at $O(q^{s-1})$ rows of the fixed target and
+has $\gg q^{s-1}$ retained neighbours. Group the rows by the projective
+class of evaluation on the subspace, with a separate class for zero.
+The value lies in the line-bundle fibre at the row, so a change
+of trivialization rescales the functional without changing its class.
+Let $m_i$ be the number of rows in class $i$ and $a_i$ the number
+of the $v$ sections it kills. Then
+\[
+ \sum_i a_i\ll v q^{s-2},\qquad
+ \sum_i m_i a_i\ll v q^{s-1}.
+\]
+The first count uses at most $O(q^{s-2})$ projective forms killing
+each nonzero vector, together with zero. The second counts the
+actual rows. Apply~\eqref{mod:star} to each class and use
+H\"older's inequality to obtain
+\[
+ v q^{s-1}\ll \sum_i(a_i m_i^{1-1/s}+m_i)
+       \ll v q^{s-1-1/s}+q^s .
+\]
+Hence $v=O(q)$ uniformly in the subspace. Since $d\ge2$, the rank $R$ of the span exceeds
+$s$. A uniform rational $s$-subspace contains
+$\gg q^{d+s-R}$ selected columns in expectation, by counting each
+index with probability $(q^s-1)/(q^R-1)$. Thus $R\ge s+d-1$.
+
+On a row fibre, every selected row section vanishes on at most $O(q^{s-1})$
 columns there and has $\gg q^{s-1}$ retained neighbours. With $R$
-the rank of the span, Lemma~\ref{lem:pivot} gives
+the rank of the span, choose a trivialization at each column from a
+fixed finite trivializing cover. All the evaluation vectors can be
+used together in Lemma~\ref{lem:pivot}, since rescaling any one of
+them by a nonzero scalar preserves its kernel. This gives
 $q^d\ll q+q^{R-s+1}$, hence $R\ge s+d-1$.
 
 We spell out the geometric hypotheses behind the remaining curve
@@ -726,8 +856,11 @@ on ordered bases, since even $G$ is transitive on independent six-lists
 by $6<s$. By Kantor's classification~\cite[Theorem~2]{Kantor}, in
 rank six the possibilities are truncations of a Boolean lattice,
 of an affine geometry or of a projective geometry, and the lattice
-of the Steiner system $S(5,8,24)$. This classification uses the
-classification of finite simple groups.
+of the Steiner system $S(5,8,24)$. Indeed the lattices of
+$S(3,6,22)$, $S(4,7,23)$ and $S(5,8,24)$ in part~(ii) of Kantor's
+theorem have ranks four, five and six, respectively. The design
+$S(2,5,65)$ in part~(iii) has rank three. This step
+uses the classification of finite simple groups.
 
 In the Boolean case $G$ is six-transitive, so contains $A_D$ by
 the finite multiply transitive group classification

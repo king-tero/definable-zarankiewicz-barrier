@@ -171,15 +171,23 @@ solutions by weighted degrees. Here the restriction is on the
 description of the graph. A construction need not present any
 certificate for the sizes of its common neighbourhoods.
 
-Milojevi\'c, Sudakov and Tomon~\cite[Theorem~1.3]{MST} allow arbitrary
-point sets over a field and a Boolean combination of polynomial zero
-tests of bounded complexity. For a fixed forbidden $K_{r,r}$ their
-bound for $m,n$ points in dimensions $D_1,D_2$ is of order
-$\min\{m^{1-1/D_1}n,mn^{1-1/D_2}\}$. Taking $D_1=D_2=s$
-and $m=n=q^s$ gives $q^{2s-1}$. A graph without a prescribed
-rectangle excludes $K_{t,t}$, so $r=t$ suffices for this comparison.
-The model here allows quantifiers
-and fixes the field scale. In this model~\cite[Theorems~1.1 and~1.2]{I}
+For comparison, consider the balanced case of the algebraic graph
+problem of Milojevi\'c, Sudakov and Tomon~\cite[Theorem~1.3]{MST}.
+Take two sets of $\asymp q^s$ points in $\F_q^s$ and a fixed Boolean
+combination of polynomial zero tests of bounded degree. Excluding
+$K_{t,t}$ gives $O(q^{2s-1})$ edges at this scale. Indeed, fix a
+column. Polynomials that vanish identically in the row variables
+give constant tests. The other zero sets have union of size $O(q^{s-1})$,
+so the column is either sparse or adjacent to all but $O(q^{s-1})$
+rows. For sufficiently large $q$ there are fewer than $t$ columns
+of the latter kind, since any $t$ of them would have $\gg q^s$
+common rows. Hence the edge count is at most
+$(t-1)O(q^s)+O(q^{2s-1})=O(q^{2s-1})$.
+We use no estimate for unequal growth rates.
+
+A graph without a prescribed rectangle excludes $K_{t,t}$.
+Our model allows quantifiers and arbitrary fixed tuple lengths while
+keeping the field scale fixed. In this model~\cite[Theorems~1.1 and~1.2]{I}
 gives an exponent gap when both orientations are forbidden, over
 a range of $t$ reaching $\lfloor s/2\rfloor(s-2)$ for $s\ge14$.
 The argument there can use whichever of two geometric degrees is

@@ -1,6 +1,6 @@
 # An exponential threshold for definable Zarankiewicz graphs
 
-Bernardo Quintero · Second version, December 2026
+Bernardo Quintero · Third version, December 2026
 
 [Read the article](barrier.pdf) · [LaTeX source](barrier.tex) · [Sources and proof dependencies](SOURCES.md) · [Finite checks](checks/) · [Citation](CITATION.cff)
 
@@ -22,7 +22,7 @@ In the range $s\ge7$, the exponential term first exceeds the linear term at $s=4
 
 ## Changes in this version
 
-The graph theorems and bounds are unchanged. The proof now uses six independent solutions to obtain the required group action. It gives the incidence reduction in the prescribed orientation, explains how rational witnesses retain the same labels, and proves the probability estimates for the constructions in all characteristics. The concentration theorem explicitly assumes field orders tending to infinity. [First version](https://doi.org/10.5281/zenodo.25771389).
+The theorems and constants are unchanged. The previous comparison for point sets of unrelated sizes was too broad. Section 1 now proves directly the balanced estimate used for context. Section 3 orders the two divisor quotients explicitly, proves the rank estimates for the prescribed orientation and explains how to count with two disjoint triples. See [details of the correction](SOURCES.md#a-size-restriction-in-the-comparison), [version 2](https://doi.org/10.5281/zenodo.25789051) and [version 1](https://doi.org/10.5281/zenodo.25771389).
 
 ## Where to start
 
