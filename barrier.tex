@@ -12,6 +12,7 @@
 \usepackage[colorlinks,linkcolor=ink,citecolor=link,urlcolor=link,
             bookmarksnumbered=true,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
 \usepackage{bookmark}
+\bookmarksetup{depth=2}
 \newcommand{\printdoi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
 \newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,\nolinkurl{#1}}}
 \newtheorem{theorem}{Theorem}[section]
@@ -55,7 +56,7 @@
 \DeclareMathOperator{\NS}{NS}
 \DeclareMathOperator{\supp}{supp}
 \DeclareMathOperator{\charac}{char}
-\setcounter{tocdepth}{1}
+\setcounter{tocdepth}{2}
 \setcounter{secnumdepth}{3}
 \pagestyle{fancy}
 \fancyhf{}
@@ -74,11 +75,13 @@
   pdfkeywords={Zarankiewicz problem, definable graphs, finite fields, tangent spaces}}
 \title{\bfseries An exponential threshold for\\ definable Zarankiewicz graphs}
 \author{\href{https://orcid.org/0009-0001-4667-150X}{Bernardo Quintero}}
-\date{29 December 2026}
+\date{Second version, December 2026}
 
 \begin{document}
 \maketitle
 \input{sections/introduction}
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+\clearpage
 \input{sections/scheme}
 \input{sections/model}
 \input{sections/isolate}

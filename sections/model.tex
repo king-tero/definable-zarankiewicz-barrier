@@ -32,7 +32,9 @@ span.
 
 Put $j=\max(0,R-e)$. If $R-e\ge s$, the assertion follows from
 $m=O(q^s)$. We can therefore assume $j\le s-1$. On each row grow an
-ordered list of linearly independent retained column vectors. Stop when
+ordered list whose restricted evaluation vectors are linearly independent.
+All spans and quotients in the following counting argument are taken in
+this restricted evaluation space while keeping the column indices distinct. Stop when
 their span contains at least half its retained neighbours, or after $j$
 steps. At each continuing step there are $\gg q^{e-1}$ choices. Give
 these choices equal conditional probability. Some stopping length
@@ -188,23 +190,202 @@ Independent lists, Lemma 6.4 & Count solution rows first. Obtain solution column
 Row rank, Theorem 7.4 & Use Lemma~\ref{lem:pivot} with $e=s$.\\
 Mixed class, Lemma 8.5 & Take the trace over solution rows only.\\
 Row class fibres, Lemma 9.2 & Apply Lemma~\ref{lem:pivot} on a fibre, keeping the target fixed.\\
-Collisions of solution rows, \S\S16.3--16.4 & Grow a retained configuration inside one neighbourhood instead of bounding the common neighbours of rows.\\
+Collisions, \S\S16.3--16.4 & Grow a configuration inside one neighbourhood, in either orientation, and apply \eqref{eq:side} only at the end.\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The geometric steps of the reduction are unchanged. One takes
-relative algebraic closures of the singleton vertex fields, separates
-neighbourhoods by their normalized equation spaces, and uses the normal
-evaluation test to make the two ordinary star maps separable. Nontrivial
-pair extensions are matched by finite covers on both sides. Each match
-strictly decreases both positive geometric degrees, so the process stops.
-The pair-field independence argument and its square argument then give
-integral general pair cuts in both directions. Twisting the finite covers
-over $F$ preserves a positive fraction of rational edges. Radicial changes
-are bijective on rational points over perfect fields. This proves that
-the reduction applies with the two replacements just established,
-without any opposite common-neighbour bound.
+We now give the geometric reduction from~\cite{I} and specify the
+hypotheses at each step. The two counts above replace the uses
+of a bilateral exclusion in its initial stages.
+
+\paragraph{Reduced divisors and separable stars.}
+Start with a top-dimensional certificate support $W$ supplied by
+Lemma~\ref{lem:finite}. Its dimension is $2s-1$. Smaller certificate
+pieces have only $O(q^{2s-2})$ points and cannot carry the survivors.
+The preceding projection count shows that its two projection closures
+have dimension $s$. In $F(W)$ take the relative algebraic closures of
+the two singleton vertex fields. These are finite extensions. Their
+compositum is still $F(W)$, so the new edge support is birational to
+$W$ and each original edge has a unique lift on an open.
+The generic projection fibres are topologically geometrically
+irreducible. Make the finite radicial parameter changes needed to
+define their reduced divisors, and retain the old vertex spaces as
+labels. These finite radicial surjections induce bijections on
+points over our perfect fields, even in the inseparable case.
+
+Parametrise a reduced divisor by its full space of vanishing
+polynomials of a fixed sufficiently large degree, including the
+ambient ideal. On an open this is a map to a Grassmannian, whose
+universal family is the reduced divisor family. The two multiplicity
+counts above show that each image has dimension $s$. Indeed there
+are $\gg q^s$ labels of degree $\gg q^{s-1}$, and only boundedly
+many can have the same divisor. Thus the old parameter maps are
+finite on opens. The universal vanishing space separates divisor
+parameters, including geometric parameters.
+
+For completeness, the differential test in \cite[Section~3.4]{I}
+uses the full vanishing space to detect tangent variations.
+In a Grassmannian chart put its basis in reduced row form. A tangent
+variation whose normal evaluation vanishes at every point of the
+reduced divisor differentiates each basis polynomial to another
+member of the vanishing space. Its pivot coefficients are zero,
+so all these derivatives are zero. The tangent variation is zero.
+Consequently normal evaluations at general points of the divisor span
+the cotangent space of its parameter variety. Choose $s$ independent
+evaluations. The corresponding $s$-star map has an invertible square
+Jacobian block and hence is dominant, generically finite and
+separable. A single nonzero evaluation gives generic smoothness of
+the opposite incidence projection.
+
+Perform this construction for both divisor families. When the second
+parameter quotient is inseparable, the first test survives because,
+for a fixed row, old and new equations of its reduced column divisor differ
+locally by a unit. Differentiating in the column variable multiplies
+its normal by that unit. Thus the previously chosen Jacobian block
+remains invertible without differentiating the inseparable parameter map. Restrict to smooth vertex opens and to
+the smooth loci of the projections. Their generic fibres are now
+geometrically integral. Equal neighbourhood closures after the second
+quotient would pull back to equal closures before it, so separation
+on the first side persists. Remove the finite images of bad pullback
+loci before retaining labels. These are proper edge loci.
+At a fixed retained label two neighbours cannot project to the same
+original neighbour, since they would be two lifts of the same original
+edge. This proves local injectivity throughout this step.
+
+\paragraph{Eliminating pair information.}
+We use the field lemma \cite[Lemma~4.1]{I} in the following form.
+Over $\kappa$, take independent generic rows $p_1,\ldots,p_s$,
+let $A_i=\overline{\kappa(p_i)}$ and
+$A_{ij}=\overline{\kappa(p_i,p_j)}$ in a common algebraic closure.
+An irreducible polynomial over $A_iA_j$ stays irreducible after
+adjoining all singleton fields and all other pair fields.
+The proof specialises the finitely many auxiliary transcendence
+variables to $\kappa$, avoiding coefficient denominators. Lying over
+then specialises their algebraic elements into $A_i$, $A_j$ or $\kappa$.
+A monic proper factorisation would therefore specialise to one over
+$A_iA_j$. Only independence of the generic vertex fields enters this argument.
+
+Let $E_{12}$ be the relative separable algebraic closure of
+$\kappa(p_1,p_2)$ in the two-row incidence field. If it meets
+$A_1A_2$ nontrivially, \cite[Section~4.1]{I} constructs finite
+\'etale covers $P''\to P$, $X'\to X$ of one degree $r\ge2$ with
+\[
+ X'\times_X I\simeq P''\times_P I.
+\]
+To see the matching, take one finite Galois cover $P'\to P$ whose
+two copies capture the intersection. This is possible because the
+passage from the compositum of the two separable singleton closures
+to $A_1A_2$ is purely inseparable. The variety $I'=P'\times_P I$
+is integral by the fibres over $P'$. Its square over $X$ is reducible.
+Indeed, over the generic point of the two-row incidence its algebra
+splits, as the two fields in the tensor product have the specified
+common separable subfield. Every component so obtained dominates $X$.
+Hence the geometric generic fibre of $I'\to X$ is reducible. It is
+smooth, so the relative algebraic closure of $\kappa(X)$ in
+$\kappa(I')$ defines a separable cover $X'\to X$ of degree $r\ge2$.
+
+Now $J=I\times_X X'$ is integral by the fibres over $X'$. Over a
+geometric generic row, each lift of that row to $P'$ gives a section
+of the degree-$r$ cover of the row divisor in $J$. Together they
+cover it, since $I'\to J$ is dominant and finite on opens. Two sections
+of a finite \'etale cover of a connected variety agree or are disjoint.
+Thus the fibre splits into exactly $r$ components. The relative
+algebraic closure for $J\to P$ gives a separable cover $P''\to P$
+of degree $r$. As $\kappa(I)$ is regular over $\kappa(P)$, adjoining
+$\kappa(P'')$ to $\kappa(I)$ already gives the full degree $r$ of
+$\kappa(J)$. Normalising in this common field gives the indicated
+isomorphism on opens.
+
+Over an old edge their vertex lifts are bijectively matched. The new
+star variety has degree $r$ over the old star variety and its input
+base has degree $r^s$. Writing $N_X,N_P$ for the current ordinary
+degrees, we obtain
+\[
+                    N'_X=N_X/r^{s-1},\qquad
+                    N'_P=N_P/r^{s-1}.
+\]
+Both are positive integers. Repeating therefore terminates.
+Geometric separation, integral single fibres and separability persist,
+as the covers are \'etale and the matched fibres are the old fibres.
+Local injectivity persists because a lift of one endpoint determines
+exactly one lift of the other.
+
+To descend the matching, first enlarge the auxiliary Galois cover
+$P'$ if necessary. Its equations are defined over a finite extension
+of $F$. Take a Galois closure over $F(P)$ and twist a lift of
+$\sigma$ on the constants as in Lemma~\ref{lem:finite}. This
+produces a geometrically integral descent with the required geometric
+extension. Relative constant covers commute with this base change
+by regularity. The geometric deck group $A$ of $P'$ acts on $I'$,
+hence on $X'$, $J$ and $P''$. It acts transitively on the matched
+lifts of an old edge, since the lifts to $I'$ already form one orbit.
+We may therefore change the descent on the entire diagram from
+$\sigma$ to $a\sigma$ for each $a\in A$, as in \cite[Section~4.2]{I}.
+Indeed all data descend through a finite cyclic extension whose
+degree we can multiply by the orders of the modified descent actions.
+Use the intersection of the conjugate opens throughout.
+
+If $S$ is the set of matched lifts
+of an old rational edge, then
+\[
+             |A|^{-1}\sum_{a\in A}|\operatorname{Fix}_S(a\sigma)|=1.
+\]
+For each member of $S$ exactly $|A|/|S|$ group elements fix it after
+composition with Frobenius. Averaging over the survivors chooses a
+twist preserving a positive fraction of them. There are only finitely
+many twists and finitely many degree drops. Every proper edge locus
+removed along the way costs $O(q^{2s-2})$ incidences, so all these
+operations preserve positive density. They use no reversed star count.
+
+At termination $E_{12}\cap A_1A_2=\kappa(p_1,p_2)$. The degree
+$c$ of $E_{12}$ is unchanged on adjoining $A_1A_2$, first by
+disjointness from the Galois compositum of the separable singleton
+closures and then by invariance under purely inseparable extension.
+The $c$ embeddings specify the components of the general two-row
+cut. Start with one common solution of all $s$ rows. Its projection
+to each pair incidence is general and determines one embedding of
+each $E_{ij}$. The pair-field lemma, applied successively, gives
+joint degree $c^{\binom{s}{2}}$ over the compositum of the $A_i$.
+Hence any choices of the pair embeddings extend simultaneously
+to an automorphism over that compositum. Moving the starting
+solution realises the specified components. This is the input to
+the four-edge test of \cite[Section~4.4]{I}.
+Recall why it gives integral pair cuts in both directions.
+Every dominating square component dominates both $P^2$ and $X^2$, since
+a nongeneric row pair would give dimension at most
+$(2s-1)+2(s-2)<4s-4$, and conversely for columns.
+Component equality of two rows in a two-column cut thus gives a
+Boolean table indexed by two components of the two-row cut, one
+for each column. A product of the two components off the diagonal
+is irreducible, and the equality test is invariant under conjugation.
+If the general two-column cut were reducible, every table would have
+both values, from pairs of rows on the same component or on different
+ones.
+
+We need the test for \emph{any} distinct solutions $x,y$ of the
+general $s$ rows $p_1,\ldots,p_s$. Their distinct divisors meet in
+dimension at most $s-2$, whence
+\[
+ s^2\le\dim_\kappa(x,y)+s(s-2)\le s^2.
+\]
+Thus $x,y$ are jointly general and each row contributes $s-2$
+parameters over the pair and the other rows. In particular
+$\dim_\kappa(p_i,p_j,x,y)=4s-4$. The square is general in its
+component, as needed to read the table.
+
+Choose an off-diagonal entry for the pair $12$, then entries for
+$13$ and $23$ giving exactly two true values among the three.
+The independent component choices give one solution for all first
+indices and another for all second indices. They are distinct by the
+choice for $12$. Equality of component labels in the same two-column
+cut cannot hold on exactly two edges of a triangle.
+Hence that cut is irreducible. Uniqueness of the dominating square
+component gives irreducibility in the other direction. These cuts
+are local complete intersections. Separable stars make them
+generically reduced, and absence of embedded components makes them
+geometrically reduced. All hypotheses here are geometric. In
+particular the dimension bounds concern intersections of full divisors.
 
 We explain why we may use the scheme fibres of the closed divisor.
 An integral hypersurface $\Delta$ in the smooth product is Cartier,
@@ -231,7 +412,7 @@ column projections by looking at one row label. The certificate construction of~
 before choosing representatives. Select a row-label stratum carrying
 $\gg q^N$ labelled lifts of survivors. Lower-dimensional strata cost
 $O(q^{N-1})$ edges by the degree caps. After taking the separable part
-over $P$, apply~\cite[Lemma~3.1]{I} to the legitimate formula with
+over $P$, apply Lemma~\ref{lem:finite} to the legitimate formula with
 the column label as a coordinate. One of the finitely many certificate
 pieces still carries $\gg q^N$ such lifts, so has dimension $N$ and
 dominates the integral variety $T\times_P I$. Keep the map to $L_X$
@@ -249,26 +430,44 @@ $\delta_1 q^{s-1}$. Since both vertex classes have $O(q^s)$ points, the total
 cost is $O(\delta_1 q^{2s-1})$, and a sufficiently small fixed $\delta_1$
 leaves the asserted minimum degrees.
 
-The proof of \cite[Theorem~6.2]{I} uses only separation, integral general
-pair cuts and separability of the star maps. Thus a cut by $j<s$ general
-vertices is geometrically integral of dimension $s-j$ in either direction.
-Two general points on it are jointly general on the opposite variety.
-No count with reversed stars is used in that proof.
+Fix $1\le j<s$. We obtain integral common cuts by a dimension count. The space of one row and $j$ incident
+columns is integral of dimension $s+j(s-1)$, and its map to $X^j$
+is dominant and generically smooth, by forgetting inputs in the
+separable $s$-star. A geometric generic fibre is a pure
+$(s-j)$-dimensional local complete intersection and is generically
+smooth, hence reduced. In its fibre square each dominating component
+has dimension $2s+j(s-2)$. The two rows are generically distinct, since the diagonal has
+codimension $s-j$ in the fibre square. Each row is general. Separation bounds each common column by $s-2$ parameters, so
+a nongeneric row pair would therefore give at most
+$2s-1+j(s-2)$ parameters. Thus every component dominates $P^2$.
+Over a general row pair the columns vary in a power of its integral
+pair cut, so there is only one dominating component. The generic
+fibre is consequently geometrically integral. This proves precisely
+\cite[Theorem~6.2]{I}, including the dominance of pairs on the cut,
+in either orientation without either rational star count.
 
-We first construct independent lists of solution rows. Count one column
-with $1\le j<s$ distinct retained rows. There are
-$\gg q^{s+j(s-1)}$ such stars. Their geometric space is integral of that
-dimension and dominates $P^j$. A fixed proper closed exception in $P^j$
-therefore costs $O(q^{s+j(s-1)-1})$ stars. Distributing the remaining stars
-among $O(q^{sj})$ row tuples and choosing $s$ distinct common columns gives,
-by convexity,
+We first construct independent lists of solution rows. For
+$1\le j<s$, the retained one-column stars with $j$ ordered distinct
+rows number $\gg q^{s+j(s-1)}$. Their full geometric space is
+integral of that dimension and dominates $P^j$, by the preceding
+proper-cut argument with the sides exchanged. A fixed proper closed
+exception in $P^j$ costs $O(q^{s+j(s-1)-1})$ stars. Discard it.
+If $n_A$ denotes the number of retained common columns of the row
+tuple $A$, then $\sum_A n_A\gg q^{sj+s-j}$. There are $O(q^{sj})$
+possible $A$ and $s-j>0$, so convexity gives
 \[
-                 \gg q^{sj}(q^{s-j})^s=q^{s^2}
+           \sum_A(n_A)_s\gg q^{sj}(q^{s-j})^s=q^{s^2},
 \]
-rectangles. A proper closed exception on the column tuple costs only
-$O(q^{s^2-1})$ rectangles, because each $s$-tuple of columns has at most
-$B_0^j$ ordered retained row lists. This proves existence of a component
-of the ordered solution-list cover dominant over $P^j$.
+where $(n)_s$ counts ordered distinct choices. A proper closed
+exception on the column $s$-tuple costs only $O(q^{s^2-1})$
+rectangles, since each such tuple has at most $B_0$ common retained rows,
+and hence at most $B_0^j$ ordered row lists.
+Apply this to the complement of the finite \'etale star open.
+Thus the list cover has a component dominating $P^j$. If none did,
+the finitely many image closures would be a fixed proper closed
+exception, contradicting the same count. This proves existence,
+with the required genericity of the inputs, using only
+\eqref{eq:side}.
 
 Over a general row list the columns vary independently in the integral
 proper cut. Its $s$th power is integral, so this component is unique and
@@ -288,8 +487,19 @@ We check the two cases of the degree argument in~\cite{I}. If the incidence
 bundle is an exterior product, use \cite[(8.1) and Lemma~8.2]{I} to
 write a shortest equation on affine opens
 $f(p,x)=\sum_{\nu=1}^R a_{\nu}(p)b_{\nu}(x)$. Both projective images are
-nondegenerate. The rank argument of \cite[Lemma~7.3]{I} counts distinct
-column vectors, so uses precisely \eqref{eq:side}. Writing $s=2k+\epsilon$
+nondegenerate. To see that the maps are birational onto their images,
+observe that separation gives a single geometric generic preimage, and a tangent
+vector killed by the map is killed by every incidence differential.
+At a general ordinary solution the invertible star Jacobian forces
+that vector to vanish, proving separability. Restrict to opens where
+the maps are isomorphisms and trim the retained graph again. The
+columns now give $\gg q^s$ distinct rational points of a
+geometrically integral projective $s$-fold. Every column is
+annihilated by $O(q^{s-1})$ rows, because the opposite image is
+nondegenerate, and has $\gg q^{s-1}$ retained neighbours. These are
+the hypotheses of \cite[Lemma~7.3]{I}. That argument counts distinct
+column vectors and only needs the retained bound \eqref{eq:side}.
+Writing $s=2k+\epsilon$
 with $\epsilon\in\{0,1\}$, it gives $R\ge ks+\epsilon+1$.
 The proof of \cite[Theorem~7.4]{I} now identifies the ordinary degrees with
 the projective degrees of the images. The reason is that successive general
@@ -308,25 +518,72 @@ That cut spans rank $R-j$, the full annihilator of the first $j$
 vectors. Thus the next vector is in their span. This argument is inductive in both orientations
 and does not presuppose existence of the next independent list. Since
 $s\ge7$, the rank bound gives $R-s\ge2s-2$, proving both degree bounds
-and existence of independent $s$-lists in this case. Where that
-argument bounds points in low-rank spaces, its column estimate
-\cite[Lemma~7.1]{I} uses the prescribed orientation. For rows the same
-$O(q)$ estimate at rank at most $s$ follows from Lemma~\ref{lem:pivot}
-with $e=s$. Thus no reversed count is implicit in this application.
+and existence of independent $s$-lists in this case. We use only the span bound $D_P,D_X\ge R-s$ from that proof.
+The subsequent minimal-degree exclusion in \cite[Theorem~7.4]{I}
+and its bilateral low-rank counts are unnecessary here.
 
-In the mixed case begin with solution rows only. If an independent
-$(s-1)$-list could not be extended, all remaining rows would be
-algebraic over this list. Their total Albanese trace, including the
-list itself, is symmetric in the input columns and rational by
-separability. By regularity it is already defined over the list.
-The trace argument of~\cite[Lemma~8.5]{I} now makes it constant by
-varying one input on the common curve. The polarization and detection
-argument there, using~\cite[Lemma~8.3]{I}, forces the mixed
-homomorphism to vanish. Thus there are $s$ independent solution rows
-over the general column tuple. This uses only the independent row
-lists already constructed. Read this same rectangle with the inputs exchanged. Its
-rows are jointly general and its columns have transcendence degree $s^2$,
-so they form an independent $s$-list of solutions in the other orientation.
+For the mixed case we specify the algebraic ingredients of
+\cite[Section~8]{I}. Put $A=\operatorname{Alb}_{\rm rat}(X)$ and
+$B=\operatorname{Alb}_{\rm rat}(P)$, with maps $\alpha_X,\alpha_P$.
+Take normal projective models and close $\Delta$ as a Weil divisor
+on their product. Boissi\`ere, Gabber and Serman
+\cite[proof of Theorem~5.1 and Remark~5.3]{BGS} decompose its
+class into a class from each factor and a homomorphism from $B$
+to $A^\vee$. On smooth opens the mixed term is the pullback of
+the Poincar\'e bundle $\mathcal P_A$. Thus the incidence bundle has
+the form
+\[
+ (\mathcal L_P\boxtimes\mathcal L_X)\otimes
+ (m_P,\alpha_X)^*\mathcal P_A,
+ \qquad m_P=\psi\alpha_P,\quad m_X=\psi^\vee\alpha_X,
+ \quad \psi:B\to A^\vee.
+\]
+The pointed data descend to $F$, with rational base points supplied by
+Lang--Weil over the pseudofinite field. The exterior-product case
+above is exactly $\psi=0$, by
+\cite[Lemma~8.2]{I}. These statements concern divisor bundles and
+rational Albanese varieties, and require no smooth projective
+compactification in positive characteristic.
+
+Suppose $\psi\ne0$ and an independent $(s-1)$-list of solution rows
+cannot be extended. The closure dichotomy makes every solution row
+algebraic over its field $E$. The sum of their Albanese images is
+rational on $X^s$, because the ordinary solution cover is separable,
+and symmetric in its input positions. The product formula for
+rational maps to an abelian variety \cite[Lemma~8.1]{I} writes it as
+\[
+              \sum_{p\in\Omega_P}\alpha_P(p)
+                         =c+\sum_{i=1}^s b(x_i).
+\]
+The left side is algebraic over $E$. The field of the independent
+inputs over $E$ is regular, so the trace belongs to $B(E)$.
+Vary one input on the integral common column curve of the row list.
+It follows that $b$ is constant there. Two general points on that
+curve are jointly general in $X^2$, so $b$ is constant on $X$ and
+the total trace is constant.
+
+Here is the detection step in \cite[Lemmas~8.3 and~8.5]{I}, with
+sides exchanged. For a general common row curve let
+$u:J\to B$ be its Jacobian map, $\lambda$ its principal
+polarisation and $M'=\psi^\vee(A)\subset B^\vee$.
+The incidence divisors of two further columns differ by pullback
+of their mixed classes. Boundary orders cancel for general columns,
+and their interior zeros are exactly the ordinary reduced solutions.
+The constant trace therefore gives
+$u\lambda^{-1}u^\vee(M')=0$. Factor $u=i u_0$ through its image.
+The map $u_0\lambda^{-1}u_0^\vee$ is an isogeny, since it is the
+polarisation obtained by pulling back the ample polarisation along
+$u_0^\vee$, which has finite kernel. Hence $i^\vee(M')=0$ and
+$u^\vee(M')=0$. This argument uses the reduced connected image
+$M'$, so also applies when the isogeny is inseparable. Detection
+\cite[Lemma~8.3]{I} then gives $M'=0$ because the dual quotient of $B$
+is constant on the common curve, hence on $P$ by dominance of pairs,
+and Albanese differences generate $B$. Thus $\psi=0$, a contradiction.
+This proves existence of $s$ independent solution rows. Reading the
+same rectangle with sides exchanged gives $s$ independent solution
+columns, since both tuples have transcendence degree
+$s^2$, and its row tuple lies over the generic point of $P^s$.
+No counting statement with reversed stars has been used.
 
 In either case, project an independent $s$-list of solution columns
 to its first $j<s$ entries. The $s$ inputs then vary independently on
@@ -362,12 +619,71 @@ columns there and has $\gg q^{s-1}$ retained neighbours. With $R$
 the rank of the span, Lemma~\ref{lem:pivot} gives
 $q^d\ll q+q^{R-s+1}$, hence $R\ge s+d-1$.
 
-We can now use the restriction map of~\cite[Proposition~9.1]{I}
-and the genus bound of~\cite[Lemma~8.4]{I}. If the
+We spell out the geometric hypotheses behind the remaining curve
+arguments. A constant-class integral subfamily is fixed on one affine
+target before the new general cuts are chosen. Its sections span a
+finite-dimensional space $V$ in a single line bundle. The mixed part
+is nonzero. Under precisely these hypotheses
+\cite[Proposition~9.1]{I} injects $V$ into a degree-$D$ bundle on the
+complete general common-neighbour curve. To recall the argument,
+normalise the boundary orders by their minima on a basis of $V$.
+A general member of the subfamily attains all these minima, so the
+resulting bundle has interior degree $D$. If restriction first killed
+a nonzero section at some cut, complete the preceding cut to a curve
+by fresh general cuts. On that curve its nonzero section vanishes
+at all $D$ ordinary solutions and hence has exactly their divisor.
+The class of this divisor would be constant as the omitted parameter
+varies. Differences of incidence divisors then pull the mixed class
+to zero on the curve. Detection, as above, contradicts the nonzero
+mixed part. This proves injectivity. Opens excluding bad individual
+parameters are imposed before selecting the class fibre. The fresh
+cuts are independent of that fibre and of the section coefficients.
+Thus this argument does not assert that a preassigned special curve
+has degree $D$, or shrink the target after choosing the fibre.
+
+The other geometric input is the derivative bundle of
+\cite[Lemma~10.1]{I}. On a common curve cut by $s-1$ general inputs,
+extend the incidence bundle over the complete smooth curve times the
+parameter open by extending the curve factor and the Albanese map in
+the product decomposition. Keep the original cutting parameters in
+the open. At each boundary prime subtract the order of the rational
+section along that prime. This cancels every possible divisorial
+pole, so normality gives a regular section on the product.
+The adjusted leading coefficients are nonzero at a general additional
+parameter, where there are exactly $D$ ordinary zeros and none at the
+boundary. Thus the bundle has degree $D$ on every curve fibre by
+constancy of degree. We only used the nonvanishing to compute this
+degree. We did not discard the parameters where a leading coefficient
+vanishes. At an original cutting parameter the section
+vanishes identically on the curve. Its first variation therefore
+gives sections of that degree-$D$ bundle. The resulting map from
+the $s$-dimensional tangent space is injective. To see this, adjoin a further
+general input and choose an independent $s$-list of opposite
+solutions, whose existence was proved above. Evaluation of the
+variation at these solutions is the Jacobian block of an opposite
+ordinary star at an original input. The input solution is a point
+of its finite \'etale fibre, since the opposite tuple is jointly
+general. This Jacobian block has trivial kernel. This is where
+independent $s$-lists in both orientations are essential. A separable star
+alone gives no such information on the opposite curve.
+The construction makes no characteristic-zero assumption and does
+not claim that a star with repeated inputs is isolated.
+
+We can now use this restriction map
+and the genus bound of~\cite[Lemma~8.4]{I}. Its hypotheses are
+exactly the integral proper cuts and dominance of pairs proved above.
+Indeed the image of the curve's Jacobian in the constant rational
+Albanese descends to $\kappa$ because endomorphisms of constant abelian
+varieties do not change under algebraically closed field extension,
+and an abelian complement realises that image as the image of such
+an endomorphism. The quotient by this image is constant on the
+curve, hence on the ambient variety by pair dominance. Albanese
+differences generate, so the Jacobian surjects onto the rational
+Albanese. Its genus is at least the dimension of either class image
+on the opposite side. If the
 opposite class image has dimension $\tau$ and $d=s-\tau$, the common-neighbour
-curve has genus $g\ge\tau$. When $\tau\ge s-1$ its degree-$D$ bundle has
-at least $s$ sections by~\cite[Lemma~10.1]{I}, using the independent
-$s$-lists just constructed in both orientations. Clifford's inequality or Riemann--Roch gives
+curve has genus $g\ge\tau$. When $\tau\ge s-1$ the derivative bundle just constructed has
+at least $s$ sections. Clifford's inequality or Riemann--Roch gives
 $D\ge2s-2$. When $d\ge2$ the restriction of the section span has at least
 $s+d-1$ sections. If special, Clifford gives $D\ge2s+2d-4$.
 If nonspecial, Riemann--Roch and $g\ge s-d$ give
@@ -375,163 +691,188 @@ $D\ge(s+d-1)-1+(s-d)=2s-2$. These arguments apply to either ordinary
 degree. In particular they prove \eqref{mod:degrees} without a
 characteristic-zero assertion about the normal maps.
 
-\subsection{Closure and the natural actions}
+\subsection{Six independent solutions}\label{sec:six}
+We prove the alternating-group assertion in both directions at once.
+An \emph{input} is a column when the solutions are rows, and a row
+when the solutions are columns. In this subsection $x$ denotes
+one input in either convention. Let $\Omega$ be the $D$ solutions
+for $s$ general inputs, and $G\le\Sym(\Omega)$ their geometric group.
 
-For either solution set $\Omega$ of degree $D$, let $h_j$ be the number of
-solutions algebraic over an independent $j$-list, for $0\le j<s$. The preceding
-orbit and regularity statements give $h_0=0$, $h_1=1$ and a single
-pointwise-stabilizer orbit outside each such closure for $j\le s-2$.
-Every pair of distinct solutions is independent, by the integral pair-cut
-statement. Averaging the intersection of the closure with translates of an
-independent $s$-list gives
-\begin{equation}\label{mod:closure}
- h_j\le \frac{jD}{s}<D,
- \qquad
- h_j-h_{j-1}\mid D-h_{j-1},
- \qquad
- h_j-h_{j-1}\mid h_\ell-h_{j-1}\quad(j<\ell<s).
-\end{equation}
-For the first inequality, at most $j$ members of an independent $s$-list
-can be algebraic over $j$ independent entries. For divisibility take $1\le j<s$ and fix an
-independent $(j-1)$-list $A$. If $y$ is in the closure of $(A,x)$ but
-outside that of $A$, the dichotomy and equality of transcendence degrees
-show that $x$ is algebraic over $(A,y)$. Thus the extension closures
-partition the complement of the closure of $A$, and give the same
-partition inside every larger closure. This proves the divisibilities.
+The restriction $s\ge7$ shortens the permutation-group argument.
+It lets us use six solutions while the common cut still has positive
+dimension. We can therefore apply a theorem on geometric lattices
+directly. This bypasses the classification by individual permutation
+actions and the comparison of position permutations
+in~\cite[Sections~18--19]{I}.
 
-We use the finite-group analysis of \cite[Sections~18--19]{I}, which rests
-on the classification of finite simple groups. Its geometric hypotheses
-are now available in both orientations. Its order bound counts independent
-quadruples using \eqref{mod:closure}. Its exceptional-action exclusions use
-only that bound, closure divisibility and the line-size bound obtained by
-joining a point outside a closure to points inside it. Its sharp-transitivity
-step uses \cite[Lemma~18.1]{I}. The latter applies to the nonempty collection
-of components dominating both products, since position permutations act on
-these components through the abelian normalizer quotients in the preliminary
-group list. None of these steps counts opposite stars. The additional
-exclusions needed before this list are the affine and higher-dimensional
-projective actions in \cite[Section~16]{I}.
+\medskip
+\noindent\emph{A matroid of rank six.}
+For a list $A$ of solutions write $\operatorname{cl}(A)$ for all
+solutions algebraic over $\kappa(A)$. Declare a set independent if
+it has at most six elements and each contributes $s$ to the
+transcendence degree. This defines a simple matroid of rank six.
+Indeed the dimension bound in the four-edge test applies in either
+orientation. A dependent distinct pair would allow at most
+$(2s-1)+s(s-2)=s^2-1$ parameters for the $s$ inputs, a contradiction.
+An independent $s$-list exists. For exchange, if $A,B$ are independent and $|A|<|B|$,
+some $b\in B$ lies outside $\operatorname{cl}(A)$, by transcendence
+degree. The dichotomy proved above then makes $A\cup\{b\}$
+independent. For independent lists of length at most five, matroid
+closure agrees with $\operatorname{cl}$. At length six we will still
+use the original algebraic closure, which need not be the whole set.
 
-For $G_X$, acting on solution columns, those exclusions apply directly.
-The only collision estimate there concerns columns in one retained row
-neighbourhood. For $1\le h\le s$ fixed distinct columns, extension at a common
-row to $s$ columns gives
+The lattice of flats is geometric. Its automorphisms are transitive
+on ordered bases, since even $G$ is transitive on independent six-lists
+by $6<s$. By Kantor's classification~\cite[Theorem~2]{Kantor}, in
+rank six the possibilities are truncations of a Boolean lattice,
+of an affine geometry or of a projective geometry, and the lattice
+of the Steiner system $S(5,8,24)$. This classification uses the
+classification of finite simple groups.
+
+In the Boolean case $G$ is six-transitive, so contains $A_D$ by
+the finite multiply transitive group classification
+\cite[proof of Theorem~2.5 in the 2015 version, with $6\le D/2$]{AC}.
+For the Steiner system fix the first three entries of an independent
+seven-list. Removing these anchors from the blocks through them
+gives five-point lines on the other $21$ points, one through each
+pair. The next two entries determine such a line and the sixth lies
+outside it. Joining the sixth to the five points gives $1+5\cdot4=21$
+points. They all lie in the algebraic closure of the first six
+entries, since each joining operation uses the closure of five
+points including the anchors. This contradicts independence of
+the seventh.
+
+In the two remaining cases the geometry is over some $\F_u$.
+The number $u$ is fixed, unrelated to the size of the ground field
+in the incidence count. Both geometric and arithmetic monodromy preserve
+the rank-six matroid, since field automorphisms preserve transcendence
+degree over $\kappa$. Hence in the projective case they preserve
+lines, and in the affine case with $u>2$ they preserve affine lines.
+By the fundamental theorems of projective and affine geometry they
+act by semilinear projectivities or semiaffine maps, respectively.
+For $u=2$ in the affine case they preserve the planes, which are the
+four-point closures of triples. Thus in every affine case the operation
+$f(a,b,c)=a-b+c$ on independent triples is equivariant. In the binary
+case it simply returns the fourth point. None of these conclusions
+uses any property of the retained graph.
+
+\medskip
+\noindent\emph{The common counting argument.}
+Write $Q=q^{s-1}$. At each of $\gg q^s$ inputs $x$ the retained
+solutions form a set of size $\gg Q$ in the full neighbourhood $U_x$
+of size $O(Q)$. Here $U_x$ uses the open incidence $I$.
+For any fixed $j$ the variety $S_j$ of one input with $j$ incident
+points is integral of dimension $s+j(s-1)$, by the smooth integral
+fibres. Proper closed exceptions therefore cost $O(q^{s-1}Q^j)$
+stars. For any fixed finite collection of generic conditions we
+can choose the inputs above so that for each condition at most
+$O(q^{-1/2}Q^j)$ tuples fail at each chosen input.
+
+In either geometry we will attach a finite configuration
+$\mathcal C(T)$ to $j$ anchors $T$, for $1\le j<s$. A configuration
+depends only on the solution points in $T$, independently of $x$.
+For every fixed $\eta>0$, every $A\subset U_x$ of size at least
+$\eta Q$ will have
 \[
-                    |N_H(x_1,\ldots,x_h)|=O(q^{s-h}).
+ \gg_{\eta,j} Q^j\ \text{ordered anchor tuples }T
+ \text{ with } |\mathcal C(T)\cap A|\ge 2^{j-1}.
 \]
-Indeed each common row has $\gg q^{(s-h)(s-1)}$ extensions, and the
-$O(q^{s(s-h)})$ possible extensions have at most $B_0$ common rows.
-This is exactly the estimate used by \cite[Lemma~6.1 and Section~16]{I}
-in this orientation.
+The tuples must lie on a fixed good open $G_j\subset S_j$, with fibre $G_{j,x}$,
+but their entries need not be retained. We may impose finitely
+many additional dense open conditions on the stars. All discarded
+tuples are counted in the full stars, even when $A$ varies with
+other choices.
 
-For $G_P$ we replace the collisions by a larger finite configuration in
-one retained column neighbourhood. We give the replacement because reversing
-the preceding estimate would not be justified. Put $Q=q^{s-1}$. For
-$\gg q^s$ columns the retained row set $A$ has size $\gg Q$ in a full
-neighbourhood $U=I^x(\F_q)$ of size $O(Q)$ at $x$. For any fixed
-number $j$ the one-column star $S_j$ with $j$ rows is integral of
-dimension $s+j(s-1)$. We write $G_j$ for a fixed dense open on which
-the indicated configurations and their relations hold and $G_{j,x}$
-for its fibre at $x$. A proper closed
-exception therefore accounts for $O(q^{s-1}Q^j)$ stars. We may select
-columns so that all the finitely many exceptions in the following construction
-remove only $o(Q^j)$ tuples in their neighbourhoods.
+Apply this assertion at $j=s-1$ to the retained sets. Counting
+over the chosen inputs gives $\gg q^s Q^j$ stars. There are
+$O(q^{sj})$ anchor tuples, each with boundedly many subsets
+of its configuration. The ratio is of order $q^{s-j}=q$. Thus a
+fixed set of $2^{s-2}$ distinct retained solutions occurs at
+arbitrarily many distinct inputs as $q$ grows. For solution rows
+choose $s$ common columns, using $2^{s-2}>B_0$. For solution columns
+choose $s$ of the solutions and $B_0+1$ common rows. Either choice
+contradicts~\eqref{eq:side}.
 
-We prove a uniform density assertion. For each fixed $\eta>0$,
-each $1\le j\le s-1$ and \emph{every} $A\subseteq U$ of size at
-least $\eta Q$, at least $c(\eta,j)Q^j$ ordered tuples
-$T\in U^j\cap G_{j,x}$
-generate a bounded finite configuration $\mathcal C(T)$ containing
-at least $2^{j-1}$ distinct members of $A$. The constants are
-positive and uniform on the selected columns for $q$ sufficiently
-large in terms of $\eta,j$. We call $T$ the anchors.
-They need not belong to $A$. The configurations, defined below for
-the two actions, depend only on the anchors.
+\medskip
+\noindent\emph{Descent to a general star.}
+We spell out why a finite configuration on solutions can be counted
+this way, following~\cite[Section~16.2]{I}. For an independent tuple
+$T$ of length $j<s$, suppose the configuration and all its recorded
+relations are equivariant under both monodromy groups, and its points
+lie in $\operatorname{cl}(T)$. In a fixed affine chart, encode a
+finite relation on ordered tuples of points by the product of the
+linear forms
+\[
+               Z_0+\sum_{i,\nu}z_{i,\nu}Z_{i,\nu}
+\]
+over the tuples, with $z_{i,\nu}$ their coordinates. The normalized
+factors recover the relation. The coefficients are fixed by the
+pointwise stabilizer of $T$, so belong to the field generated by
+$T$ and the input list. They are algebraic over $\kappa(T)$.
+The regularity proved above puts them in $\kappa(T)$ itself. The
+uniqueness of the independent orbit and arithmetic equivariance
+descend these rational functions to $F$.
 
-Apply this at $j=s-1$ to the retained sets. Over all selected
-columns there are $\gg q^sQ^j$ such stars but only $O(q^{sj})$ anchor
-tuples, with boundedly many choices of the retained configuration entries.
-The quotient grows like $q^{s-j}=q$. Thus some fixed set of
-$2^{s-2}$ distinct retained rows occurs at $s$ distinct columns, contrary
-to $B_0<2^{s-2}$.
+Order the factors on a finite cover of an open in the tuple space.
+After restriction, distinct points remain distinct, and a rational
+tuple yields a Frobenius-stable configuration. In particular a
+distinguished singleton is rational. The first input is general
+on the proper common cut of $T$, so all configuration entries
+are incident to that input in $I$. This gives the same statement on
+an open of $S_j$ by imposing the open conditions on all components
+of the finite ordering cover dominating the star space and removing
+the finite image of the bad locus. We can discard nondominating
+components at the outset.
 
-We explain first why the finite constructions used here descend. An
-equivariant finite configuration in the closure of an independent tuple
-can be encoded by coefficients of products of normalized linear factors,
-including a separate encoding of each finite incidence relation. The
-coefficients lie in the component field and are algebraic over the tuple
-field. Regularity proved above puts them in the tuple field itself.
-Arithmetic equivariance descends them to $F$. Ordering the finite factors
-on a finite cover and removing its finite bad image ensures distinctness
-and all required relations on a dense open. A distinguished singleton
-output is rational on rational inputs. An unordered configuration is only
-Frobenius stable, which is sufficient when counting its rational retained
-entries. The input column is a general point of the proper common cut,
-so all entries are generically incident to it in $I$ and lie in a
-fixed affine chart of $P$. On each dominating component of the ordering
-cover the closed incidence condition persists everywhere. Avoiding the
-boundary $\Delta\setminus I$ and the complement of the chart are open
-conditions. We impose both before removing the finite bad image.
-This is the
-descent argument of \cite[Section~16.2]{I}, now justified in this orientation
-through length $s-1$.
-
-We will need the same construction on \emph{derived} points.
-In the solution cover each distinct pair of labels is independent.
-Any such pair from a configuration, together with the first input
-column, is therefore general on the one-column pair incidence by
-the proper-cut description. Equivalently one can use double
-transitivity and project the independent pair component to this
-incidence. Thus for every derived pair the descended pair relation
-agrees with the relation recorded on the configuration. This statement
-can be checked after ordering the finitely many points. On each
-ordering component the bad set is proper, and removing its finite
-image gives simultaneous agreement. The same reasoning applies to
-any derived independent subtuple.
-
-All exceptional sets below are specified on \emph{full} stars.
-For each of the finitely many lengths and conditions, averaging the
-preceding global error bound allows us to require at most
-$O(q^{-1/2}Q^j)$ bad tuples per selected column. In particular one
-can sum a lower bound over dense subsets depending on an auxiliary
-point and then remove bad tuples of the combined list. No genericity
-is assumed of a choice made inside a dense subset.
+A derived pair of distinct points is independent. It occurs above
+the original $s$ general inputs. By the description of the single
+independent-pair orbit these inputs are general on the power of
+its common cut. Thus the pair and the first input give a general
+point of $S_2$. Its recorded pair construction agrees with the one
+descended directly from that pair. The same argument works for
+every independent derived subtuple of length less than $s$.
+These are again finitely many identities on the
+ordering cover, valid simultaneously after restriction. In what
+follows, independence for a tuple of length above six always
+refers to transcendence degree.
 
 \medskip
 \noindent\emph{Affine configurations.}
-Suppose first that the action is affine with elementary abelian regular
-socle. The arithmetic normalizer acts by affine maps over the prime field.
-For independent $T=(a_1,\ldots,a_j)$ take the cube
+For independent $T=(a_1,\ldots,a_j)$ take
 \[
  \mathcal C(T)=\left\{a_1+\sum_{i\in S}(a_i-a_1)
-                      \mid S\subseteq\{2,\ldots,j\}\right\}.
+                       \mid S\subseteq\{2,\ldots,j\}\right\}.
 \]
-These entries are distinct. At each step the stabilizer of the preceding
-entries fixes their affine span pointwise, whereas its independent extension
-orbit has at least $2D/s>1$ members. An independent tuple is therefore
-affinely independent. The operation $f(a,b,c)=a-b+c$ on independent
-triples is fixed by their stabilizer and belongs to their closure, since
-an independent extension would have more than one conjugate. It descends
-as a rational singleton. Every triple from
-$a,b,c,f(a,b,c)$ is independent by~\cite[Section~16.3]{I}.
-Indeed each ordered projection to three positions is injective on
-this orbit, and the orbit of independent triples contains more than
-half of all ordered distinct triples by~\eqref{mod:closure}. To
-extend the cube by the next anchor $w$, use $f(z,a_1,w)$ on each
-previous entry $z\ne a_1$, and send $a_1$ to $w$. The pair $z,a_1$
-is independent and $w$ is independent over the preceding anchors,
-so these triples are independent. The new entries are in the
-closure, including in characteristic two.
+For an independent triple $a,b,c$ the point $a-b+c$ belongs to
+the closure of the triple by the affine matroid. Every three
+of these four points are independent. Indeed the four points
+form a nondegenerate parallelogram. Thus $f$ descends as a rational
+singleton with the inverse operations defined on the same type of
+triple.
+
+The cube has exactly $2^{j-1}$ distinct points, all algebraic over
+the anchors. To see this, extend an old cube by an independent
+anchor $w$. The new half sends $a_1$ to $w$ and every other old
+point $z$ to $f(z,a_1,w)$. The pair $z,a_1$ is independent,
+and $w$ is independent over the old anchors and their algebraic
+closure. The indicated triples are therefore independent and the
+translated points lie in the new closure. An overlap between the
+halves would give $w=a_1+z'-z$ for old points $z,z'$. If the three
+points $a_1,z,z'$ are noncollinear this forces $w$ into the old
+closure. If collinear, the same holds because the entire line of
+any distinct pair lies in its closure. Coincidences among the three
+points give the same conclusion. This proves the assertion by
+induction from $j=1$.
 
 The density assertion is proved inductively for every positive-density
-subset $A\subset U$. For $j=1$ it is immediate. For $2\le j\le s-1$ put
+subset $A\subset U_x$. For $j=1$ it is immediate. For $2\le j\le s-1$ put
 \[
   A_{b,c}=\{a\in A:(a,b,c)\in G_{3,x},\ f(a,b,c)\in A\}.
 \]
-Given $a,d\in A$ and $b\in U$, put $c=f(d,a,b)$ whenever defined.
+Given $a,d\in A$ and $b\in U_x$, put $c=f(d,a,b)$ whenever defined.
 The change $(d,a,b)\mapsto(a,b,c)$ over $x$ is birational on $S_3$,
 with inverse given by $d=f(a,b,c)$. Outside a fixed proper exception
-we therefore have $c\in U$ and $(a,b,c)\in G_{3,x}$. This produces
+we therefore have $c\in U_x$ and $(a,b,c)\in G_{3,x}$. This produces
 $\gg Q^3$ choices. Averaging yields $\gg Q^2$ pairs $(b,c)$ with
 $|A_{b,c}|\gg Q$. Apply the induction hypothesis at length $j-1$ in
 each such set, obtaining $\gg Q^{j+1}$ lists $(T,b,c)$ in total.
@@ -544,16 +885,16 @@ $z\ne a_1$
 \[
                         f(z,b,c)=f(z,a_1,w).
 \]
-To check the open condition, $z,a_1$ form a general pair in the
-column as explained above, and $b,c$ are free on its full fibre.
-Thus $(z,a_1,b,c)$ gives a general four-row star. On it the identity
+To check the open condition, $z,a_1$ form a general pair at the
+input as explained above, and $b,c$ are free on its full fibre.
+Thus $(z,a_1,b,c)$ gives a general four-point star. On it the identity
 comes from an independent four-list, available since $4\le s-1$.
 When $j=2$ only the base point occurs and this check is vacuous.
 The change $(T,b,c)\mapsto(T,b,w)$ over $x$ is birational on $S_{j+1}$
 since $c=f(w,a_1,b)$. In particular $(x,T,w)$ is general on $S_j$.
 Each required condition therefore pulls
 back to a dense open of the full $(j+1)$-star. This deals in
-particular with $j=s-1$, when the $s$ auxiliary inputs on one column
+particular with $j=s-1$, when the $s$ points at one input
 need not form an independent list.
 
 Removing the $o(Q^{j+1})$ bad tuples leaves the same order of
@@ -563,57 +904,116 @@ $b$ determines $c=f(w,a_1,b)$. This proves the required lower bound.
 
 \medskip
 \noindent\emph{Projective configurations.}
-Finally suppose the socle is $\PSL_d(u)$ in its natural projective point
-action or its dual, with $d\ge3$. The arithmetic normalizer preserves
-lines. As in \cite[Section~16.4]{I}, the other points of the line on an
-independent pair form too small an invariant set to meet the independent
-extension orbit. The line belongs to the closure of the pair. Repeated
-joining puts the span of a tuple in its closure, and existence of an
-independent $s$-tuple forces $d\ge s$. Take $\mathcal C(T)$ to be its
-whole projective span with its finite line relations.
+Write the points as $\PP^{d-1}(\F_u)$. Repeated joining shows that
+the whole projective span of any list lies in its algebraic closure,
+since each pair line does. Thus an independent $s$-tuple is projectively
+independent and $d\ge s$. For $\mathcal C(T)$ take the projective span
+with its finite incidence relations. We first need enough rational
+points on the lines of this configuration.
 
-Use two symmetric dense pair opens $G_2''\subset G_2'$ on $S_2$.
-On $G_2'$ the descended line consists of $u+1$ distinct points in the
-open fibre $I^x$. On $G_2''$ every distinct pair on that line belongs
-to $G_2'$ and recovers the same line. These are the derived-pair
-conditions proved above. Call a pair on $G_2''$ linked when its line
-contains a third rational point. The rational-link calculation of \cite[Section~16.4.1]{I} applies
-to the full neighbourhood here. To check its hypotheses, fix one solution
-and the first input column. The residual geometric group is normal and
-transitive on the other solutions, since the pair component over these
-fixed data is integral by the proper pair cuts. The unipotent radical
-and $\SL_{d-1}(u)$ calculation therefore give transitivity on ordered
-collinear pairs. Lang--Weil on that component supplies $\gg Q$ links
-from every point outside a fixed exception. This argument concerns full
-incidence and uses no retained opposite stars.
+Choose symmetric good pair opens $G_2''\subset G_2'$ in $S_2$.
+On $G_2'$ the line consists of $u+1$ distinct points in the full
+geometric neighbourhood of $x$. On $G_2''$ every distinct pair
+on the line lies in $G_2'$ and recovers the same line.
+These conditions follow from descent above. Call a pair on
+$G_2''$ linked if its line contains a third rational point.
 
-For any dense $A\subset U$, Cauchy--Schwarz counts $\gg Q^3$ triples
-$(a,b,v)$ with $a,b\in A$ both linked to $v\in U$. Discard $a=b$
-and the exceptional triples, requiring in particular $(a,b)\in G_{2,x}''$.
-The line through the two intermediate rational points meets the opposite
-side of their plane at a unique point different from $a,b$. Frobenius
-fixes this intersection, so it gives a third rational link.
-Consequently $A$ has $\gg Q^2$ linked pairs. Choose a third rational
-point $w$ for each such pair. We have $w\in U$ and $(a,w)\in G_{2,x}'$,
-so the recovered line on $a,w$ leaves at most $u-1$ possible partners
-$b$. Averaging gives $\gg Q$ values of $w$ with a
-set $A_w\subset A$ of size $\gg Q$ whose members each have a retained
-partner on their line with $w$, distinct from themselves and $w$.
-Apply induction to $A_w$ at length $j-1$ and sum over $w$. Of the
-$\gg Q^j$ resulting lists $(T,w)$ only $o(Q^j)$ fail the common
-open conditions, since they are counted among all bad full stars.
-Here $G_j$ requires $\mathcal C(T)\subset\mathcal C(T,w)$ as the
-span of the first $j-1$ points, with $w$ outside this old span.
-It also requires every distinct pair in the enlarged span to lie in
-$G_{2,x}'$ and recover its line there. Each old entry in $A_w$ thus
-adds a partner in $A$ inside the enlarged span but outside the old one.
-Different lines through $w$ give distinct partners.
-This doubles the number of retained entries and gives $\gg Q^j$ anchors.
-It proves the required contradiction for the projective action as well.
+\smallskip
+\noindent\emph{Why there are many links.}
+We give the details of the argument of~\cite[Section~16.4.1]{I}
+because it is essential here that these are full neighbourhoods.
+The group $G$ is doubly transitive on the projective points.
+Hence it contains $\PSL_d(u)$ by the collineation theorem of
+Cameron and Kantor~\cite[Theorem~I]{CK}, applied to its preimage
+in the semilinear group. The exceptional action has $d=4$.
 
-Both exclusions now hold for $G_P$. Apply the preliminary reduction
-of~\cite[Sections~19.1--19.2]{I} to both actions first. Only then
-use the normalizer quotients for the opposite action in
-\cite[Lemma~18.1 and Section~19.3]{I}. This leaves the natural
-alternating and symmetric actions for $s\ge7$, as required.
+Fix the first input $x$ and one solution $a$ in the general
+configuration. In $G_a$ the residual geometric group $N$ after
+extending the constants to an algebraic closure of $\kappa(x,a)$
+is normal and transitive on the other points. For normality,
+the field of the input list and $a$ is the fixed field of $G_a$.
+Adjoining the algebraic closure of $\kappa(x,a)$ to this field
+is normal, and its purely inseparable part does not affect the group.
+For transitivity, the component with two distinct solutions $a,b$
+dominates the star with input $x$ and points $a,b$. After fixing
+$(x,a)$ the point $b$ varies on the geometrically integral fibre
+at $x$ and the remaining inputs vary independently in the
+geometrically integral common cut for $a,b$. This proves geometric
+irreducibility of the generic fibre of the pair component over
+$(x,a)$, hence transitivity.
+
+In coordinates $a=[1:0]$ the stabilizer $G_a$ contains
+\[
+   U=\{[c:b]\mapsto[c+\ell(b):b]\},\qquad
+   L=\SL_{d-1}(u)\quad\text{on the lower coordinates } b,
+\]
+where $\ell$ ranges over all linear forms. We show that both lie
+in $N$. On the lines through $a$ the image of $N$ is transitive
+and normal in a group between $\PSL_{d-1}(u)$ and the full
+semilinear projective group. Its intersection with the simple
+projective special linear group cannot be trivial. Otherwise the
+two groups would commute, although a doubly transitive group on
+more than two letters has trivial centralizer. Thus the image
+contains $\PSL_{d-1}(u)$. Also $[N,U]\le N\cap U$ is nontrivial since
+an element moving a line cannot centralize $U$, because points
+away from $a$ on different lines have different stabilizers in $U$.
+Transitivity of $L$ on nonzero forms gives $U\le N$.
+
+An element inducing the same projectivity on these lines as an
+element of $L$ has trivial field automorphism, and differs from
+that element modulo $U$ by a scalar on the lower coordinates.
+Taking commutators removes the scalars. Since $L$ is perfect and
+$U\le N$, this gives $L\le N$. Here $d-1\ge6$, well within the
+range of simplicity of $\PSL_{d-1}(u)$ and perfectness of $L$.
+The group $L$ moves any line through $a$ to any other. On the line
+with $b$ the first coordinate vector, $U$ supplies all translations
+of $c$ and $\diag(t,t^{-1},1,\ldots,1)\in L$ gives all nonzero
+scalings after normalization. Thus $N$ is transitive on ordered
+pairs of distinct points $b',c'$ collinear with $a$ and different
+from it.
+
+The collinear triples on the solution cover therefore give one
+geometric component, defined over $F$ by arithmetic invariance.
+Its geometric generic fibre over $(x,a)$ is irreducible by the
+calculation of $N$. Projecting to the input $x$ and the three
+points preserves geometric irreducibility of the generic image
+closure over $(x,a)$. Its relative dimension is $s-1$ because the second
+point is general in the fibre and the third has finitely many
+choices. Work on the constructible image imposing $G_2''$ on
+the initial pair. Lang--Weil on an open now gives $\gg Q$
+rational pairs for every $(x,a)$ outside a proper exception.
+Since the second point allows at most $u-1$ third points, there
+are $\gg Q$ linked full neighbours of $a$. At each chosen $x$
+the exception removes only $o(Q)$ points by our selection of stars.
+
+\smallskip
+\noindent\emph{Growing the projective configuration.}
+The assertion is immediate for $j=1$. To pass from $j-1$ to $j$,
+count triples $(a,b,v)$ with $a,b\in A$ linked to $v\in U_x$.
+Cauchy--Schwarz applied to the number of links from $v$ to $A$
+gives $\gg Q^3$ triples. Remove coincidences and exceptional
+triples, requiring the three points to span a plane with the
+descended incidence relations and $(a,b)$ to lie in $G_2''$.
+Choose rational third points on $av$ and $bv$. Their joining line
+meets $ab$ at a point different from both endpoints. Frobenius
+fixes the intersection, so $a,b$ are linked. Thus $\gg Q^2$
+ordered pairs from $A$ are linked.
+
+Choose a rational third point $w$ for each of these pairs. Then
+$(a,w)$ lies in $G_2'$ and determines the line, allowing at most
+$u-1$ partners $b$. Thus $\gg Q$ choices of $w$ have a set
+$A_w\subset A$ of size $\gg Q$ whose members each have a partner
+in $A$ on their line with $w$, distinct from themselves and $w$.
+Apply induction to each $A_w$ and sum over $w$ to find $\gg Q^j$
+lists $(T,w)$. The generic conditions on these lists remove only
+$o(Q^j)$ choices. They require $w$ outside the old span, the
+recorded old span inside the new one, and correct recovery of
+the line on every derived pair using $G_2'$. Each of the
+$2^{j-2}$ old points in $A_w$ now adds a partner in $A$ outside
+the old span. Different old points give different lines through
+$w$, hence different partners. This proves the asserted doubling.
+
+Both non-Boolean geometries have now given forbidden rectangles.
+The Boolean case gives $A_D\le G$ in both orientations, completing
+the proof of Proposition~\ref{prop:model}.
 \end{proof}

@@ -12,7 +12,9 @@ All notation in this section is local. Fix a nonprincipal ultraproduct
 \(F=\prod_{\mathcal U}\F_{q_i}\), where \(q_i\) tends to infinity, and put \(k=\overline F\). A fixed presentation means finitely many equations, with fixed numbers of variables and fixed degrees, whose coefficients belong to \(F\) and are represented in the factors. Auxiliary equations chosen over \(F\) are represented in the same way. Statements about factors below hold on a member of \(\mathcal U\). The constants in point estimates may depend on this presentation. The good sets in the theorem can be arbitrary subsets of the rational points.
 
 \begin{theorem}[Rational concentration]\label{thm:tangent}
-Let \(V\) be a finite-dimensional \(F\)-vector space with a fixed basis, and let \(Y\subseteq\PP(V)\) be a geometrically integral projective variety of dimension \(d\) in a fixed presentation. Suppose that \(2\le c\le d\). In the finite factors let \(G_i\subseteq Y_i(\F_{q_i})\) satisfy \(|G_i|\gg q_i^d\), and suppose uniformly that every rational vector subspace \(W\subseteq V_i\) of dimension \(j\) satisfies
+Let \(F=\prod_{\mathcal U}\F_{q_i}\) with \(q_i\to\infty\), and let
+\(V\) be a finite-dimensional \(F\)-vector space with a fixed basis.
+Let \(Y\subseteq\PP(V)\) be a geometrically integral projective variety of dimension \(d\) in a fixed presentation. Suppose that \(2\le c\le d\). In the finite factors let \(G_i\subseteq Y_i(\F_{q_i})\) satisfy \(|G_i|\gg q_i^d\), and suppose uniformly that every rational vector subspace \(W\subseteq V_i\) of dimension \(j\) satisfies
 \begin{equation}\label{eq:tan-concentration}
  |G_i\cap\PP(W)|=O(q_i+q_i^{j-c+1}).
 \end{equation}
@@ -30,7 +32,12 @@ Then
 \end{equation}
 \end{theorem}
 
-For instance, taking \(Y_0=Y\) gives \(\deg Y\ge2^{(c-2)/19}\).
+The growth of the field orders matters. With the constant field
+$\F_2$, one could take $Y_0=Y=\PP^3$, $G_i=Y(\F_2)$ and $c=3$.
+Any fixed finite set satisfies the stated big-oh condition at that
+one field size, whereas \eqref{eq:tan-main} would give $3\le2$.
+
+For growing field orders, taking \(Y_0=Y\) gives \(\deg Y\ge2^{(c-2)/19}\).
 In one application we control only the span of \(Y_0\), in the other
 only its degree. We will use a linear space through a general point
 in both cases. For the degree bound it comes from taking a tangent

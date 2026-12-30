@@ -17,7 +17,7 @@ Take coordinates $y,z,e$ of lengths $B,R,w$, respectively, and write $x=(z,e)$. 
 \[
  Q(x)+\sum_{j=1}^B y_j A_j(x),\qquad \deg Q\le2,\quad\deg A_j\le1.
 \]
-For $1\le i\le w$ define $\delta_i$ as the least integer $j\ge4$ with $\binom{i+j}{i}\ge T$. The numerical estimate in \cite[Section~2.1]{Cut} gives
+For $1\le i\le w$ define $\delta_i$ as the least integer $j\ge4$ with $\binom{i+j}{i}\ge T$. The terminal degrees satisfy
 \begin{equation}\label{eq:exterminal}
  \log_2\prod_{i=1}^w\delta_i\le2w+3v+2\log_2T.
 \end{equation}
@@ -28,7 +28,7 @@ $\binom{i+j}{i}\ge\binom i4\binom j4\ge(ij/16)^4$ and $ij\le9v$.
 Hence $\prod_i(\delta_i/4)\le T^2(9v/4)^v/v!\le T^2 8^v$.
 
 Suppose that $0\le P\le R$, $B-P\ge S$, and $2(B+R)^2\le T$. Fix $P$ equations in $\mathcal C$ whose weight-five leading forms, for weights three on $y$, two on $z$ and zero on $e$, have common cone of
-dimension $B+R-P$ in $\A^{B+R}$. Add $B+R-P$ independent uniform equations from $\mathcal H$ and then $w$ independent uniform equations of respective degrees at most $\delta_w,\ldots,\delta_1$. The conclusion of \cite[Lemma~6]{Cut}, over every sufficiently large finite field, is that the intersection is finite except with probability at most
+dimension $B+R-P$ in $\A^{B+R}$. Add $B+R-P$ independent uniform equations from $\mathcal H$ and then $w$ independent uniform equations of respective degrees at most $\delta_w,\ldots,\delta_1$. We prove below that, over every finite field of order $q\ge5$, the intersection is finite except with probability at most
 \begin{equation}\label{eq:exfailure}
  q^{-2T}+b4^b\Big(\prod_i\delta_i\Big)q^{-T}.
 \end{equation}
@@ -38,22 +38,140 @@ Whenever finite, it has at most
 \end{equation}
 distinct geometric points. For independent uniform initial equations, their cone condition fails with probability at most $P2^Pq^{-(B-P+1)}$.
 
-Here is why the proof of that lemma applies in the remaining characteristics. Its quadratic rank estimate is \cite[Lemma~5]{Cut}, which already holds over every algebraically closed field. In detail, take $j$ basis vectors from the cones spanning a
-$j$-space, each cone of dimension at least $u$. Vanishing of a quadratic
-on the union kills the $j$ diagonal coefficients by evaluation on the
-basis. At the $i$th vector the radial line lies in the tangent space
-of a component through it. Annihilating this tangent space imposes at least
-$u-1$ independent conditions on coefficients of pairs containing $i$,
-since the differential of $X_iX_k$ there is $dX_k$ for $k\ne i$.
-Use the same ordering of pairs for row reduction at every vector.
-A leading pair can occur at most twice, once per endpoint. Taking
-one row per distinct leading pair gives at least $j(u-1)/2$ independent
-conditions, hence rank at least $j(u+1)/2$ also in characteristic two. In the leading-cone argument take conjugates under the $q$-power Frobenius. Their union and its linear span are defined over $\F_q$. The power substitutions used to compare dimensions are finite and surjective over the algebraic closure in every characteristic. The subsequent restriction-rank and component counts therefore give exactly \eqref{eq:exfailure}.
+We give the proof, including the conditional probability estimates. Put
+$M=B+R$, $N=M-P$, and $\kappa=w-v$.
+Throughout, a component means a geometric irreducible component of the
+reduced support. A nonempty proper hypersurface cut lowers its dimension by one
+and multiplies the sum of its component degrees by at most the degree
+of the equation. A contained component can be retained with its old
+degree. These statements also bound the total number of components
+at every stage, including stages at which some cuts are improper.
 
-The final point count requires separable substitutions. If the characteristic does not divide $j$, use $h_j(t)=t^j+c$ with $c$ avoiding the finitely many relevant coordinate values. If the characteristic divides $j$, use $h_j(t)=t^j+t$. This polynomial has derivative one and every fibre over the algebraic closure consists of $j$ distinct points. Apply these substitutions with $j=6,4,3$ in the $y,z,e$ blocks. Their degrees are unchanged, so the substituted equations have degrees at most ten, twelve and $6\delta_i$ in the three groups of equations. Every original solution has exactly $6^B4^R3^w$ lifts. Dividing the B\'ezout bound by this number gives \eqref{eq:exwidth}, since
+If restrictions of a polynomial sampling space to a fixed component
+have rank at least $r$ over $\overline{\F}_q$, a fresh uniform equation
+contains that component with probability at most $q^{-r}$. Indeed,
+choose $r$ coefficient columns independent over $\overline{\F}_q$.
+For each choice of the other coefficients, at most one choice of these
+$r$ coefficients solves the restriction equations. This proof applies
+to an affine translate of the sampling space and requires neither
+rationality nor smoothness of the component.
+
+\paragraph{Quadratic restriction rank.}
+We use the following calculation in the leading-cone step.
+Let a finite union of irreducible affine cones with vertex zero span
+a $j$-dimensional vector space over an algebraically closed field.
+If every cone in the union has dimension at least $u$, the restriction
+rank of homogeneous quadratics to their union is at least $j(u+1)/2$.
+\begin{proof}
+Choose a basis $e_1,\ldots,e_j$ from the union and use it as coordinates.
+A quadratic vanishing on the union has zero coefficients on the $j$
+squares, by evaluation at the basis vectors. At $e_i$ choose an
+irreducible cone through $e_i$ of dimension at least $u$.
+Its tangent space has dimension at least $u$ and contains the radial
+line. After the square coefficients have been set to zero, the
+differential of the quadratic at $e_i$ is
+$\sum_{k\ne i}a_{ik}\,dX_k$. Its vanishing on that tangent space
+therefore imposes at least $u-1$ independent conditions on the
+coefficients indexed by pairs containing $i$.
+Row-reduce these systems separately with one fixed ordering of all
+unordered pairs. A pivot pair occurs in at most two systems, one for
+each endpoint. Retaining one row for each distinct pivot gives at least
+$j(u-1)/2$ independent rows, since rows with distinct first nonzero entries
+are independent. Together with the squares these give the claimed
+rank. No division by two is used.
+\end{proof}
+The maximum component dimension would not suffice. In $\A^4$ the
+union of a coordinate three-space and its complementary coordinate
+axis spans the ambient space. The restriction rank is only $6+1=7$,
+whereas $j(u+1)/2=8$ for $j=4$, $u=3$. In our application
+the cones are Frobenius conjugates of one irreducible
+projection closure, so they all have the same dimension.
+
+\paragraph{The initial equations.}
+For the last statement consider the first bilinear part failing to cut properly. Each component before this cut has dimension at least $M-P+1>B$. Thus some $z$ coordinate is nonzero on it and its projection to the $y$ block has dimension at least $B-P+1$. Choose $B-P+1$ algebraically independent coordinate functions on that projection. Their products with the nonzero $z$ coordinate are linearly independent in the integral coordinate ring of the component, so the fresh bilinear coefficients have restriction rank at least $B-P+1$. At most $2^P$ components occur at any step. The restriction probability bound and a union bound over the $P$ possible first failures give $P2^Pq^{-(B-P+1)}$.
+
+\paragraph{The leading cone.}
+Fix the $P$ initial equations satisfying the cone condition and expose only the weight-six parts in $y,z$ of the next $N$ equations. These are independent
 \[
- \frac{10^P12^{B+R-P}6^w}{6^B4^R3^w}=2^b(3/2)^R(5/6)^P.
-\] These changes depend only on the characteristic and the displayed hypotheses, and apply to both parameter choices below.
+                    Q_i(y)+C_i(z),
+\]
+where $Q_i,C_i$ are independent uniform homogeneous quadratics and cubics. If $R=0$ take $C_i=0$. We first show that the cone cut out by all $P+N$ leading forms has dimension less than $\kappa$ except with probability at most $q^{-2T}$.
+
+Each component of any prefix is stable under $(y,z)\mapsto(\lambda^3y,\lambda^2z)$ for $\lambda\ne0$. Indeed the image closure of the component times the multiplicative group is irreducible and contains the component. Both projected closures are therefore ordinary cones. A final component of dimension at least $\kappa$ must project in dimension at least $u$ to one of the two blocks, necessarily the $y$ block if $R=0$.
+
+Trace the component backwards through the successive intersections, choosing a containing component at each earlier step. At each step the dimension along this chain either drops by one or the new equation contains the entire preceding component. This follows by maximality of the chosen component after the cut. To estimate the probability of many containments, prescribe their step indices. At each prescribed index condition only on the earlier equations and take a union over their current components with the required properties. At most $3^M$ components occur. More precisely, let $\mathcal A_i$ denote the corresponding containment event at step $i$. It depends only on the first $i$ random forms. A component is eligible if its $z$-projection has dimension at least $u$ in the first case below. In the second case we work inside $W\times\A^R$ and require a $y$-projection of dimension at least $u$ whose Frobenius orbit spans the prescribed $W$. If each eligible component requires rank at least $r$, the conditional probability given the past is at most $\min(1,3^M q^{-r})$. Iterating conditional expectation at the indices in $I$ from last to first gives
+\[
+ \mathbb P\Big(\bigcap_{i\in I} \mathcal A_i\Big)\le 3^{M^2}q^{-r|I|},
+\]
+since $|I|\le N\le M$. There are at most $2^M$ choices of $I$.
+
+If the $z$-projection has dimension at least $u$, at least $2u$ containments occur since the initial cone has dimension $N$. Choose $|I|=2u$ such steps. Each preceding component still has projection dimension at least $u$. Algebraically independent coordinates give cubic rank at least $\binom{u+2}3$. The probability in this case is at most
+\[
+             2^M 3^{M^2}q^{-2u\binom{u+2}{3}}.
+\]
+
+Otherwise the $y$-projection has dimension at least $u$. Let $W$ be the linear span of all Frobenius conjugates of its closure and $j=\dim W$. The orbit is finite since the defining coefficients lie in a finite extension. Its span is rational, as seen from a reduced echelon basis. For each $u\le j\le B$ there are at most $4q^{j(B-j)}$ possibilities. Indeed their number is
+\[
+ \genfrac{[}{]}{0pt}{}{B}{j}_{q}=q^{j(B-j)}\prod_{h=0}^{j-1}
+ \frac{1-q^{-(B-h)}}{1-q^{-(j-h)}}
+ \le4q^{j(B-j)},
+\]
+since $\prod_{h=1}^j(1-q^{-h})\ge1/4$ for $q\ge2$.
+
+Fix such a $W$ and restrict all equations to $W\times\A^R$. The final component remains a component by maximality. Inside this product the same B\'ezout bound and stability under $(y,z)\mapsto(\lambda^3y,\lambda^2z)$ apply again. The initial cone there has dimension at most $\min(N,j+R)$ by the unrestricted initial dimension $N$. Thus at least
+\[
+     F=\kappa+\max(0,B-P-j)
+\]
+containments occur. Choose $|I|=F$ such steps. Each preceding component on this chain still has projected orbit spanning $W$, with projection dimension at least $u$ since its projection contains the final projection and is contained in $W$. A rational equation containing it vanishes on its entire orbit. From $Q_i$ alone, the quadratic rank calculation above gives at least $(u+1)j/2$ independent conditions, also when $C_i$ is fixed first. More explicitly, the difference of two admissible choices of $Q_i$ vanishes on the projected component and all its Frobenius conjugates. Their union has the rank just proved. Thus the admissible choices form an affine translate of a kernel of at least this codimension. The same coefficient-column argument gives the probability bound. Since $Fj\ge (B-P)u\ge Su$, the probability in this case is at most
+\[
+         4B\,2^M3^{M^2}q^{B^2/4-Su(u+1)/2}.
+\]
+For the inequality on $Fj$, if $j<B-P$ use $(j-u)(B-P-j)\ge0$ and otherwise use $F\ge \kappa\ge u$. We used $j(B-j)\le B^2/4$. Both negative exponents have magnitude at least $3T$ before the subspace count, since $Su^2/2\ge3T$ and $u^4/3\ge12T$ by $T\ge S^2$. The two estimates sum to at most $q^{-2T}$ because
+\[
+ (1+4B)2^M3^{M^2}q^{B^2/4}\le q^{2M^2}\le q^T .
+\]
+Here $M\ge2$, so $(1+4M)2^M\le 5^{M^2}$, and $3^4<5^3$.
+
+\paragraph{The remaining coefficients.}
+Assume the leading cone has dimension less than $\kappa$. Each component of the cone after the first $P$ and any $j$ of the $N$ main equations in sequence contains the origin. Hence its dimension is at most $N-j+\kappa-1$, since the remaining $N-j$ cuts lower dimension by at most one each. For \emph{every} fixed $e$, the corresponding affine fibre in $y,z$ satisfies the same upper bound.
+
+To see the fibre bound, substitute third powers for $y$ and squares for $z$. This map is finite and surjective even in characteristics two and three since the coordinate powers are integral and every geometric coordinate has a root. It therefore preserves dimensions of inverse images. Homogenize the resulting equations to the assigned degrees five and six. Their restrictions at infinity are the pulled-back leading forms, including zero when a degree drops. The projective closure of a positive-dimensional affine component meets infinity in dimension one less, there lying in the projectivization of the pulled-back leading cone. The same argument applied just to the $P$ equations gives affine dimension at most $N+w$ before the main cuts.
+
+Now expose the remaining coefficients successively, while keeping the leading coefficients fixed. Every nonempty component after $P+j$ affine equations has dimension at least $b-P-j$ by the height theorem. The fibre bound therefore gives projection dimension at least
+\[
+ (b-P-j)-(N-j+\kappa-1)=w-\kappa+1=v+1.
+\] Consequently, before each next main equation ($j<N$), the fresh pure $e$ coefficients of degrees through four in the next equation still give rank at least $\binom{v+5}{4}\ge T$. Before the terminal cut of degree $\delta_i$ every component has dimension at least $i$, giving rank at least $\binom{i+\delta_i}{i}\ge T$ for that cut. These coefficients were not exposed in the leading-cone event and remain independent uniform coefficients conditional on it and the earlier equations. Algebraically independent coordinate functions on the $e$-projection give linearly independent monomials through degree four. The same observation on a component of dimension at least $i$ proves the terminal rank assertion. The total number of components at any step is at most $2^P4^N\prod_i\delta_i\le4^b\prod_i\delta_i$. Applying the restriction probability bound to every current component, then summing over the at most $N+w\le b$ successive cuts, gives the second term in \eqref{eq:exfailure} by a union bound. Without a containment these $N+w$ cuts give a finite or empty set.
+
+\paragraph{Counting the solutions in every characteristic.}
+Assume the final intersection is finite. Work over the algebraic closure.
+For an exponent $j$ prime to the characteristic choose
+$h_j(t)=t^j+c$, where $c$ avoids the finitely many corresponding
+coordinate values of the solutions. Every fibre over those values
+then has $j$ distinct points. If the characteristic divides $j$, use
+$h_j(t)=t^j+t$. In this case the derivative is one, so every fibre has $j$
+distinct points. Make these choices separately in each coordinate,
+with exponents $6,4,3$ on $y,z,e$, respectively. The resulting product
+map is finite and every original solution has exactly
+$6^B4^R3^w$ distinct lifts.
+
+The degrees of the substituted $\mathcal C$ equations are at most ten because
+$y_jz_k$ gives degree $6+4$, $y_je_k$ gives $6+3$, and the
+quadratic terms in $x$ give degree at most eight. The substituted
+$\mathcal H$ equations have degree at most twelve since quadratics give
+at most $2\cdot6$, cubics in $x$ at most $3\cdot4$, and quartics
+in $e$ at most $4\cdot3$. A terminal equation of total degree at
+most $\delta_i$ has substituted degree at most $6\delta_i$.
+Lower terms in the separable replacements do not increase these
+bounds. Affine B\'ezout, applied to the finite inverse image, bounds
+its number of distinct points by
+$10^P12^{M-P}6^w\prod_i\delta_i$. Division by the number of lifts gives
+\eqref{eq:exwidth}, since
+\[
+ \frac{10^P12^{M-P}6^w}{6^B4^R3^w}
+ =2^b(3/2)^R(5/6)^P.
+\]
+Thus neither the failure probability nor the point bound requires
+excluding characteristics two or three.
 
 \subsection{Prescribed columns}
 
@@ -74,7 +192,7 @@ Its size conditions hold, with $2(B+R)^2=T$, and there are $s$ main equations. H
 \[
  \mathbb E|Z|=q^s,\qquad \operatorname{Var}|Z|\le q^s,
 \]
-so $|Z|=(1+o(1))q^s$ with probability tending to one.
+so $|Z|=(1+o(1))q^s$ with probability tending to one. More explicitly, for any $\varepsilon_q\to0$ with $\varepsilon_q^2q^s\to\infty$, Chebyshev bounds the probability of relative error greater than $\varepsilon_q$ by $\varepsilon_q^{-2}q^{-s}$.
 
 Take $\F_q^s$ as the column set. To assign equations to its labels using a fixed number of coefficients, choose, independently for every monomial $m$ in the specified basis of $\mathcal H$, a uniform polynomial $A_m(a)$ of total degree at most $s-1$ in $s$ label variables. Put
 \[
@@ -86,7 +204,7 @@ There are at most $q^{s^2}$ ordered lists to consider. By \eqref{eq:exfailure} t
 \[
  q^{s^2}\big(q^{-4s^2}+O_s(q^{-2s^2})\big)=o(1).
 \]
-On success every list has at most $2^{s+w}\prod_i\delta_i$ common rows. The numerical calculation in \cite[Section~3, proof of Theorem~1]{Cut}, with $a=1$, gives
+On success every list has at most $2^{s+w}\prod_i\delta_i$ common rows. For all sufficiently large $s$ we have
 \begin{equation}\label{eq:exsidewidth}
  2^{s+w}\prod_i\delta_i\le2^{s+40\sqrt s}.
 \end{equation}
@@ -94,68 +212,211 @@ Indeed \eqref{eq:exterminal} bounds the excess in the binary logarithm
 over $s$ by $3u+6v+2\log_2T$. Dividing by $\sqrt{s}$ gives a limit
 $3\sqrt{12}+6\cdot48^{1/4}<40$.
 
-Conditional on $Z$, distinct edge indicators are pairwise independent. For different column labels this follows from two-point interpolation in the label variables. For the same label and different rows it follows from constants and linear forms in $\mathcal H$. The conditional edge count therefore has mean $q^{s-1}|Z|$ and variance at most this mean. Chebyshev's inequality gives the asserted edge asymptotic with probability tending to one. Intersect this event with the size and cut events, rather than conditioning independence on their success. Choose any outcome in the intersection for each sufficiently large $q$. In particular $|Z|\le2q^s$.
+Conditional on $Z$, distinct edge indicators are pairwise independent. For different column labels this follows from two-point interpolation in the label variables. For the same label and different rows it follows from constants and linear forms in $\mathcal H$. The conditional edge count therefore has mean $q^{s-1}|Z|$ and variance at most this mean. Chebyshev's inequality gives the asserted edge asymptotic with probability tending to one. The size, cut and edge-count events now hold together with probability tending to one by a union bound. Choose any outcome in the intersection for each sufficiently large $q$. In particular $|Z|\le2q^s$.
 
 All equations, degrees and coordinate lengths are fixed once $s$ is fixed. Their coefficients are the parameters of the formulas defining $Z$ and incidence. No choice or ordering of field elements is part of those formulas. The integer bound \eqref{eq:exsidewidth} proves the claimed exclusion.
 \end{proof}
 
+
 \subsection{Both orientations}
 
-The symmetric construction requires a set on which every short list has independent evaluations. The only additional loss in small characteristic comes from counting isotropic extensions. We record that loss before applying the construction of~\cite{Cut}.
+We require a large definable set on which every list of at most $s$
+distinct points has independent evaluations on $\mathcal H$. The flag
+count producing this set must also hold in characteristic two. We give
+the count and the probability argument explicitly. Throughout the count,
+$4\le\ell\le s$ and $q>\max(128,2s)$. All subspaces in the count are
+over $\F_q$. Products of vectors are coordinatewise products.
 
-For any nondegenerate symmetric bilinear form on an $m$-dimensional space over $\F_q$, the number of totally isotropic $i$-spaces is at most
+We use the bound
+\[
+ \genfrac{[}{]}{0pt}{}{n}{j}_{q}\le4q^{j(n-j)}.
+\]
+Indeed the usual product formula bounds the extra factor by
+$\prod_{h\ge1}(1-q^{-h})^{-1}<4$ for $q\ge2$. The last inequality
+follows by separating the first two factors and using
+$\prod_{h\ge3}(1-2^{-h})\ge1-\sum_{h\ge3}2^{-h}=3/4$.
+For a nondegenerate symmetric bilinear form on an $m$-space, the number
+of totally isotropic $i$-spaces is at most
 \begin{equation}\label{eq:exisotropic}
  4q^{im-3i^2/2+i/2}.
 \end{equation}
-After $a$ independent mutually orthogonal vectors have been chosen, their common orthogonal space has dimension $m-a$. Ignoring self-pairing and independence gives at most $q^{m-a}$ choices for the next vector. Divide the resulting product by
-$|\GL_i(\F_q)|\ge q^{i^2}/4$ to obtain \eqref{eq:exisotropic}. This works for alternating forms as well. If $W$ is totally isotropic, the form on $W^\perp/W$ is nondegenerate, since the radical of its restriction to $W^\perp$ is $W$.
+To see this, choose an ordered isotropic basis. After $a$ independent
+mutually orthogonal vectors, their common orthogonal space has dimension
+$m-a$. Ignoring self-pairing and independence bounds the number of
+choices by $q^{m-a}$. Divide their product by
+$|\GL_i(\F_q)|\ge q^{i^2}/4$. This argument includes alternating forms
+in characteristic two. If $W$ is totally isotropic, the induced form
+on $W^\perp/W$ is nondegenerate since the radical of the restriction to
+$W^\perp$ is $W$. No assertion about a quadratic form is needed.
 
-We specify how the counting argument of \cite[Lemmas~8--10]{Cut}
-changes. Let $4\le\ell\le s$ and $q>\max(128,2s)$. For an ordered
-minimally dependent tuple, write its points as columns and let
-$a_i\ne0$ be the coefficients of a dependence. Take orthogonals
-for the form $\sum a_i u_i v_i$. Let $U$ be spanned by the row of
-ones and the $x$-rows, and let $V$ be spanned by all these rows and
-the $y$-rows. Testing the constant, linear and quadratic monomials
-gives $V\subseteq V^\perp$. The cubics in $x$ then give
-$U^2\subseteq U^\perp$, where multiplication is coordinatewise.
-Both statements include monomials with repeated indices. Neither
-uses polarization.
-
-The compression in \cite[Lemma~8]{Cut} uses only bilinear algebra.
-In particular, a bordered minor of a pencil of maximum rank $r$
-has degree at most $r+1\le\ell+1<q$. In the flag count of
-\cite[Lemma~9]{Cut} the one estimate sensitive to characteristic is
-the count of totally isotropic extensions in a nondegenerate quotient.
-In place of $2^{i+2}q^{im-3i^2/2-i/2}$ we can use
-\eqref{eq:exisotropic} in \emph{every} characteristic. The cost
-in the exponent is at most $i\le\ell/2$.
-
-Here are the error terms from that count. Put $D_0=\ell/2$,
-$k=\dim U$, $c=\dim V$, $\epsilon=D_0-c$, $A=D_0-k$ and
-$\Delta=\ell-\dim(UV)$. With
-$\psi=A\min(k,A)/2$ and $\theta=(\Delta-3\epsilon)_+/D_0$,
-the base-$q$ logarithm of the number of flags with these dimensions
-is at most
+Here is the compression argument used in the count. Put
+$p=\lceil\sqrt{\ell+2}\rceil$. For any spaces $E,F\le\F_q^\ell$
+there are $E_0\le E$, $F_0\le F$, each of codimension at most $2p-1$,
+and a space $N$ from a list of at most $q^{2p\ell}$ possibilities such
+that
 \[
- kA+A^2/2+3D_0\epsilon-\theta\psi+\eta_\ell+\ell/2,\qquad
- \eta_\ell=
- \begin{cases}
-  \ell^2/2+2&\ell<100,\\
-  9.6\ell^{3/2}&\ell\ge100 .
+ E_0F_0\subseteq N\subseteq EF.
+\]
+When $E=F$, we may take $E_0=F_0$. To prove this, sample $p$ independent
+uniform vectors of $E$ and, independently, $p$ of $F$. For a fixed
+bilinear form $\sum a_i x_i y_i$ of rank $\rho\ge2p$ on $E\times F$,
+the first sample spans a $j$-space modulo the left kernel with
+probability at most $4q^{-(p-j)(\rho-j)}$. Conditional on that span,
+the second sample annihilates it with probability $q^{-pj}$. Since
+\[
+ (p-j)(\rho-j)+pj=p^2+(p-j)(\rho-p-j)\ge p^2,
+\]
+a union bound over $a\in\F_q^\ell$ gives failure probability at most
+$4(p+1)q^{\ell-p^2}<1$. Choose successful samples and let $N$ be
+spanned by their cross-products. Recording the sample vectors costs
+$2p\ell$ field elements.
+
+Among the forms annihilating $N$ choose one of maximum rank $r<2p$,
+and let $E_0,F_0$ be its kernels. Every form $B$ annihilating $N$
+vanishes on $E_0\times F_0$. In bases adapted to the kernels, border
+an invertible $r$-minor by one kernel row and column. Its determinant
+in the pencil $B_0+tB$ vanishes for all $t\in\F_q$, by maximality,
+and has degree at most $r+1\le\ell+1<q$. Its linear coefficient is
+the invertible determinant times the corresponding kernel entry of
+$B$, which must therefore vanish. The argument also covers $r=0$.
+Duality gives $E_0F_0\subseteq N$. For $E=F$ the forms are symmetric,
+so the two kernels coincide. This proof uses no polarization.
+
+Fix nonzero $a_1,\ldots,a_\ell$ and take orthogonals for
+$\langle x,y\rangle=\sum a_i x_i y_i$. We count flags
+\[
+ \mathbf1\in U\subseteq V\subseteq V^\perp,
+ \qquad U^2\subseteq U^\perp.
+\]
+Write
+\[
+ \begin{gathered}
+ D_0=\ell/2,\quad k=\dim U,\quad c=\dim V,\quad
+ A=D_0-k,\quad\epsilon=D_0-c,\\
+ Z=(UV)^\perp,\quad\Delta=\dim Z,
+ \end{gathered}
+\]
+and put $\psi=A\min(k,A)/2$ and
+$\theta=(\Delta-3\epsilon)_+/D_0$. We have
+$0\le\epsilon\le A$ and $\Delta\le\ell-c=D_0+\epsilon$, because
+$\mathbf1\in U$. In particular $0\le\theta\le1$. The number of
+flags with these dimensions is at most
+\[
+ q^{kA+A^2/2+3D_0\epsilon-\theta\psi+\eta_\ell+\ell/2},
+ \qquad
+ \eta_\ell=\begin{cases}
+ \ell^2/2+2&4\le\ell<100,\\
+ 9.6\ell^{3/2}&\ell\ge100.
  \end{cases}
 \]
-For the short range simply count two arbitrary subspaces, since
-$0\le\theta\le1$ and $\psi\le A^2/2$. For $\ell\ge100$ put
-$p_0=\lceil\sqrt{\ell+2}\rceil\le1.1\sqrt\ell$. In the explicit error
-estimate of \cite[Lemma~9]{Cut}, the two compression records cost at
-most $4p_0\ell$. Restoring $\nu\le4p_0-2$ dimensions costs at most
-$k\nu+(\ell-k)\nu$. The support and counting errors there give
+We now establish this estimate, including the error allowance.
+
+First suppose that a subspace of $U$ of codimension at most $2p-1$
+is supported on at most $\ell-H$ coordinates. Fix a $z$-space $M_0$
+and prescribe $j=\dim(U\cap M_0)$. Choose that support $I$, and apply
+the compression argument with equal factors to the indicated subspace
+of $U$. This gives $U'\le U$, with $\nu=k-\dim U'\le4p-2$, and
 \[
- 8p_0\ell+(4\sqrt\ell+1)D_0/8+1.28\ell\le 9.6\ell^{3/2},
+ (U')^2\subseteq N_0\subseteq U^2\cap\F_q^I.
 \]
-using $\log_2 q>7$. The term $\ell/2$ above is additional to this
-allowance.
+Choose $u\in U'$ nonzero throughout the union $I'$ of its supports.
+Since $q>\ell$, the union of the at most
+$\ell$ proper coordinate hyperplanes cannot cover $U'$. For $U'=0$
+take $u=0$. Record $u$. The space $U'$ lies in the now fixed space
+of $x$ supported on $I'$ with $ux\in N_0$ and $x\perp N_0$.
+Multiplication by $u$ is injective on $\F_q^{I'}$, and orthogonality
+on $\F_q^I$ is nondegenerate. Thus this fixed space has dimension at
+most
+\[
+ \min(\dim N_0,|I|-\dim N_0)\le D_0-H/2.
+\]
+Putting $k'=\dim U'$ and $j'=\dim(U'\cap M_0)$, count its intersection
+with $M_0$ first and then the rest of $U'$. The exponent is at most
+\[
+ j'(z-j')+(k'-j')(D_0-H/2-k').
+\]
+Here and below Gaussian factors are included in the error allowance.
+We have $0\le j-j'\le\nu$. Replacing the primed dimensions by $k,j$
+costs at most $k\nu$ because the two differences are at most $j'\nu$ and
+$(k-j)\nu$, respectively. Extending $U'$ to $U$ costs at most
+$4q^{(\ell-k)\nu}$. The resulting principal exponent is
+\[
+ kA-kH/2-j(A-H/2-z+j).
+\]
+
+Next compress $U,Z$ to obtain
+$U_1Z_1\subseteq N_1\subseteq UZ\subseteq V^\perp$.
+Let $H_0$ be the number of coordinates outside the support of $U_1$.
+Multiplication by a vector of $U_1$ nonzero on its support shows
+$\dim N_1\ge\Delta-H_0-(2p-1)$. Put
+\[
+ H=\min(H_0,\max(0,\lfloor\Delta-\epsilon\rfloor)),\qquad
+ z_0=\max(0,\lfloor\Delta-\epsilon-H-4\sqrt\ell\rfloor).
+\]
+Select, by a fixed rule, a $z_0$-space in $N_1$. For $H=H_0$ the lower
+bound on $\dim N_1$ suffices, since $2p-1\le4\sqrt\ell$.
+For $H<H_0$ we have $z_0=0$.
+Its intersection $M_0$ with $V$ has dimension $z\ge z_0-2\epsilon$,
+since $\dim(V^\perp/V)=2\epsilon$. Specifying $M_0$ inside the recorded $z_0$-space costs at most
+$4q^{2D_0\epsilon}$. For $j=\dim(M_0\cap U)$ we have
+\[
+ H+z\le D_0,\quad 0\le j\le\min(k,z),\quad z-j\le A-\epsilon,
+ \quad \Delta\le H+z+3\epsilon+4\sqrt\ell+1.
+\]
+The support estimate applies to $U_1$, whose codimension in $U$ is
+at most $2p-1$. Given $U$, the sum $U+M_0$ must be totally isotropic.
+In its orthogonal quotient the extension to $V$ is an isotropic
+$i$-space in a nondegenerate $m$-space with
+\[
+ m=2(A-z+j),\qquad i=A-z+j-\epsilon.
+\]
+By \eqref{eq:exisotropic}, its exponent is at most
+$(A-z+j)^2/2+D_0\epsilon+\ell/2$.
+Indeed, writing $h=A-z+j$, the exponent in that bound is
+$h^2/2+h\epsilon-3\epsilon^2/2+(h-\epsilon)/2$,
+where $h\le D_0$ and $i\le D_0$.
+Combining the counts gives principal exponent
+\[
+ kA+A^2/2+3D_0\epsilon-J+\ell/2,
+ \qquad J=(k-j)H/2+zA-z^2/2+j^2/2.
+\]
+We claim $J\ge(H+z)\psi/D_0$. Set $r=z-j$ and $a=k-j$. Then $0\le r\le A$ and
+$J=aH/2+j(A-r)+r(A-r/2)$. By linearity it suffices to check
+$H=0$ and $H=D_0-j-r$. At $H=0$ the difference from the asserted
+bound is concave in $r$. At $r=0$ its required inequality is
+$jA\ge j\psi/D_0$, and at $r=A$ it is
+$A^2/2\ge(j+A)\psi/D_0$. Both follow from $j+A\le D_0$
+and $\min(k,A)\le A$. At the other endpoint of $H$, set $v=A-r$.
+Then $2J=a^2+av+2jv+A^2-v^2$, a concave function of $v\in[0,A]$.
+At $v=0$ its value is $a^2+A^2\ge A\min(k,A)$, and at $v=A$
+it is $a^2+aA+2jA\ge A\min(k,A)$, since $k=a+j$.
+This proves the claim. Also $J\ge0$ and $\psi/D_0\le D_0/8$.
+Consequently replacing $H+z$ by $(\Delta-3\epsilon)_+$ costs at
+most $(4\sqrt\ell+1)D_0/8$ in the exponent.
+
+We give the numerical error explicitly for the deletion argument. For $\ell\ge100$,
+$p\le1.1\sqrt\ell$. The two compression records cost $4p\ell$.
+The changes of dimensions and the extension of $U'$ cost at most
+$\ell\nu\le(4p-2)\ell$. Apart from the separately displayed
+$\ell/2$ isotropic loss, the remaining factors are bounded by
+\[
+ 2^\ell q^\ell(\ell+1)^5 4^4\,2^{\ell/2+2}
+ \le q^{1.28\ell}.
+\]
+These cover the support, $u$, the five integers $H,z,j,k',j'$,
+four Gaussian factors, and the isotropic constant (the last factor
+is an overestimate). For the inequality use
+$\log_2(\ell+1)\le0.07\ell$ and $\log_2q>7$.
+Thus the total error is at most
+\[
+ 8p\ell+(4\sqrt\ell+1)D_0/8+1.28\ell
+ <9.6\ell^{3/2}.
+\]
+For $4\le\ell<100$, the number of pairs of arbitrary subspaces of
+the two given dimensions is at most $16q^{\ell^2/2}\le q^{\ell^2/2+2}$.
+The claimed principal exponent is nonnegative because
+$\theta\le1$ and $\psi\le A^2/2$. This proves the flag bound
+in every characteristic.
 
 \begin{proposition}\label{prop:twoexample}
 Put $\Lambda=4(135/16)^{1/16}$. For every sufficiently large fixed integer $s$, fixed first-order formulas with parameters define bipartite graphs over every sufficiently large finite field, with both parts of size at most $2q^s$ and at least $(1-o(1))q^{2s-1}$ edges, containing no $K_{s,t}$ in either orientation for
@@ -166,19 +427,43 @@ The parameter lengths are fixed independently of the field.
 \end{proposition}
 
 \begin{proof}
-Use \cite[Sections~5--6]{Cut} with $d=2$ and $S=s$, so that the local parameters of the cut estimate are
+Following \cite[Sections~5--6]{Cut} with $d=2$ and $S=s$, take
 \[
  T=12s^2,\quad P=\lceil s/16\rceil,\quad R=\lceil s/4\rceil,
  \quad B=2s+P-R,\quad w=2u+v.
 \]
-The raw vertex set $Z\subseteq\F_q^b$ has $b=2s+P+w$ coordinates and is cut out by $P$ equations in $\mathcal C$, $s$ equations in $\mathcal H$, and $w$ terminal equations. Its expected size is $q^s$ and its variance is at most $q^s$. Check the cut hypotheses separately for these parameters. We have $B-P=2s-R\ge s$, $P\le R$, and $B+R=2s+P\le2.1s$ for sufficiently large $s$. Hence $2(B+R)^2\le12s^2$. Also $w=O(\sqrt s)$, so $w\le4s$ eventually.
+The raw vertex set $Z\subseteq\F_q^b$ has $b=2s+P+w$ coordinates and is cut out by $P$ equations in $\mathcal C$, $s$ equations in $\mathcal H$, and $w$ terminal equations. Choose all these equations independently and uniformly in their
+respective spaces. There are $D=s+P+w=b-s$ equations. Each space
+contains constants and all linear forms, so evaluation at a point is
+uniform and evaluation at two distinct points is independent. Thus
+$\mathbb E|Z|=q^s$ and $\operatorname{Var}|Z|\le q^s$.
+The cut hypotheses hold separately for these parameters. We have $B-P=2s-R\ge s$, $P\le R$, and $B+R=2s+P\le2.1s$ for sufficiently large $s$. Hence $2(B+R)^2\le12s^2$. Also $w=O(\sqrt s)$, so $w\le4s$ eventually.
 
-We now count minimal dependences as in \cite[Lemma~10]{Cut}.
-Their length $\ell$ is at least four by quadratic interpolation.
+We now count ordered minimally dependent evaluation tuples. Any three
+distinct points can be interpolated by products of at most two affine
+linear factors. To separate a given point, choose a factor vanishing at
+each of the other points and nonzero at that point, and normalize the
+product. Thus the length $\ell$ of a minimal dependence is at least four.
+Write its points as columns of a coordinate matrix. The coefficients
+$a_i$ of its dependence are all nonzero, by minimality. Let $U$ be the
+span of the row of ones and the $x$-rows, and $V$ the span of all rows.
+The vanishing of the weighted evaluations of constants, linear forms
+and quadratics gives $\mathbf1\in U\subseteq V\subseteq V^\perp$.
+The cubic monomials in $x$ give $U^2\subseteq U^\perp$. Products
+involving the row of ones already follow from the lower degrees.
+Repeated indices are included in both tests. These implications are
+valid in characteristic two and do not use polarization.
 Keep the notation just introduced, and put $L_0=R+w$ and $D=b-s$.
 The $\mathcal C$ evaluations have rank $\ell-\Delta$ because their
-rows span $UV$. Each of the other $D-P$ equations contributes rank
-at least $\ell-1$, since its space contains $\mathcal H$.
+rows span $UV$. Indeed, the allowed products are exactly those of $1,x$
+with $1,x,y$. Minimality gives evaluation rank $\ell-1$ on
+$\mathcal H$. Each of the other $D-P$ equation spaces contains
+$\mathcal H$, including the terminal spaces since $\delta_i\ge4$.
+For a fixed tuple a uniform equation in a space of evaluation rank
+$r$ vanishes at all its points with probability $q^{-r}$. Independence
+of the $D$ equations therefore bounds its membership probability by
+$q^{-D(\ell-1)+P(\Delta-1)}$. Normalize the first nonzero coefficient
+of the dependence to one, leaving at most $q^{\ell-1}$ choices.
 For fixed $k,c,\Delta$ the normalized expected number of tuples
 (the expectation divided by $q^s$) has logarithm to base $q$ at most
 \begin{align*}
@@ -194,7 +479,16 @@ Also $\psi\le D_0^2/8\le P D_0$, whence
  \phi-\theta\psi+P\Delta\le (1-\theta)\psi+A+
         P(\theta D_0+3\epsilon)\le P D_0+A+3P\epsilon .
 \]
-Using $b-L_0\ge3D_0+3P$ and $A\le D_0-1$, we get the bound
+For completeness, the preceding normalized exponent, before applying
+these inequalities, equals
+\[
+ -(P+w)(D_0-1)+\phi+P(\Delta-1)-\theta\psi
+ -(b-L_0-3D_0)\epsilon+\eta_\ell+(\ell-1)+\ell/2.
+\]
+Here $D-s=P+w$ and $b=2s+P+w$. Moreover
+$b-L_0=2s+P-R\ge3D_0+3P$ for sufficiently large $s$, since
+$D_0\le s/2$ and $R+2P\le3s/8+3\le s/2$.
+Using this and $A\le D_0-1$, we get the bound
 \[
  -w(D_0-1)+\eta_\ell+(\ell-1)+(D_0-1)+\ell/2
  \le -\ell\sqrt s/20+\ell/2 .
@@ -206,13 +500,16 @@ $D_0-1\ge0.49\ell$.
 
 There are at most $\ell^3/4$ choices of $(k,c,\Delta)$ because
 $1\le k\le c\le\ell/2$ and $1\le\Delta\le\ell$, the latter since
-$\mathbf1\in(UV)^\perp$. For fixed $s\ge400$ the exponent is at most
+$\mathbf1\in(UV)^\perp$. For every sufficiently large fixed $s$ (in particular, once the
+preceding size conditions hold and $s\ge400$), the exponent is at most
 $-\ell/2$. Summing over $4\le\ell\le s$ gives $O_s(q^{-2})$.
 Delete every point belonging to any such tuple and call the remainder
 $Z'$. Each tuple costs at most $s$ deletions, so the expected number
 deleted is $O_s(q^{s-2})$. Markov's inequality and the variance bound
 give $|Z'|=(1+o(1))q^s$ with probability tending to one. Every list
-of at most $s$ distinct points of $Z'$ has independent evaluations.
+of at most $s$ distinct points of $Z'$ has independent evaluations
+on $\mathcal H$, for otherwise it would contain a minimal dependent
+sublist, and all points of that sublist would have been deleted.
 
 This deletion is definable without an auxiliary ordering. For each of the finitely many lengths from four to $s$, test whether the point occurs in a tuple of distinct raw points whose evaluation matrix is dependent and all proper sublists are independent. Ranks are expressed by minors of a matrix of fixed size. Quantifying over these tuples and taking the complement defines $Z'$ by a single fixed ring formula.
 
@@ -222,16 +519,32 @@ For a basis $e_i$ and coordinates $v_z=(a_i)$, $v_{z'}=(b_i)$ this is
   \sum_i a_i b_iG(e_i^2)+\sum_{i<j}(a_i b_j+a_j b_i)G(e_i e_j).
 \]
 This formula is symmetric also in characteristic two.
-The proof of \cite[Lemma~11]{Cut} applies in characteristic two as well. Call an ordered list of $s$ ambient points eligible when the evaluation
+Call an ordered list of $s$ ambient points eligible when the evaluation
 vectors are independent. We have $\dim\mathcal H>b>s$. For the span
-$U$ of an eligible list choose a complement $W$ in $V$. The products $v_iw$, for basis vectors $w$ of $W$, are independent in the direct summand $U\otimes W$ of $\Sym^2V$. Consequently the $s$ specialized equations have uniform law on an affine subspace of $\mathcal H^s$ of codimension at most $s^2$. No averaging over permutations is used.
+$U$ of an eligible list choose a complement $W$ in $V$. The products $v_iw$, for basis vectors $w$ of $W$, are independent in the direct summand $U\otimes W$ of $\Sym^2V$. Consequently the $s$ specialized equations have uniform law on an affine subspace of $\mathcal H^s$ of codimension at most $s^2$. More explicitly, the linear map
+$G\mapsto(G(v_i\,\cdot))_{i=1}^s$ into $(V^*)^s=\mathcal H^s$
+has rank at least $s(\dim V-s)$. Its pushforward is uniform on
+its image. Subtracting any prescribed colours translates that image.
+Thus for every event concerning these equations its probability is
+at most $q^{s^2}$ times its probability for independent uniform
+equations. This follows by comparing the uniform mass of each point
+of the affine image with $q^{-s\dim V}$. No averaging over
+permutations or division by two is involved.
 
-Apply the cut estimate to the remaining vertex equations and these specialized equations, after first fixing successful initial $\mathcal C$ equations. Their number is $2s=B+R-P$. For a fixed eligible ambient list and prescribed colours the probability comparison costs at most $q^{s^2}$. There are at most $q^{bs}$ ambient lists and $q^s$ colour patterns. Since $b\le7s$ eventually, the union bound is at most
+Apply the cut estimate to the remaining vertex equations and these specialized equations, after first fixing successful initial $\mathcal C$ equations. Their main-equation count is $2s=B+R-P$, of which $s$ are the remaining
+$\mathcal H$ vertex equations and $s$ are the specialized equations
+$z\mapsto G(v_iv_z)-\gamma_i$. The terminal equations remain
+independent uniform equations, and the vertex $\mathcal H$ equations
+are independent of $G$. For a fixed eligible ambient list and prescribed colours the probability comparison costs at most $q^{s^2}$. There are at most $q^{bs}$ ambient lists and $q^s$ colour patterns. Since $b\le7s$ eventually, the union bound is at most
 \[
  q^{bs+s+s^2}\big(q^{-2T}+O_s(q^{-T})\big)=o(1),
  \qquad T=12s^2.
 \]
-The initial cone condition fails with probability $o(1)$ as well. The union is taken over ambient lists before imposing vertex membership, so the independence of $G$ from the vertex equations is preserved. On success every eligible list has at most the integer part of \eqref{eq:exwidth} common solutions of any prescribed colours. The calculation in \cite[Section~6, proof of Theorem~3]{Cut}, for $d=2$, gives
+The initial cone condition has failure probability at most $P2^Pq^{-(B-P+1)}=o(1)$ since $B-P\ge s$. The conditional
+cut bound is uniform over successful initial equations, so integration
+over their choices bounds the probability of a cut failure together
+with cone success. It does not condition the size or deletion estimates
+on cone success. The union is taken over ambient lists before imposing vertex membership, so the independence of $G$ from the vertex equations is preserved. On success every eligible list has at most the integer part of \eqref{eq:exwidth} common solutions of any prescribed colours. The resulting bound is
 \[
  2^b(3/2)^R(5/6)^P\prod_i\delta_i
  \le \Lambda^s2^{84\sqrt s}.

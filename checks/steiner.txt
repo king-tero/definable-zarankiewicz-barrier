@@ -1,0 +1,3 @@
+Five-point sets: 42504 octads: 759
+Independent six-sets: 113344
+Using the first three anchors in increasing order, all closures have size 24.

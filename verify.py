@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent / "checks"
-NAMES = ("limits", "weights", "budgets")
+NAMES = ("limits", "weights", "budgets", "steiner", "cones")
 
 
 def main():

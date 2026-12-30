@@ -1,6 +1,6 @@
 # An exponential threshold for definable Zarankiewicz graphs
 
-Bernardo Quintero · 29 December 2026
+Bernardo Quintero · Second version, December 2026
 
 [Read the article](barrier.pdf) · [LaTeX source](barrier.tex) · [Sources and proof dependencies](SOURCES.md) · [Finite checks](checks/) · [Citation](CITATION.cff)
 
@@ -19,6 +19,10 @@ $$
 Theorem 1.2 gives a packing of prescribed rectangles for $s\ge7$ and $s\le t\le \max(2s-4,2^{\lceil s/48\rceil}-2)$. It allows an arbitrary choice of columns and the removal of a sufficiently small fraction of the ambient row scale. The hypothesis on the number of edges refers to the chosen sets. For the entire definable graph, Corollary 1.3 gives the sharp exponent $2-2/s$ at $n=q^s$. The sharp exponent for this model does not settle the unrestricted Zarankiewicz problem.
 
 In the range $s\ge7$, the exponential term first exceeds the linear term at $s=433$. It first exceeds $\lfloor s/2\rfloor(s-2)$, a comparison from the problem with both orientations forbidden, at $s=865$. These are first crossings. The thresholds are step functions.
+
+## Changes in this version
+
+The graph theorems and bounds are unchanged. The proof now uses six independent solutions to obtain the required group action. It gives the incidence reduction in the prescribed orientation, explains how rational witnesses retain the same labels, and proves the probability estimates for the constructions in all characteristics. The concentration theorem explicitly assumes field orders tending to infinity. [First version](https://doi.org/10.5281/zenodo.25771389).
 
 ## Where to start
 
@@ -42,6 +46,8 @@ Each script runs in isolated mode with and without Python optimization. Its outp
 - `limits.py` computes the six Laurent minors in Example 5.3 before specializing, and detects an incorrect finite graph.
 - `weights.py` counts distinct roots over algebraic closures in a test of the substitutions of degrees six, four and three. It also tests the unmodified maps.
 - `budgets.py` checks the crossing values, degree comparisons over a finite range and the two construction widths at specified dimensions using integer arithmetic.
+- `steiner.py` verifies the Steiner design by its five-point condition. It then checks the six-point closure argument in Section 3.3 on all 113,344 independent six-sets of this example, with a fixed ordering of the anchors.
+- `cones.py` computes the quadratic ranks for a conjugate pair of planes and for a three-space with a complementary axis. It counts all binary quadratic forms on four variables that vanish in each example.
 
 These checks illustrate the mathematics. None substitutes for a proof of the asymptotic estimates, monodromy assertions or geometric lemmas. The article is not a formal proof.
 

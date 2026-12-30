@@ -144,3 +144,72 @@ explains the loss of two solutions when passing to the ground field.
 The proof of Theorem~\ref{thm:degree} uses the upper bound on common
 rows only on a dense subgraph. The passage back to the ground field
 also uses the full definable graph, where this upper bound may fail.
+
+\subsection{Keeping a witness for each edge}\label{sec:formula}
+
+We will pass from a formula to a variety twice. The second time the
+formula will impose a new condition on the column label. In both uses
+we must recover the given labels at a rational point. An estimate
+for the number of edges would lose that information.
+
+\begin{lemma}[Finite certificates, {\cite[Lemma~3.1]{I}}]\label{lem:finite}
+Every definable set in $F^a$ is a finite union of images of $Y(F)$
+under finite \'etale maps $Y\to W$, where $W$ is locally closed in
+$\A^a_F$ and both varieties are smooth and geometrically integral.
+One may use additional parameters in $F$.
+\end{lemma}
+
+\begin{proof}
+We give the argument to specify exactly what is preserved. It suffices
+to treat Boolean combinations of images on $F$-points of finitely many
+finite-type maps $V_i\to W$. Indeed polynomial equations start the
+induction on formulas, and existential quantification simply composes
+the maps already obtained with a coordinate projection.
+
+Stratify the reduced base over $\kappa$ into disjoint smooth integral
+pieces, respecting the action of $\sigma$. Take smooth opens of the
+components off their intersections and repeat in lower dimension.
+Only stable pieces contain $F$-points, and they descend to $F$.
+By induction on dimension it now suffices to work on a dense open
+of a smooth geometrically integral $W$ over $F$.
+
+Over $K=F(W)$ make the same disjoint stratification in the geometric
+generic fibres of all the maps, equivariantly under the absolute
+Galois group of $K$. The finite diagrams are defined over a finite
+normal extension with maximal separable subextension $E/K$.
+Its remaining purely inseparable part gives a finite radicial
+surjection on normalisations after shrinking $W$. Indeed a single
+power of Frobenius brings all the generators into the normal ring
+below. The strata spread to families with nonempty geometrically
+integral fibres, with the same partitions and permutation rules.
+Shrink again so that the normalisation in $E$ is finite \'etale.
+
+At $w\in W(F)$ choose a geometric lift. Frobenius on it gives a
+permutation of the strata in each fibre. The radicial step has
+a unique geometric lift and does not affect this test. A point
+defined over $F$ has to belong to a stable stratum. Conversely a
+stable stratum descends to a nonempty geometrically integral variety
+over $F$, which has an $F$-point by Lang--Weil in the factors.
+Thus every Boolean combination is decided by this permutation.
+
+For completeness, let $F_c=E\cap\kappa$, and choose the lift over
+the fixed embedding of $F_c$. Write the lift as an evaluation $z$,
+so that $\sigma z=z\gamma$ on the cover for some
+$\gamma\in\Gal(E/K)$ with $\gamma|_{F_c}=\sigma|_{F_c}$. For each
+accepted $\gamma$ let $n$ be its order and set
+\[
+ L=(EF_n)^{\langle(\gamma,\sigma)\rangle},
+\]
+where $F_n/F$ has degree $n$. The two actions agree on $F_c$.
+The constants of $EF_n$ are $F_n$ by regularity over $F_c$,
+and the cyclic action is faithful on $F_n$. Hence $L$ has constants
+$F$ and $LF_n=EF_n$. This gives a geometrically integral finite
+\'etale cover on an open. An evaluation as above restricts to an
+$F$-point of that cover. Conversely an $F$-point extends using the
+fixed embedding of $F_n$, giving precisely $\sigma z=z\gamma$.
+Taking all accepted elements removes any dependence on the lift.
+
+The lower-dimensional complement is covered by the induction.
+The equality of the resulting images with the original formula
+is a first-order assertion, so it holds in the finite factors.
+\end{proof}

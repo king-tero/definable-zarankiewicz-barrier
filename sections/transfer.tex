@@ -35,39 +35,249 @@ rows. Each such row has a single rational label certifying all $s$ edges.
 \end{lemma}
 
 \begin{proof}
-We give the application of \cite[Sections~25--28]{I} with the parts
-exchanged. It uses the geometry of the two star maps and the degree
-caps on the full incidence. It needs no bound on the number of common
-neighbours in the retained graph.
+Here and below $N=2s-1$ and $\kappa=\overline F$. In addition to the
+three numbered hypotheses we need four facts from
+Proposition~\ref{prop:model}. The incidence fibres are smooth and
+integral, the proper common cuts are geometrically integral in both
+orientations, the input extensions over independent lists are regular,
+and distinct parameters give distinct neighbourhood divisors. They enter
+the marked-cover argument of \cite[Sections~25--28]{I} as follows.
 
-By \cite[Lemma~25.1]{I}, passing to $T^s$ preserves the alternating
-action. To insist on one label per common row, take the separable
-parts of the certificate and label maps. They remain compatible since
-a separable row-label element stays separable after adjoining the
-incidence field. The remaining finite radicial surjections are universal
-homeomorphisms, bijective on points over perfect fields.
+\paragraph{The label base.}
+Put $I_T=T\times_X I$. This variety is geometrically integral, since
+its projection to $T$ has geometrically integral generic fibre. We also
+need the geometric generic fibre of $I_T\to P$ to be integral.
+Over $\kappa$, every component of $I_T\times_P I_T$ dominating $P$
+has dimension $3s-2$, by smoothness. Its two projections dominate
+$I_T$. The locus where the underlying columns coincide has dimension
+at most $2s-1$. For distinct columns, their distinct integral Cartier
+neighbourhood divisors intersect in dimension at most $s-2$. A component
+whose column pair is not general in $T^2$ would therefore have dimension
+at most $(2s-1)+(s-2)=3s-3$. Every dominating component consequently
+dominates $T^2$. The proper two-column cut is geometrically integral,
+so there is only one such component. If the geometric generic fibre
+over $P$ were reducible, pairs on the same component and on different
+components would give two different dominating unions in its square.
+Smoothness gives geometric reducedness, proving the assertion.
 
-Take the relative algebraic closure of the row field $F(P)$ in the
-separable certificate field. On the resulting finite cover of $P$
-the general certificate fibre is geometrically integral, and it
-dominates the corresponding incidence fibre by generic finiteness
-and equality of dimensions. As in \cite[Section~26]{I}, the product of
-$s$ such fibres over the same lifted row gives the mark. Its total
-space has dimension $s+s(s-1)=s^2$ and gives a geometrically connected
-finite \'etale cover on an open of $T^s$. Each mark remembers one
-row label and all $s$ edge certificates. Bounded original projection
-fibres let us impose distinct original columns on this open.
+Let $K=\kappa(X^s)$ and let $E/K$ be the old solution splitting
+field. Its group $G_0$ is $A_D$ or $S_D$. Take the geometric Galois
+closure of $T\to X$, with group $B$. Its copies on the independent
+coordinates have compositum $Q/K$ with group $B^s$. The group over
+$Q$ is a normal subgroup of $G_0$. If it did not contain $A_D$, it
+would be trivial, so $E\subset Q$. The images of the $s$ factors
+of $B^s$ in $G_0$ would then be commuting normal subgroups generating
+$G_0$. Permuting the input positions preserves both fields and
+permutes these images transitively. They are all nontrivial, hence
+all contain the nonabelian simple group $A_D$, a contradiction.
+It follows that the group $G$ over $T^s$ still contains $A_D$.
+This proves persistence without imposing any restriction on the degree
+or Galois group of the newly chosen label cover.
 
-Here $D\ge12$, so the alternating case of
-\cite[Theorem~21.1 and Proposition~26.2]{I} applies.
-The arithmetic Frobenius coset has an element acting on the underlying
-rows by the identity or a transposition. By simultaneous correction
-we can fix a mark in each of at least $D-2$ row positions
-\cite[Proposition~27.1 and Corollary~27.2]{I}.
-Arithmetic realization \cite[Lemma~28.1]{I} yields $\gg q^{s^2}$
-rational input tuples with those marks simultaneously. Unique label
-recovery gives the conclusion as in \cite[Theorem~28.2]{I}.
-In particular $D-2\ge1$, so each input label passes the test for $S$.
+\paragraph{One mark for a whole row.}
+Take separable models of the certificate and label fields. The
+separable row-label field over $F(P)$ embeds in the separable
+certificate field over the incidence field because separability of an
+algebraic element is preserved on extending its base field. The
+remaining extensions are purely inseparable and become finite
+radicial surjections on opens. These maps are universal
+homeomorphisms and induce bijections on points over every perfect
+field. Thus recovering a common separable row label recovers the
+same terminal row label on every incident edge.
+Write $Y$ for the resulting separable certificate model.
+
+Let $P'\to P$ correspond to the relative algebraic closure of $F(P)$
+in $F(Y)$. It factors through the separable row-label model.
+The extension $F(Y)/F(P)$ is separably generated, since $Y$ is
+generically \'etale over the smooth variety $I_T$ over $P$.
+Consequently $F(Y)/F(P')$ is regular. The field $F(P')$ is regular
+over $F$, being a subfield of the regular field $F(Y)/F$.
+On suitable opens $P'\to P$ is finite \'etale, $P'$ is geometrically
+integral, and $Y\to P'$ has geometrically integral fibres. Its
+general fibre dominates the corresponding fibre of $I_T\to P$, since
+the map is generically finite, both fibres have dimension $s-1$,
+and the target fibre is geometrically integral by the preceding paragraph.
+
+The unique component of $Y\times_{P'}\cdots\times_{P'}Y$ dominating
+$P'$ is geometrically integral. A point records one $p'$, together
+with $s$ certificates using this same $p'$. Its map to the ordinary
+pointed star of $s$ labelled columns and one row is dominant,
+generically finite and separable, by taking products of the fibre maps.
+Its dimension is $s+s(s-1)=s^2$. Over an open $V\subset T^s$ it
+therefore gives a geometrically connected finite \'etale cover $Z\to V$.
+Its sheets fall into $D$ blocks indexed by the underlying common rows.
+Let $\widetilde G$ be its geometric group and $\widetilde N$ its
+block kernel. Every individual certificate projection is dominant.
+Hence finitely many prescribed dense opens can be imposed by removing
+the finite images of their complements. This also allows distinct
+underlying and original input columns, using the finite projection maps.
+
+\paragraph{What remains after fixing all marks over one row.}
+Fix an underlying row $p$ and write $K_p=\kappa(X^s)(p)$.
+For each input column $x_i$ take a finite Galois extension $C_i$ of
+$\kappa(p,x_i)$ containing the normal closures of the separate label
+and edge-certificate fields, including the row constants. Put
+$C_*=K_pC_1\cdots C_s$. It contains the new input base and every
+mark above $p$.
+
+Fix $j$, and algebraically close the field generated by $p$ and the
+other $s-1$ input columns. These columns cut out an integral common-row
+curve $C$ through $p$. The residual cover is described by
+\[
+ r\in C\setminus\{p\},\qquad x_j\in I_p\cap I_r.
+\]
+For general $r$ the pair $(p,r)$ is general in $P^2$, by the
+regular proper-cut description in Proposition~\ref{prop:model}.
+Its common-column fibre is integral. No special $r\ne p$ gives
+a component dominating $I_p$, since that would identify the two
+neighbourhood divisors. The residual cover is therefore connected.
+Its group is transitive on the other $D-1$ rows and is normal in
+$(G_0)_p$. Indeed, for $L=\kappa(p,(x_i)_{i\ne j})$ this subgroup
+is the kernel of restriction to $E\cap\overline L$. The remaining
+base, the function field of $I_p$ over $L$, is regular over $L$.
+The subgroup contains $A_{D-1}$,
+since every nontrivial normal subgroup of $A_{D-1}$ or $S_{D-1}$
+contains $A_{D-1}$.
+
+In $\operatorname{Gal}(EC_*/K_p)$ let $\Gamma_j$ fix all $C_i$ with
+$i\ne j$. Adjoining these fields changes only constants in the
+preceding residual problem, so the image of $\Gamma_j$ contains
+$A_{D-1}$. If $j\ne l$, both groups preserve each $C_i$ and at
+least one fixes it pointwise. Their commutator therefore fixes every
+$C_i$, whereas its image contains
+$[A_{D-1},A_{D-1}]=A_{D-1}$. Thus the pointwise stabilizer of
+\emph{all} marks over $p$ induces a group containing $A_{D-1}$ on
+the remaining underlying rows. Only the proper cuts in the original coordinates enter here.
+
+\paragraph{The finite correction argument.}
+We give the alternating case of \cite[Theorem~21.1]{I} needed here.
+First adjust an arithmetic representative by a geometric element so
+that it fixes one mark $\alpha$ over $p$. The preceding stabilizer
+calculation then permits a further adjustment fixing that mark and
+making its block permutation $\pi$ the identity or a transposition
+away from $p$. Let $\widetilde W$ be the inverse image of $A_D$ in
+$\widetilde G$. Its orbit $\mathcal O$ through $\alpha$ is stable
+under this representative $\theta$ and meets every block. Let $W,N$
+be the images on this orbit of $\widetilde W,\widetilde N$.
+A geometric element of $\widetilde W$ stabilizing the first block
+can be multiplied by a pointwise stabilizer of this block to cancel
+its even permutation of the others. Thus the image of the block
+stabilizer on that block equals the image of $N$ there.
+Choose transports from the first block to all others. If $H$ is
+the resulting internal permutation group of the first block, this gives
+\[
+ W\le H^D\rtimes A_D,\qquad N=W\cap H^D,
+ \qquad \operatorname{pr}_iN=H.
+\]
+The element $\theta$ normalizes $W$, and its coordinates belong to $Hr$,
+where $r$ normalizes $H$ and fixes $\alpha$. Indeed, transport a
+coordinate back to block one and compose with the inverse of its
+first-block coordinate. The result is a geometric block stabilizer,
+whose action is in $H$.
+
+Here is why these conditions suffice. By the subdirect-product
+lemma, there is $R\triangleleft H$ such that, after conjugating
+coordinates in $H$, $N$ maps diagonally to $(H/R)^D$ and
+$N_0=N\cap R^D$ projects onto $R^2$ at every pair. To check this,
+the pair projections of $N$ have common kernels $R$ by double
+transitivity. Their quotient identifications satisfy the triple
+compatibility identity. Their outer classes are equal by double
+transitivity, so this identity makes them trivial. Inner coordinate
+conjugations make all identifications the identity.
+The pair kernels are preserved by $\theta$, so $r$ normalizes $R$.
+
+Put $Q=H/R$ and $Z=Z(Q)$. A lift of $g\in A_D$ normalizes the
+diagonal copy of $Q$. Thus its internal coordinates induce the
+same inner automorphism on $Q$. After cancelling a common diagonal
+factor we obtain a central tuple, determined up to $\Delta Z$.
+Multiplication of lifts gives a cocycle in $Z^D/\Delta Z$.
+In additive notation the differences $d_{ij}(g)$ of coordinates
+satisfy
+\[
+ d_{ij}(gh)=d_{ij}(g)+d_{g^{-1}i,g^{-1}j}(h).
+\]
+On the pointwise stabilizer of $i,j$ this is a homomorphism from
+$A_{D-2}$ to an abelian group and hence zero. For a transporter
+$h$ from a fixed reference pair to $(i,j)$ put $b_{ij}=d_{ij}(h)$.
+This value is independent of the transporter by the vanishing just
+proved. Consequently $d_{ij}(g)=b_{ij}-b_{g^{-1}i,g^{-1}j}$.
+Since $d_{ij}+d_{jk}=d_{ik}$, triple transitivity makes
+$b_{ij}+b_{jk}-b_{ik}$ constant on distinct triples. Subtracting
+that common constant from each $b_{ij}$ gives $b_{ij}=a_i-a_j$
+for some $a_i\in Z$. Conjugating on the left by lifts of $-a_i$
+removes the cocycle and preserves the diagonal subgroup.
+Thus the image of $W$ is $\Delta Q\rtimes A_D$.
+
+Let $B=R/[R,R]$ and let $C_0\le B^D$ be the image of $N_0$.
+The subgroup of $W$ with coordinates in $R$ projects onto $A_D$,
+so $C_0$ is invariant under ordinary alternating coordinate
+permutations. For five distinct indices $i,j,k,l,m$, apply the two
+differences $1-(i\,j\,k)$ and $1-(k\,l\,m)$ successively to an
+element of $C_0$. The result has opposite entries at two coordinates.
+Pair surjectivity makes their value arbitrary in $B$.
+Consequently $C_0$ contains every sum-zero tuple, and projects
+onto any $D-1$ coordinates.
+
+This abelian surjectivity lifts to $N_0\to R^{D-1}$.
+Fix a position $i$. For each $j\ne i$ choose a tuple in $N_0$
+with an arbitrary prescribed entry at $i$ and the identity at $j$.
+The left-normed commutator of these $D-1$ tuples is trivial away
+from $i$. Its possible entries at $i$ generate $\gamma_{D-1}(R)$,
+where $\gamma_1(R)=R$ and $\gamma_{j+1}(R)=[\gamma_j(R),R]$.
+Hence $\gamma_{D-1}(R)^D\le N_0$. It remains to work in the
+nilpotent quotient $R/\gamma_{D-1}(R)$.
+A subgroup of a finite nilpotent group surjecting
+onto its abelianization is the whole group. Indeed, if $V=U[V,V]$,
+then $V=U\gamma_j(V)$ implies $V=U\gamma_{j+1}(V)$ by taking
+commutators modulo $\gamma_{j+1}(V)$. Apply this observation
+to the selected coordinate product and then lift.
+
+Finally conjugate a pure three-cycle in $\Delta Q\rtimes A_D$
+by $\theta$. Its coordinates must be constant, and outside the
+transported three-cycle they are the identity. Hence the coordinates
+of $\theta$ modulo $R$ are equal on each triple, and thus all equal.
+Multiply by an element of $N$ with the appropriate diagonal image
+modulo $R$ to make this common value $rR$.
+Full projection of $N_0$ onto any $D-1$ positions removes the
+remaining discrepancies there. If $\pi$ is a transposition, omit a
+moving position so that all $D-2$ fixed positions are corrected.
+If $\pi=1$, choose any $D-2$ corrected positions. At each of these
+fixed positions, undoing the coordinate conjugations gives an
+$H$-conjugate of $r$, which fixes a mark since $r$ does. Lift the correction from $N$ to $\widetilde N$.
+We obtain one element of the original arithmetic Frobenius coset
+fixing marks in at least $D-2$ different blocks.
+All perfectness and simplicity assertions used here hold since
+$D\ge2s-2\ge12$.
+
+\paragraph{Realizing all these marks together.}
+Let $M/F(V)$ be the arithmetic normal closure of $Z\to V$ and
+$F_c=M\cap\overline F$. Let $\gamma$ be the element just found,
+of order $e$, and let $F_e/F$ be the cyclic extension of degree $e$.
+Its generator is chosen to be the field-size Frobenius in the finite
+factors. The restrictions of $\gamma$ and this generator agree on
+$F_c$, and $M$ is regular over $F_c$. On $MF_e$ they therefore
+define an automorphism $\widehat\gamma$ of order $e$. The field
+\[
+                         M'=(MF_e)^{\langle\widehat\gamma\rangle}
+\]
+is regular over $F$ since its constants are $F$ and it is separably
+generated. Moreover, $M'F_e=MF_e$. A normal model $Q'$ of this field
+is geometrically integral and generically finite over $V$.
+A fixed sheet is an embedding of the cover field into $M$ fixed
+pointwise by $\gamma$, so its image lies in $M'$. Each chosen fixed
+sheet thus gives a map from the \emph{same} $Q'$ to $Z$.
+Shrink so that all these maps are morphisms and all previous open
+conditions hold.
+
+These fixed presentations and the cyclic descent spread to the
+finite factors. Lang--Weil gives
+$|Q'(\F_q)|=q^{s^2}+O(q^{s^2-1/2})$, and bounded fibres over $V$
+give $\gg q^{s^2}$ rational images with simultaneous rational
+marks. Radicial recovery returns the input labels and one row
+label per block over every perfect finite field. Every certificate
+uses that input label and that row label. By hypothesis each input
+label lies in $S$, since one fixed block already tests all the inputs.
+This proves the lemma.
 \end{proof}
 
 \begin{lemma}\label{lem:full-cell}
@@ -81,28 +291,70 @@ The implied constant may depend on the formula and the density.
 \end{lemma}
 
 \begin{proof}
-Following the cell argument in \cite[Proposition~4.1]{II}, we change
-the certificates and keep the incidence geometry. Choose a geometrically
-integral $s$-dimensional stratum of the column labels carrying
-$\gg q^N$ edges of the restricted relation. Such a stratum exists by
-equivariant stratification and the full degree bound $O(q^{s-1})$.
-Its separable part gives the cover $T\to X$ of
-Lemma~\ref{lem:certificate}. The stratum itself need not lie in $S$.
+We change the certificates while keeping $P,X,I$ and the ordinary
+solution covers fixed. In particular no common-neighbour hypothesis is
+asserted for the restricted relation. We spell out the selection
+underlying \cite[Proposition~4.1]{II}.
 
-The product $T\times_X I$ is geometrically integral by smoothness and
-geometric integrality of the fibres over $T$. Work on dense affine
-opens, losing only $O(q^{N-1})$ edges by the degree caps and bounded
-label multiplicities. Apply \cite[Lemma~3.1 and Section~5]{I} with
-membership in $S$ included in the formula and the row label as a
-coordinate. A top-dimensional piece $Y_0^S$ is geometrically integral
-and maps dominantly and generically finitely to $T\times_X I$, since
-both have dimension $N$ and the forgotten labels have finite fibres.
-Its row-label image has geometrically integral closure of dimension
-$s$ by dominance over $P$ and finiteness of the label map.
-This supplies the second hypothesis. Proposition~\ref{prop:model}
-gives the third. By Theorem~\ref{thm:degree} we may retain
-$t\le D-2$ of the marked rows. Their original projections are distinct
-at a shared column label, as required.
+Stratify the ambient column-label variety into finitely many smooth
+locally closed geometric pieces, equivariantly under Frobenius, and
+retain the fixed opens where its map to $X$ is finite. A piece of
+dimension at most $s-1$ has $O(q^{s-1})$ rational labels and supports
+only $O(q^{2s-2})$ edges, since every full neighbourhood has
+$O(q^{s-1})$ labels. A geometric piece moved by Frobenius contributes
+no rational point in an equivariant disjoint stratification. Indeed,
+its rational points before stratification lie in its intersection with
+a distinct conjugate and are assigned to lower-dimensional pieces.
+Thus an $F$-defined geometrically integral $s$-dimensional piece
+$R_X$ carries $\gg q^N$ edges with input in $S$.
+Its finite map to $X$ is dominant. The maximal separable subextension
+of $F(R_X)/F(X)$ defines a geometrically integral cover $T\to X$. On opens it is finite \'etale and $R_X\to T$ is a finite radicial
+surjection. Notice that $R_X$ itself is not asserted to lie in $S$.
+
+The pullback $I_T$ is geometrically integral of dimension $N$, by
+its smooth integral fibres over $T$. We apply the finite-certificate
+decomposition to the formula
+\[
+ \ell\in S,\qquad (m,\ell)\in\Gamma,
+ \qquad \ell\in R_X,
+\]
+retaining both label coordinates and their maps to $I_T$.
+Apply Lemma~\ref{lem:finite} with the predicate $S$ already included.
+In particular the witnesses on each piece have bounded multiplicity
+and certify the actual label in $S$. A previously chosen cover for
+$\Gamma$ alone need not have these properties for the new formula.
+
+A piece carrying a positive proportion of the $q^N$ restricted
+edges must have dimension $N$. The label maps have finite fibres,
+and the finite-certificate construction has bounded fibres, so its
+map to $I_T$ is generically finite and its image has dimension $N$.
+The closure of the image is therefore all of $I_T$. Take such a
+geometrically integral piece $Y_0^S$. Its rational points certify
+legitimate edges whose recovered column label lies in $S$ and have
+a compatible map to $L_P$. Passing to dense affine opens loses
+$O(q^{N-1})$ edges since the discarded source loci have smaller dimension
+and all maps have bounded fibres. In particular the image in $L_P$
+has geometrically integral closure dominating $P$, since $Y_0^S$
+dominates $I_T$. This gives precisely the certificate required by
+Lemma~\ref{lem:certificate}. Its first paragraph proves persistence
+of $A_D$ under the new separable extension.
+
+Apply that lemma and Theorem~\ref{thm:degree} to retain $t\le D-2$
+marked rows. Distinct underlying rows give distinct row labels.
+At any shared input label, local injectivity of $\Gamma$ makes
+their original row projections distinct. The resulting tuples
+therefore lie in $\mathcal R\cap S^s$.
+
+For uniformity, fix the formula and an edge lower bound $c q^N$
+with $c>0$. In each finite factor admitting such parameters, choose
+an admissible tuple minimising $|\mathcal R\cap S^s|$. If the set of
+such indices is outside the original ultrafilter, the assertion is
+vacuous. Otherwise take these tuples in the same ultraproduct
+$F$, filling the remaining positions arbitrarily. The model, $D$
+and the alternating subgroup are unchanged. The preceding argument
+gives a fixed positive lower bound for $|\mathcal R\cap S^s|/q^{s^2}$
+on a set in that ultrafilter. By minimality it holds there for
+every admissible tuple.
 \end{proof}
 
 \subsection{An arbitrary subset of a definable cell}
@@ -113,9 +365,10 @@ Starchenko~\cite[Corollary~1.3]{Pillay}, which applies in every
 characteristic. The nonempty label spaces and their finite powers
 can be presented as definable subsets of affine spaces, using disjoint
 charts. For each coordinate of $\mathcal R$ use the bipartition
-into that coordinate and the remaining $s-1$ coordinates. It gives
-partitions of $L_X$ and $L_X^{s-1}$ into boundedly many definable
-cells of bounded complexity. On each cell pair $U,V$ there is a
+into that coordinate and the remaining $s-1$ coordinates. For bounded formula complexity the corollary gives
+a constant $C$ independent of the field order $q\ge C$. It partitions
+$L_X$ and $L_X^{s-1}$ into definable cells of complexity at most $C$,
+each containing at least a $1/C$ fraction of its own part. On each cell pair $U,V$ there is a
 density $d_{UV}$ such that for arbitrary $U'\subseteq U$, $V'\subseteq V$,
 \begin{equation}\label{eq:transfer-cut}
  \left|\sum_{U'\times V'}(1_{\mathcal R}-d_{UV})\right|

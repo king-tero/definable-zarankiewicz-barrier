@@ -1,0 +1,3 @@
+Span: 4 component dimensions: [2, 2] rank: 6 vanishing binary forms: 16 of 1024
+Span: 4 component dimensions: [3, 1] rank: 7 vanishing binary forms: 8 of 1024
+The maximum component dimension would incorrectly require rank 8.

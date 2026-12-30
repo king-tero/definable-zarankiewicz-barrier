@@ -173,8 +173,12 @@ certificate for the sizes of its common neighbourhoods.
 
 Milojevi\'c, Sudakov and Tomon~\cite[Theorem~1.3]{MST} allow arbitrary
 point sets over a field and a Boolean combination of polynomial zero
-tests. At equal ambient dimensions $s$ and part sizes $q^s$, their
-upper bound has order $q^{2s-1}$. The model here allows quantifiers
+tests of bounded complexity. For a fixed forbidden $K_{r,r}$ their
+bound for $m,n$ points in dimensions $D_1,D_2$ is of order
+$\min\{m^{1-1/D_1}n,mn^{1-1/D_2}\}$. Taking $D_1=D_2=s$
+and $m=n=q^s$ gives $q^{2s-1}$. A graph without a prescribed
+rectangle excludes $K_{t,t}$, so $r=t$ suffices for this comparison.
+The model here allows quantifiers
 and fixes the field scale. In this model~\cite[Theorems~1.1 and~1.2]{I}
 gives an exponent gap when both orientations are forbidden, over
 a range of $t$ reaching $\lfloor s/2\rfloor(s-2)$ for $s\ge14$.
@@ -224,12 +228,16 @@ and take a limit of graphs of linear maps. The limit can contain
 vertical directions, and those directions retain information that
 would disappear under differentiation.
 
-Section~\ref{sec:scheme} reduces the packing problem to a geometric
-degree estimate. Section~\ref{sec:model} verifies the incidence model
-with the prescribed orientation. Sections~\ref{sec:isolation}
-and~\ref{sec:tangent} give the local length and concentration estimates.
-Sections~\ref{sec:large} and~\ref{sec:small} treat large and small
-images of the normal map. We return to rational points
-in Section~\ref{sec:transfer} and construct the examples
-in Section~\ref{sec:examples}. Section~\ref{sec:questions} asks how far
+Section~\ref{sec:scheme} reduces packing to the degree estimate.
+The orientation matters twice in Section~\ref{sec:model}. It changes
+the way we count independent lists of solutions and how we rule out
+projective and affine geometries on them. For the latter step it
+suffices to classify independence among six solutions. Readers
+interested in the geometric estimate can start with
+Sections~\ref{sec:isolation} and~\ref{sec:tangent}, which give the
+local length and concentration bounds. Sections~\ref{sec:large}
+and~\ref{sec:small} apply them to the two ranges of the normal image.
+Section~\ref{sec:transfer} returns to rational points with compatible
+labels. The constructions in Section~\ref{sec:examples} can be read
+independently. Section~\ref{sec:questions} asks how far
 the exponential rate can be sharpened.
